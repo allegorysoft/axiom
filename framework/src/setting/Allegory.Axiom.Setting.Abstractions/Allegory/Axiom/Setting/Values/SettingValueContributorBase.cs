@@ -1,3 +1,6 @@
+using System.Collections.Generic;
+using System.Collections.Immutable;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace Allegory.Axiom.Setting;
@@ -19,5 +22,22 @@ public abstract class SettingValueContributorBase(ISettingValueStore store) : IS
         return await Store.FindAsync(definition.Name, new SettingValueIdentifier(Name, key));
     }
 
-    protected abstract ValueTask<string?> GetKeyAsync(SettingDefinition definition);
+    public virtual async ValueTask<ImmutableDictionary<string, SettingValue>> FindAsync(
+        IEnumerable<SettingDefinition> definitions)
+    {
+        var definitionList = definitions as IReadOnlyCollection<SettingDefinition> ?? definitions.ToArray();
+
+        var key = await GetKeyAsync(definitionList);
+
+        if (key == null)
+        {
+            return  ImmutableDictionary<string, SettingValue>.Empty;
+        }
+
+        return await Store.FindAsync(
+            definitionList.Select(x => x.Name),
+            new SettingValueIdentifier(Name, key));
+    }
+
+    protected abstract ValueTask<string?> GetKeyAsync(params IReadOnlyCollection<SettingDefinition> definitions);
 }

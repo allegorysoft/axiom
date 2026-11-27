@@ -1,3 +1,6 @@
+using System.Collections.Generic;
+using System.Collections.Immutable;
+using System.Linq;
 using System.Threading.Tasks;
 using Allegory.Axiom.MultiTenancy;
 
@@ -16,6 +19,14 @@ public class TenantSettingValueContributor(
     {
         return Store.FindAsync(
             definition.Name,
+            new SettingValueIdentifier(Name, TenantContextAccessor.Current?.Id.ToString()));
+    }
+
+    public virtual ValueTask<ImmutableDictionary<string, SettingValue>> FindAsync(
+        IEnumerable<SettingDefinition> definitions)
+    {
+        return Store.FindAsync(
+            definitions.Select(x => x.Name),
             new SettingValueIdentifier(Name, TenantContextAccessor.Current?.Id.ToString()));
     }
 }

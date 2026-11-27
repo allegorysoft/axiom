@@ -20,19 +20,16 @@ public static class SettingEndpoints
         group.MapGet("/", GetSettingsAsync);
     }
 
-    private static async ValueTask<IResult> GetSettingsAsync(ISettingDefinitionStore store, ISettingValueManager valueManager)
+    private static async ValueTask<IResult> GetSettingsAsync(
+        ISettingDefinitionStore store,
+        ISettingValueManager manager)
     {
-        var values = new Dictionary<string, object>();
+        var definitions = await store.GetListAsync();
+        var result = await manager.FindAsync(definitions.Where(s => s.IsPublic));
 
-        var settings = await store.GetListAsync();
-        foreach (var setting in settings.Where(s => s.IsPublic))
-        {
-            var value = await valueManager.FindAsync(setting);
-            if (value is not null)
-            {
-                values[setting.Name] = value.Value;
-            }
-        }
+        var values = result
+            .Where(x => x.Value != null)
+            .ToDictionary(x => x.Key, x => x.Value!.Value);
 
         return Results.Ok(values);
     }

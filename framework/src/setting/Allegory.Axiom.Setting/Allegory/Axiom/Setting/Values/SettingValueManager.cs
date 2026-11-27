@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
 using System.Text.Json;
@@ -72,6 +73,13 @@ public class SettingValueManager : ISettingValueManager, ISingletonService
         }
 
         return null;
+    }
+
+    public virtual async ValueTask<IReadOnlyDictionary<SettingDefinition, SettingValue?>> FindAsync(
+        IEnumerable<SettingDefinition> definitions)
+    {
+        
+        return ImmutableDictionary<SettingDefinition, SettingValue?>.Empty;
     }
 
     public virtual async Task SetAsync<T>(

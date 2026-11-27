@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Concurrent;
+using System.Collections.Generic;
+using System.Collections.Immutable;
 using System.Linq;
 using System.Text.Json;
 using System.Threading.Tasks;
@@ -13,12 +15,36 @@ public class ConfigurationSettingValueContributor(IConfiguration configuration) 
 
     public string Name => ISettingValueContributor.Configuration;
     public bool IsEncrypted => false;
+
     protected IConfiguration Configuration { get; } = configuration;
+
     protected ConcurrentDictionary<SettingDefinition, SettingValue?> Values { get; } = new();
 
     public virtual ValueTask<SettingValue?> FindAsync(SettingDefinition definition)
     {
-        var value = Values.GetOrAdd(
+        return new ValueTask<SettingValue?>(GetValue(definition));
+    }
+
+    public virtual ValueTask<ImmutableDictionary<string, SettingValue>> FindAsync(
+        IEnumerable<SettingDefinition> definitions)
+    {
+        var builder = ImmutableDictionary.CreateBuilder<string, SettingValue>();
+
+        foreach (var definition in definitions)
+        {
+            var value = GetValue(definition);
+            if (value is not null)
+            {
+                builder.Add(definition.Name, value);
+            }
+        }
+
+        return new ValueTask<ImmutableDictionary<string, SettingValue>>(builder.ToImmutable());
+    }
+
+    protected virtual SettingValue? GetValue(SettingDefinition definition)
+    {
+        return Values.GetOrAdd(
             definition,
             static (d, instance) =>
             {
@@ -26,8 +52,6 @@ public class ConfigurationSettingValueContributor(IConfiguration configuration) 
                 return result.HasValue ? new SettingValue(result.Value) : null;
             },
             this);
-
-        return new ValueTask<SettingValue?>(value);
     }
 
     protected virtual JsonElement? GetJsonElement(string key)

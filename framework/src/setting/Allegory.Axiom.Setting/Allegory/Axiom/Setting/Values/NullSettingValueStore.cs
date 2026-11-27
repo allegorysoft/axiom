@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Collections.Immutable;
 using System.Threading.Tasks;
 using Allegory.Axiom.DependencyInjection;
 using Microsoft.Extensions.Logging;
@@ -19,6 +21,16 @@ public class NullSettingValueStore(
             identifier);
 
         return ValueTask.FromResult<SettingValue?>(null);
+    }
+
+    public ValueTask<ImmutableDictionary<string, SettingValue>> FindAsync(
+        IEnumerable<string> names,
+        SettingValueIdentifier identifier)
+    {
+        Logger.LogError(
+            "Setting value store is not configured. Cannot retrieve settings for {Identifier}", identifier);
+
+        return ValueTask.FromResult(ImmutableDictionary<string, SettingValue>.Empty);
     }
 
     public Task SetAsync(string name, SettingValueIdentifier identifier, SettingValue value)
