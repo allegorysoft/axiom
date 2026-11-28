@@ -18,7 +18,7 @@ public class ConfigurationSettingValueContributor(IConfiguration configuration) 
 
     protected IConfiguration Configuration { get; } = configuration;
 
-    protected ConcurrentDictionary<SettingDefinition, SettingValue?> Values { get; } = new();
+    protected ConcurrentDictionary<string, SettingValue?> Values { get; } = new();
 
     public virtual ValueTask<SettingValue?> FindAsync(SettingDefinition definition)
     {
@@ -45,10 +45,10 @@ public class ConfigurationSettingValueContributor(IConfiguration configuration) 
     protected virtual SettingValue? GetValue(SettingDefinition definition)
     {
         return Values.GetOrAdd(
-            definition,
+            definition.Name,
             static (d, instance) =>
             {
-                var result = instance.GetJsonElement($"{Section}{d.Name}");
+                var result = instance.GetJsonElement($"{Section}{d}");
                 return result.HasValue ? new SettingValue(result.Value) : null;
             },
             this);

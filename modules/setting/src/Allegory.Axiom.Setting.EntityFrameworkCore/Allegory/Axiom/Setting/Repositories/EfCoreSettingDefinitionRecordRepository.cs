@@ -35,7 +35,7 @@ public class EfCoreSettingDefinitionRecordRepository<TDbContext>(
         return records
             .Select(x => new SettingDefinition(
                 x.Name,
-                x.DefaultValue == null ? null : JsonElement.Parse(x.DefaultValue),
+                x.DefaultValue == null ? null : new SettingValue(JsonElement.Parse(x.DefaultValue)),
                 x.IsPublic,
                 x.IsEncrypted,
                 x.Contributors))

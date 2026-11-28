@@ -1,4 +1,3 @@
-using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Threading.Tasks;
@@ -12,11 +11,9 @@ internal sealed class DefaultSettingValueContributor : ISettingValueContributor
     public string Name => ContributorName;
     public bool IsEncrypted => false;
 
-    public ConcurrentDictionary<SettingDefinition, SettingValue?> Values { get; } = new();
-
     public ValueTask<SettingValue?> FindAsync(SettingDefinition definition)
     {
-        return new ValueTask<SettingValue?>(GetValue(definition));
+        return new ValueTask<SettingValue?>(definition.DefaultValue);
     }
 
     public ValueTask<ImmutableDictionary<string, SettingValue>> FindAsync(
@@ -26,7 +23,7 @@ internal sealed class DefaultSettingValueContributor : ISettingValueContributor
 
         foreach (var definition in definitions)
         {
-            var value = GetValue(definition);
+            var value = definition.DefaultValue;
             if (value is not null)
             {
                 builder.Add(definition.Name, value);
@@ -34,14 +31,5 @@ internal sealed class DefaultSettingValueContributor : ISettingValueContributor
         }
 
         return new ValueTask<ImmutableDictionary<string, SettingValue>>(builder.ToImmutable());
-    }
-
-    private SettingValue? GetValue(SettingDefinition definition)
-    {
-        return Values.GetOrAdd(
-            definition,
-            static d => d.DefaultValue.HasValue
-                ? new SettingValue(d.DefaultValue.Value)
-                : null);
     }
 }

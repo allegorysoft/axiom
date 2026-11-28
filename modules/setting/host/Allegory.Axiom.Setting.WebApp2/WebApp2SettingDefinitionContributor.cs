@@ -9,7 +9,7 @@ public class WebApp2SettingDefinitionContributor : ISettingDefinitionContributor
 {
     public void Contribute(SettingDefinitionContext context)
     {
-        context.Add(new SettingDefinition("WebApp2-Private", JsonElement.Parse("1")));
+        context.Add(new SettingDefinition("WebApp2-Private", new SettingValue(JsonElement.Parse("1"))));
 
         context.Add(SettingDefinition.Create("WebApp2-Bool", true, isPublic: true));
         context.Add(SettingDefinition.Create("WebApp2-String", "string-value", isPublic: true));
