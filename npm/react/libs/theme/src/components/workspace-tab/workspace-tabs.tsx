@@ -55,96 +55,9 @@ export function WorkspaceTabs() {
       {isMobile ? (
         <MobileWorkspaceTabs tabs={tabs} />
       ) : (
-        <TabsList className="min-w-0 justify-start gap-1 border-none!">
-          {tabs.map((tab, index) => (
-            <ContextMenu key={tab.url}>
-              <TabsTrigger
-                value={tab.url}
-                onDoubleClick={() =>
-                  workspaceTabStore.patch(tab.url, { ephemeral: false })
-                }
-                onAuxClick={(event) => {
-                  if (event.button === 1 && !tab.pinned) {
-                    event.preventDefault();
-                    workspaceTabStore.remove(tab.url);
-                  }
-                }}
-                nativeButton={false}
-                className="group h-auto! max-w-48 flex-none border-none! py-1! pr-1! before:pointer-events-none before:absolute before:top-1/2 before:-left-0.5 before:hidden before:h-4 before:w-px before:-translate-y-1/2 before:bg-border [[data-slot=tabs-trigger]:not([data-active])+&:not([data-active])]:before:block"
-                render={<ContextMenuTrigger />}
-              >
-                {tab.icon}
-                <span
-                  className={
-                    tab.ephemeral
-                      ? 'truncate select-none italic'
-                      : 'truncate select-none'
-                  }
-                  title={t(tab.title)}
-                >
-                  {t(tab.title)}
-                </span>
-
-                <Button
-                  variant="ghost"
-                  size="icon-xs"
-                  className={`cursor-pointer rounded-sm hover:bg-current/10 hover:text-inherit dark:hover:bg-current/10 ${!tab.active && !tab.pinned ? 'opacity-0 group-hover:opacity-100 focus-visible:opacity-100' : ''}`}
-                  aria-label={`${tab.pinned ? 'Unpin' : 'Close'} ${t(tab.title)} tab`}
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    if (tab.pinned) {
-                      workspaceTabStore.patch(tab.url, { pinned: false });
-                    } else {
-                      workspaceTabStore.remove(tab.url);
-                    }
-                  }}
-                >
-                  <HugeiconsIcon icon={tab.pinned ? PinIcon : X} />
-                </Button>
-              </TabsTrigger>
-              <ContextMenuContent>
-                <ContextMenuItem
-                  onClick={() =>
-                    workspaceTabStore.patch(tab.url, { pinned: !tab.pinned })
-                  }
-                >
-                  {tab.pinned ? 'Unpin tab' : 'Pin tab'}
-                </ContextMenuItem>
-                <ContextMenuSeparator />
-                <ContextMenuItem
-                  disabled={index === 0}
-                  onClick={() => workspaceTabStore.setActive(tabs[index - 1].url)}
-                >
-                  Previous tab
-                  <ContextMenuShortcut>
-                    <KbdGroup aria-label="Alt + Left Arrow">
-                      <Kbd>Alt</Kbd>
-                      <Kbd>←</Kbd>
-                    </KbdGroup>
-                  </ContextMenuShortcut>
-                </ContextMenuItem>
-                <ContextMenuItem
-                  disabled={index === tabs.length - 1}
-                  onClick={() => workspaceTabStore.setActive(tabs[index + 1].url)}
-                >
-                  Next tab
-                  <ContextMenuShortcut>
-                    <KbdGroup aria-label="Alt + Right Arrow">
-                      <Kbd>Alt</Kbd>
-                      <Kbd>→</Kbd>
-                    </KbdGroup>
-                  </ContextMenuShortcut>
-                </ContextMenuItem>
-                <ContextMenuSeparator />
-                <ContextMenuItem onClick={() => workspaceTabStore.remove(tab.url)}>
-                  Close tab
-                  {!tab.pinned && <ContextMenuShortcut>Middle-click</ContextMenuShortcut>}
-                </ContextMenuItem>
-              </ContextMenuContent>
-            </ContextMenu>
-          ))}
-        </TabsList>
+        <DesktopWorkspaceTabs tabs={tabs} />
       )}
+
       <Tooltip>
         <TooltipTrigger
           render={
@@ -159,20 +72,108 @@ export function WorkspaceTabs() {
         >
           <HugeiconsIcon icon={Plus} />
         </TooltipTrigger>
-        <TooltipContent side="bottom">New tab</TooltipContent>
+        <TooltipContent side="bottom">{t('AxiomTheme:NewTab')}</TooltipContent>
       </Tooltip>
     </div>
   );
 }
 
-function TabPinMenuItem({ tab }: { tab: WorkspaceTab }) {
+function DesktopWorkspaceTabs({ tabs }: { tabs: WorkspaceTab[] }) {
+  const t = useTranslation();
+
   return (
-    <DropdownMenuItem
-      onClick={() => workspaceTabStore.patch(tab.url, { pinned: !tab.pinned })}
-    >
-      <HugeiconsIcon icon={tab.pinned ? PinOffIcon : PinIcon} />
-      {tab.pinned ? 'Unpin tab' : 'Pin tab'}
-    </DropdownMenuItem>
+    <TabsList className="min-w-0 justify-start gap-1 border-none!">
+      {tabs.map((tab, index) => (
+        <ContextMenu key={tab.url}>
+          <TabsTrigger
+            value={tab.url}
+            onDoubleClick={() =>
+              workspaceTabStore.patch(tab.url, { ephemeral: false })
+            }
+            onAuxClick={(event) => {
+              if (event.button === 1 && !tab.pinned) {
+                event.preventDefault();
+                workspaceTabStore.remove(tab.url);
+              }
+            }}
+            nativeButton={false}
+            className="group h-auto! max-w-48 flex-none border-none! py-1! pr-1! before:pointer-events-none before:absolute before:top-1/2 before:-left-0.5 before:hidden before:h-4 before:w-px before:-translate-y-1/2 before:bg-border [[data-slot=tabs-trigger]:not([data-active])+&:not([data-active])]:before:block"
+            render={<ContextMenuTrigger />}
+          >
+            {tab.icon}
+            <span
+              className={
+                tab.ephemeral
+                  ? 'truncate select-none italic'
+                  : 'truncate select-none'
+              }
+              title={t(tab.title)}
+            >
+              {t(tab.title)}
+            </span>
+
+            <Button
+              variant="ghost"
+              size="icon-xs"
+              className={`cursor-pointer rounded-sm hover:bg-current/10 hover:text-inherit dark:hover:bg-current/10 ${!tab.active && !tab.pinned ? 'opacity-0 group-hover:opacity-100 focus-visible:opacity-100' : ''}`}
+              aria-label={`${tab.pinned ? 'Unpin' : 'Close'} ${t(tab.title)} tab`}
+              onClick={(event) => {
+                event.stopPropagation();
+                if (tab.pinned) {
+                  workspaceTabStore.patch(tab.url, { pinned: false });
+                } else {
+                  workspaceTabStore.remove(tab.url);
+                }
+              }}
+            >
+              <HugeiconsIcon icon={tab.pinned ? PinIcon : X} />
+            </Button>
+          </TabsTrigger>
+          <ContextMenuContent>
+            <ContextMenuItem
+              onClick={() =>
+                workspaceTabStore.patch(tab.url, { pinned: !tab.pinned })
+              }
+            >
+              {tab.pinned && t('AxiomTheme:UnpinTab')}
+              {!tab.pinned && t('AxiomTheme:PinTab')}
+            </ContextMenuItem>
+            <ContextMenuSeparator />
+            <ContextMenuItem
+              disabled={index === 0}
+              onClick={() => workspaceTabStore.setActive(tabs[index - 1].url)}
+            >
+              {t('AxiomTheme:PreviousTab')}
+              <ContextMenuShortcut>
+                <KbdGroup aria-label="Alt + Left Arrow">
+                  <Kbd>Alt</Kbd>
+                  <Kbd>←</Kbd>
+                </KbdGroup>
+              </ContextMenuShortcut>
+            </ContextMenuItem>
+            <ContextMenuItem
+              disabled={index === tabs.length - 1}
+              onClick={() => workspaceTabStore.setActive(tabs[index + 1].url)}
+            >
+              {t('AxiomTheme:NextTab')}
+              <ContextMenuShortcut>
+                <KbdGroup aria-label="Alt + Right Arrow">
+                  <Kbd>Alt</Kbd>
+                  <Kbd>→</Kbd>
+                </KbdGroup>
+              </ContextMenuShortcut>
+            </ContextMenuItem>
+            <ContextMenuSeparator />
+            <ContextMenuItem onClick={() => workspaceTabStore.remove(tab.url)}>
+              {t('AxiomTheme:CloseTab')}
+              {!tab.pinned && (
+                <ContextMenuShortcut>Middle-click</ContextMenuShortcut>
+              )}
+            </ContextMenuItem>
+          </ContextMenuContent>
+        </ContextMenu>
+      ))}
+    </TabsList>
   );
 }
 
@@ -223,7 +224,19 @@ function MobileWorkspaceTabs({ tabs }: { tabs: WorkspaceTab[] }) {
               {tab.pinned && <HugeiconsIcon icon={PinIcon} />}
             </DropdownMenuItem>
           ))}
-          {activeTab && <TabPinMenuItem tab={activeTab} />}
+          {activeTab && (
+            <DropdownMenuItem
+              onClick={() =>
+                workspaceTabStore.patch(activeTab.url, {
+                  pinned: !activeTab.pinned,
+                })
+              }
+            >
+              <HugeiconsIcon icon={activeTab.pinned ? PinOffIcon : PinIcon} />
+              {activeTab.pinned && t('AxiomTheme:UnpinTab')}
+              {!activeTab.pinned && t('AxiomTheme:PinTab')}
+            </DropdownMenuItem>
+          )}
         </DropdownMenuContent>
       </DropdownMenu>
       {activeTab && (
