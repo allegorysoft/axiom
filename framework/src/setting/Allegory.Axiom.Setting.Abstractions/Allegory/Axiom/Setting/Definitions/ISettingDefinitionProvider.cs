@@ -4,5 +4,5 @@ namespace Allegory.Axiom.Setting;
 
 public interface ISettingDefinitionProvider
 {
-    FrozenDictionary<string, SettingDefinition> Settings { get; }
+    FrozenDictionary<string, SettingDefinition> Definitions { get; }
 }

@@ -23,9 +23,9 @@ public class WebApp1SettingDefinitionContributor : ISettingDefinitionContributor
 
     public void PostContribute(SettingDefinitionContext context)
     {
-        if (context.Settings.TryGetValue("WebApp1-Private", out var privateSetting))
+        if (context.Definitions.TryGetValue("WebApp1-Private", out var privateSetting))
         {
-            context.Settings["WebApp1-Private"] = privateSetting.Clone(isPublic: true);
+            context.Definitions["WebApp1-Private"] = privateSetting.Clone(isPublic: true);
         }
     }
 }
