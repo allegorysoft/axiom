@@ -8,7 +8,7 @@ namespace Allegory.Axiom.Setting.Values;
 public class SettingValueTests
 {
     [Fact]
-    public void ShouldCreateFromJsonElement()
+    public void ShouldCreate()
     {
         var element = JsonSerializer.SerializeToElement("test-value");
         var value = new SettingValue(element);
@@ -47,12 +47,12 @@ public class SettingValueTests
     [Fact]
     public void ShouldDeserializeArray()
     {
-        var element = JsonSerializer.SerializeToElement(new[] { 1, 2, 3 });
+        var element = JsonSerializer.SerializeToElement(new[] {1, 2, 3});
         var value = new SettingValue(element);
 
         value.Get<int[]>().ShouldBe([1, 2, 3]);
     }
-    
+
     [Fact]
     public void ShouldDeserializeComplexObject()
     {

@@ -7,7 +7,7 @@ namespace Allegory.Axiom.Setting.Definitions;
 public class SettingDefinitionTests
 {
     [Fact]
-    public void ShouldCreateDefinition()
+    public void ShouldCreate()
     {
         var definition = new SettingDefinition(
             "TestSetting",
@@ -26,7 +26,7 @@ public class SettingDefinitionTests
     }
 
     [Fact]
-    public void ShouldCreateDefinitionWithGenericDefaultValue()
+    public void ShouldCreateWithGenericDefaultValue()
     {
         var definition = SettingDefinition.Create(
             "TypedSetting",
@@ -44,7 +44,7 @@ public class SettingDefinitionTests
     }
 
     [Fact]
-    public void CloneShouldPreserveOriginalValues()
+    public void ShouldClonePreserveOriginalValues()
     {
         var original = SettingDefinition.Create("Original", new TestConfig {Host = "a", Port = 1});
         var cloned = original.Clone(isPublic: true);
@@ -57,7 +57,7 @@ public class SettingDefinitionTests
     }
 
     [Fact]
-    public void GenericCloneShouldPreserveOriginalValues()
+    public void ShouldGenericClonePreserveOriginalValues()
     {
         var original = SettingDefinition.Create(
             "Original",
