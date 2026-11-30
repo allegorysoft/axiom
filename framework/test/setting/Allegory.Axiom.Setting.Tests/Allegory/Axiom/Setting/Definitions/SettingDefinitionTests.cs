@@ -55,6 +55,28 @@ public class SettingDefinitionTests
         cloned.IsEncrypted.ShouldBeFalse();
         cloned.Contributors.ShouldBe(original.Contributors);
     }
+
+    [Fact]
+    public void GenericCloneShouldPreserveOriginalValues()
+    {
+        var original = SettingDefinition.Create(
+            "Original",
+            new TestConfig {Host = "a", Port = 1},
+            isPublic: true);
+
+        var cloned = original.Clone(new TestConfig {Host = "b", Port = 2});
+
+        cloned.Name.ShouldBe("Original");
+        cloned.IsPublic.ShouldBeTrue();
+        cloned.IsEncrypted.ShouldBeFalse();
+        cloned.Contributors.ShouldBe(original.Contributors);
+
+        cloned.DefaultValue.ShouldNotBe(original.DefaultValue);
+        cloned.DefaultValue.ShouldNotBeNull();
+        var config = cloned.DefaultValue.Get<TestConfig>();
+        config.Host.ShouldBe("b");
+        config.Port.ShouldBe(2);
+    }
 }
 
 file class TestConfig
