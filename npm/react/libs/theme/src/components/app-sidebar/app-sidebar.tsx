@@ -13,7 +13,7 @@ import {
 import { usePreferences } from '../preferences/preferences-hooks';
 import { UserDropdown } from '../user/user-dropdown';
 
-import { TENANTS } from './data';
+import { AXIOM_DISCORD_URL, TENANTS } from './data';
 import { SidebarHeaderSearch } from './sidebar-header-search';
 import { TenantSwitcher } from './tenant-switcher';
 import { NavPanel } from './nav-panel';
@@ -25,7 +25,7 @@ const RESOURCE_LINKS: readonly Nav[] = [
   {
     title: 'AxiomBase:Support',
     icon: <HugeiconsIcon icon={HelpSquareIcon} strokeWidth={2} />,
-    url: 'https://discord.gg/vHxVJd9Bx',
+    url: AXIOM_DISCORD_URL,
   },
   {
     title: 'AxiomBase:Documents',

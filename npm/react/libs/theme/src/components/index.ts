@@ -11,6 +11,7 @@ export * from './ui/input-group';
 export * from './ui/textarea';
 export * from './ui/tabs';
 export * from './ui/card';
+export * from './ui/dropdown-menu';
 export * from './ui/tooltip';
 export * from './ui/breadcrumb';
 export * from './ui/sidebar';

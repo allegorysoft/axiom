@@ -1,3 +1,5 @@
+export const AXIOM_DISCORD_URL = 'https://discord.gg/vHxVJd9Bx';
+
 export const TENANTS = [
   {
     id: '10ccc3c2-34c4-413b-8387-12f66519cd1d',
