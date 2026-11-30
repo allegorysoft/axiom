@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
 using System.Text.Json;
@@ -15,7 +16,7 @@ public class SettingValueManager : ISettingValueManager, ISingletonService
 {
     public SettingValueManager(
         IServiceProvider serviceProvider,
-        IOptions<SettingValueOptions> options,
+        IOptions<SettingOptions> options,
         ISettingDefinitionStore settingDefinitionStore,
         IStringEncryptionService stringEncryptionService,
         ISettingValueStore settingValueStore)
@@ -24,7 +25,7 @@ public class SettingValueManager : ISettingValueManager, ISingletonService
         StringEncryptionService = stringEncryptionService;
         SettingValueStore = settingValueStore;
 
-        FillContributors(serviceProvider, options);
+        FillContributors(serviceProvider, options.Value.SettingValue);
     }
 
     protected ImmutableArray<ISettingValueContributor> Contributors { get; private set; }
@@ -74,6 +75,46 @@ public class SettingValueManager : ISettingValueManager, ISingletonService
         return null;
     }
 
+    public virtual async ValueTask<ImmutableDictionary<string, SettingValue?>> FindAsync(
+        IEnumerable<string> names)
+    {
+        var definitions = await SettingDefinitionStore.GetListAsync();
+        return await FindAsync(definitions.Where(d => names.Contains(d.Name)));
+    }
+
+    public virtual async ValueTask<ImmutableDictionary<string, SettingValue?>> FindAsync(
+        IEnumerable<SettingDefinition> definitions)
+    {
+        var remaining = definitions.ToList();
+        var result = ImmutableDictionary.CreateBuilder<string, SettingValue?>();
+        result.AddRange(remaining.Select(x => new KeyValuePair<string, SettingValue?>(x.Name, null)));
+
+        foreach (var contributor in Contributors)
+        {
+            var items = remaining.Where(d => IsContributorAllowed(d, contributor.Name)).ToArray();
+
+            if (items.Length == 0)
+            {
+                continue;
+            }
+
+            var contributorResult = await contributor.FindAsync(items);
+
+            foreach (var (definitionName, value) in contributorResult)
+            {
+                var definition = items.Single(d => d.Name == definitionName);
+
+                result[definitionName] = definition.IsEncrypted && contributor.IsEncrypted
+                    ? new SettingValue(DecryptSettingValue(value))
+                    : value;
+
+                remaining.Remove(definition);
+            }
+        }
+
+        return result.ToImmutable();
+    }
+
     public virtual async Task SetAsync<T>(
         string name,
         SettingValueIdentifier identifier,
@@ -115,14 +156,17 @@ public class SettingValueManager : ISettingValueManager, ISingletonService
     {
         if (!IsContributorAllowed(definition, identifier.Name))
         {
-            throw new BusinessException(message: "Definition contributor doesn't have specified identifier name");
+            throw new BusinessException(SettingExceptionCodes.ContributorNotAllowed)
+                .AddData("SettingName", definition.Name)
+                .AddData("ContributorName", identifier.Name);
         }
 
         if (identifier.Name is
             DefaultSettingValueContributor.ContributorName or
             ISettingValueContributor.Configuration)
         {
-            throw new BusinessException(message: "The specified setting value identifier does not support updates");
+            throw new BusinessException(SettingExceptionCodes.ContributorDoesNotSupportUpdates)
+                .AddData("ContributorName", identifier.Name);
         }
     }
 
@@ -186,10 +230,10 @@ public class SettingValueManager : ISettingValueManager, ISingletonService
         return JsonElement.Parse(decrypted);
     }
 
-    private void FillContributors(IServiceProvider serviceProvider, IOptions<SettingValueOptions> options)
+    private void FillContributors(IServiceProvider serviceProvider, SettingValueOptions options)
     {
-        var builder = ImmutableArray.CreateBuilder<ISettingValueContributor>(options.Value.Contributors.Count);
-        foreach (var contributor in options.Value.Contributors.Reverse())
+        var builder = ImmutableArray.CreateBuilder<ISettingValueContributor>(options.Contributors.Count);
+        foreach (var contributor in options.Contributors.Reverse())
         {
             builder.Add(
                 (ISettingValueContributor) ActivatorUtilities.CreateInstance(serviceProvider, contributor));
