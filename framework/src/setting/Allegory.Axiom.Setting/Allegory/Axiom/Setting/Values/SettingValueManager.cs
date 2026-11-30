@@ -93,6 +93,11 @@ public class SettingValueManager : ISettingValueManager, ISingletonService
         {
             var items = remaining.Where(d => IsContributorAllowed(d, contributor.Name)).ToArray();
 
+            if (items.Length == 0)
+            {
+                continue;
+            }
+
             var contributorResult = await contributor.FindAsync(items);
 
             foreach (var (definitionName, value) in contributorResult)
