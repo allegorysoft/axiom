@@ -9,7 +9,7 @@ import {
   useFont,
   useScale,
   useRadius,
-  useLayout,
+  useTabBar,
   useContainer,
 } from '../preferences/preferences-hooks';
 import { AppSidebar } from '../app-sidebar/app-sidebar';
@@ -23,7 +23,7 @@ import { AppRouteTitle } from './app-page-title';
 
 export function AppLayout() {
   const state = getCookie<boolean>('sidebar_state');
-  const layout = useLayout();
+  const tabBar = useTabBar();
   const container = useContainer();
 
   const boxed = container === 'boxed';
@@ -60,7 +60,7 @@ export function AppLayout() {
               fluid && 'mx-auto max-w-7xl',
             )}
           >
-            {layout === 'default' ? (
+            {tabBar === 'hidden' ? (
               <DefaultLayout />
             ) : (
               <AppTabLayout>

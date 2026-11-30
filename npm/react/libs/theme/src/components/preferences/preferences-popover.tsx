@@ -104,11 +104,11 @@ export function PreferencesPopover() {
           />
 
           <PreferenceOption
-            label={t('AxiomTheme:Layout')}
-            options={SEGMENTED_OPTIONS.layout}
-            value={preferences.layout}
+            label={t('AxiomTheme:TabBar')}
+            options={SEGMENTED_OPTIONS.tabBar}
+            value={preferences.tabBar}
             onChange={(value) =>
-              preferencesStore.patchPreferences({ layout: value })
+              preferencesStore.patchPreferences({ tabBar: value })
             }
           />
 

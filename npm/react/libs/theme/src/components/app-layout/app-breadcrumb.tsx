@@ -33,9 +33,9 @@ import { findGroupPath } from '../workspace-tab/workspace-tab-utils';
 export function AppBreadcrumb() {
   const t = useTranslation();
   const tabs = useWorkspaceTabs();
-  const { layout } = usePreferences();
-  const isDefaultLayout = layout === 'default';
-  const tab = isDefaultLayout
+  const { tabBar } = usePreferences();
+  const isTabBarVisible = tabBar === 'hidden';
+  const tab = isTabBarVisible
     ? undefined
     : (tabs.find((item) => item.active) ?? tabs[0]);
   const groups = useNavGroups();

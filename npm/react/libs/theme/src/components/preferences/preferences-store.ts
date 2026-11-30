@@ -16,7 +16,7 @@ export const defaultPreferences: Preferences = {
   font: 'inter',
   navbarBehavior: 'sticky',
   sidebarStyle: 'floating',
-  layout: 'default',
+  tabBar: 'visible',
   container: 'full',
   userMenuPosition: 'navbar',
   radius: 'md',

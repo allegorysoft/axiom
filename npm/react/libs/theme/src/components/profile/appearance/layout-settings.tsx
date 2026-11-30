@@ -38,14 +38,14 @@ export default function LayoutSection() {
         />
       </SettingRow>
       <SettingRow
-        title="Workspace layout"
+        title="Tab bar"
         description="Choose whether pages open in tabs."
       >
         <ChoiceGroup
-          label="Workspace layout"
-          options={SEGMENTED_OPTIONS.layout}
-          value={preferences.layout}
-          onChange={(layout) => preferencesStore.patchPreferences({ layout })}
+          label="Tab bar"
+          options={SEGMENTED_OPTIONS.tabBar}
+          value={preferences.tabBar}
+          onChange={(tabBar) => preferencesStore.patchPreferences({ tabBar })}
         />
       </SettingRow>
       <SettingRow

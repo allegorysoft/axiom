@@ -78,14 +78,14 @@ export function useRadius() {
   }, [preferences.radius]);
 }
 
-export function useLayout() {
+export function useTabBar() {
   const preferences = usePreferences();
 
   useLayoutEffect(() => {
-    document.documentElement.dataset.layout = preferences.layout;
-  }, [preferences.layout]);
+    document.documentElement.dataset.tabBar = preferences.tabBar;
+  }, [preferences.tabBar]);
 
-  return preferences.layout
+  return preferences.tabBar;
 }
 
 export function useContainer() {
@@ -95,5 +95,5 @@ export function useContainer() {
     document.documentElement.dataset.container = preferences.container;
   }, [preferences.container]);
 
-  return preferences.container
+  return preferences.container;
 }
