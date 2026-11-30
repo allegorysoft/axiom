@@ -17,8 +17,6 @@ public static class SettingEndpoints
             .MapGroup("/api/axiom/application/settings")
             .WithTags("application", "settings");
 
-        // AddApplicationContributor("settings", GetSettings)
-
         group.MapGet("/", GetSettingValuesAsync);
     }
 
