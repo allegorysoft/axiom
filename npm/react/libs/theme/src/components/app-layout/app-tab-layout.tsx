@@ -8,6 +8,7 @@ import {
 import { Tabs } from '../ui/tabs';
 
 import { WorkspaceTabLayout } from '../workspace-tab/workspace-tab-layout';
+import { AppRouteTitle } from './app-page-title';
 
 export function AppTabLayout({ children }: { children?: React.ReactNode }) {
   const tabs = useWorkspaceTabs();
@@ -56,7 +57,8 @@ export function AppTabLayout({ children }: { children?: React.ReactNode }) {
     >
       {children}
 
-      <div className="flex-1 gap-3 p-2 m-1 border rounded-lg">
+      <div className="flex-1 gap-3 p-2 m-1 border rounded-lg has-data-[slot=data-table]:border-x-0 has-data-[slot=data-table]:border-t-0 has-data-[slot=data-table]:border-transparent has-data-[slot=data-table]:px-0 has-data-[slot=data-table]:pt-0.75">
+        {!activeTab?.empty && <AppRouteTitle />}
         <WorkspaceTabLayout />
       </div>
     </Tabs>

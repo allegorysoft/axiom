@@ -12,7 +12,9 @@ export type DataTableProps<
   D extends RowData,
   F extends TableFeatures = TableFeatures,
 > = TableOptions<F, D> & {
+  pageTitle?: string;
   columnResizing?: boolean;
+  showColumnDividers?: boolean;
   filterOptions?: FilterOptions;
   paginationOptions?: PaginationOptions;
   load?: (model: DataTableLoad) => void;

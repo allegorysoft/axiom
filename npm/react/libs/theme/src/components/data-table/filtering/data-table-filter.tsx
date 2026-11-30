@@ -4,8 +4,6 @@ import type { OnChangeFn } from '@tanstack/react-table';
 import { HugeiconsIcon } from '@hugeicons/react';
 import {
   FilterIcon,
-  FilterResetIcon,
-  FloppyDiskIcon,
   Search,
 } from '@hugeicons/core-free-icons';
 
@@ -63,18 +61,19 @@ export function DataTableFilter({
         <PopoverTrigger
           render={
             <Button variant="outline" className="cursor-pointer">
-              {t('AxiomTheme:Filters')}
               <HugeiconsIcon icon={FilterIcon} />
+              {t('AxiomTheme:Filters')}
             </Button>
           }
         />
 
         <PopoverContent
           align="end"
+          initialFocus={false}
           className="max-h-[min(32rem,80vh)] w-[min(35rem,calc(100vw-2rem))] overflow-y-auto"
         >
           {(filterOptions?.title || filterOptions?.description) && (
-            <PopoverHeader>
+            <PopoverHeader className="px-1">
               <PopoverTitle>{filterOptions?.title}</PopoverTitle>
               <PopoverDescription>
                 {filterOptions?.description}
@@ -87,13 +86,13 @@ export function DataTableFilter({
             autoComplete="off"
             onSubmit={filterOptions.onSubmit}
           >
+            {(filterOptions.title || filterOptions.description) && <Separator />}
+
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {filterOptions.content}
             </div>
 
-            <Separator />
-
-            <div className="col-span-full flex justify-end gap-1">
+            <div className="col-span-full flex justify-end gap-[10px]">
               <Button
                 type="button"
                 variant="outline"
@@ -102,13 +101,9 @@ export function DataTableFilter({
                   event.currentTarget.form?.reset();
                 }}
               >
-                <HugeiconsIcon icon={FilterResetIcon} className="mr-2 size-4" />
                 Clear
               </Button>
-              <Button type="submit">
-                <HugeiconsIcon icon={FloppyDiskIcon} className="mr-2 size-4" />
-                Save
-              </Button>
+              <Button type="submit">Save</Button>
             </div>
           </form>
         </PopoverContent>

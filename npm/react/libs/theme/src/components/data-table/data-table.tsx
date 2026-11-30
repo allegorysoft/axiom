@@ -33,8 +33,14 @@ import {
 import { AxiomDataTablePagination } from './pagination/index';
 
 import type { DataTableProps } from './models';
+import { isFixedOrderColumn } from './data-table-utils';
+import { AppPageTitle } from '../app-layout/app-page-title';
 
-export function AxiomDataTable<D extends RowData>(props: DataTableProps<D>) {
+export function AxiomDataTable<D extends RowData>({
+  pageTitle,
+  showColumnDividers = true,
+  ...props
+}: DataTableProps<D>) {
   const t = useTranslation();
   const { columnVisibility, setColumnVisibility } = useColumnVisibility();
   const { columnOrder, setColumnOrder, sensors, handleDragEnd } =
@@ -59,6 +65,24 @@ export function AxiomDataTable<D extends RowData>(props: DataTableProps<D>) {
   const colSpan = headers?.length ?? props.columns.length;
   const columns = table.getAllColumns().filter((column) => column.getCanHide());
   const rows = table?.getRowModel()?.rows;
+  const visibleColumns = table.getVisibleLeafColumns();
+  const sortableOrder = visibleColumns
+    .filter((column) => !isFixedOrderColumn(column.columnDef))
+    .map((column) => column.id);
+  const fixedWidths = new Map(
+    visibleColumns
+      .filter((column) => isFixedOrderColumn(column.columnDef))
+      .map((column) => [column.id, column.getSize()]),
+  );
+  const fixedWidth = Array.from(fixedWidths.values()).reduce(
+    (total, width) => total + width,
+    0,
+  );
+  const dataWidth = visibleColumns.reduce(
+    (total, column) =>
+      total + (fixedWidths.has(column.id) ? 0 : column.getSize()),
+    0,
+  );
 
   useEffect(() => {
     const notify = () => {
@@ -80,11 +104,19 @@ export function AxiomDataTable<D extends RowData>(props: DataTableProps<D>) {
   }, [props.load, table]);
 
   return (
-    <>
+    <div
+      data-slot="data-table"
+      className="min-w-0 overflow-hidden rounded-xl border border-border/70 bg-card text-card-foreground in-data-[radius=lg]:rounded-[26px]"
+    >
       <div
         aria-label="Data table options section"
-        className="flex items-center justify-end gap-2 mx-2 sm:mx-0.5"
+        className="flex flex-wrap items-center justify-end gap-2 border-b border-border/70 px-4 py-3"
       >
+        {pageTitle && (
+          <div className="mr-auto">
+            <AppPageTitle title={pageTitle} />
+          </div>
+        )}
         <DataTableFilter filterOptions={props.filterOptions!} />
 
         <ColumnVisibilitySettings
@@ -93,17 +125,36 @@ export function AxiomDataTable<D extends RowData>(props: DataTableProps<D>) {
         />
       </div>
 
-      <div className="overflow-hidden rounded-lg border">
+      <div className="@container">
         <DataTableDndContext onDragEnd={handleDragEnd} sensors={sensors}>
-          <Table>
+          <Table
+            data-column-dividers={showColumnDividers}
+            className="table-fixed [&_td]:px-4 [&_th]:px-4 data-[column-dividers=false]:[&_:is(th,td)]:before:hidden"
+            style={{
+              width:
+                dataWidth > 0
+                  ? `max(100cqw, ${dataWidth + fixedWidth}px)`
+                  : fixedWidth || undefined,
+            }}
+          >
+            <colgroup>
+              {visibleColumns.map((column) => {
+                const fraction = column.getSize() / dataWidth;
+                const width =
+                  fixedWidths.get(column.id) ??
+                  `max(${column.getSize()}px, calc(${fraction * 100}cqw - ${fraction * fixedWidth}px))`;
+
+                return <col key={column.id} style={{ width }} />;
+              })}
+            </colgroup>
             <TableHeader>
               {table.getHeaderGroups().map((headerGroup) => (
                 <TableRow
                   key={headerGroup.id}
-                  className="bg-muted/50 [&>th]:border-t-0"
+                  className="border-border/70 hover:bg-transparent [&>th]:border-t-0"
                 >
                   <SortableContext
-                    items={columnOrder}
+                    items={sortableOrder}
                     strategy={horizontalListSortingStrategy}
                   >
                     {headerGroup.headers.map((header) => (
@@ -141,25 +192,25 @@ export function AxiomDataTable<D extends RowData>(props: DataTableProps<D>) {
                 return (
                   <TableRow
                     key={row.id}
+                    className="border-border/50"
                     data-state={row.getIsSelected?.() && 'selected'}
                   >
-                    {cells.map((cell) => (
-                      <SortableContext
-                        key={cell.id}
-                        items={columnOrder}
-                        strategy={horizontalListSortingStrategy}
-                      >
+                    <SortableContext
+                      items={sortableOrder}
+                      strategy={horizontalListSortingStrategy}
+                    >
+                      {cells.map((cell) => (
                         <DraggableCell key={cell.id} cell={cell} />
-                      </SortableContext>
-                    ))}
+                      ))}
+                    </SortableContext>
                   </TableRow>
                 );
               })}
             </TableBody>
 
-            <TableFooter>
-              <TableRow>
-                <TableCell colSpan={colSpan}>
+            <TableFooter className="border-border/70 bg-transparent">
+              <TableRow className="hover:bg-transparent">
+                <TableCell colSpan={colSpan} className="py-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <AxiomDataTablePagination
                       table={table}
@@ -172,6 +223,6 @@ export function AxiomDataTable<D extends RowData>(props: DataTableProps<D>) {
           </Table>
         </DataTableDndContext>
       </div>
-    </>
+    </div>
   );
 }
