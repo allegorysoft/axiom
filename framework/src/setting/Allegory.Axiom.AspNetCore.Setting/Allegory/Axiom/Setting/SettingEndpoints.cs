@@ -1,7 +1,10 @@
+using System.Collections.Generic;
 using System.Linq;
+using System.Text.Json;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Routing;
 
 namespace Allegory.Axiom.Setting;
@@ -14,12 +17,10 @@ public static class SettingEndpoints
             .MapGroup("/api/axiom/application/settings")
             .WithTags("application", "settings");
 
-        // AddApplicationContributor("settings", GetSettings)
-
         group.MapGet("/", GetSettingValuesAsync);
     }
 
-    private static async ValueTask<IResult> GetSettingValuesAsync(
+    private static async ValueTask<Ok<Dictionary<string, JsonElement>>> GetSettingValuesAsync(
         ISettingDefinitionStore definitionStore,
         ISettingValueManager valueManager)
     {
@@ -30,6 +31,6 @@ public static class SettingEndpoints
             .Where(x => x.Value != null)
             .ToDictionary(x => x.Key, x => x.Value!.Value);
 
-        return Results.Ok(values);
+        return TypedResults.Ok(values);
     }
 }

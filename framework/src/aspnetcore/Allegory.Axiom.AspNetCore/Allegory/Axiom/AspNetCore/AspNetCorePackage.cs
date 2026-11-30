@@ -6,7 +6,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Allegory.Axiom.AspNetCore;
 
-internal sealed class AspNetCorePackage : IConfigureApplication
+internal sealed class AspNetCorePackage : IConfigureApplication, IInitializeApplication
 {
     static AspNetCorePackage()
     {
@@ -14,4 +14,11 @@ internal sealed class AspNetCorePackage : IConfigureApplication
     }
 
     public static Task ConfigureAsync(IHostApplicationBuilder builder) => Task.CompletedTask;
+
+    public static Task InitializeAsync(IHost host)
+    {
+        host.GetDefaultRouteGroupBuilder().MapApplicationEndpoints();
+
+        return Task.CompletedTask;
+    }
 }
