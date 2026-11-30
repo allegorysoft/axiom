@@ -5,6 +5,7 @@ import type {
   NavbarBehavior,
   SidebarVariants,
   Layout,
+  Container,
   BaseSize,
   RadiusValue,
 } from './options';
@@ -15,6 +16,7 @@ export interface Preferences {
   navbarBehavior: NavbarBehavior;
   sidebarStyle: SidebarVariants;
   layout: Layout;
+  container: Container;
   userMenuPosition: 'navbar' | 'sidebar';
   scale: BaseSize;
   radius: RadiusValue;

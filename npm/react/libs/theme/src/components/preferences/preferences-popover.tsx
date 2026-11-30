@@ -113,6 +113,15 @@ export function PreferencesPopover() {
           />
 
           <PreferenceOption
+            label={t('AxiomTheme:Container')}
+            options={SEGMENTED_OPTIONS.container}
+            value={preferences.container}
+            onChange={(value) =>
+              preferencesStore.patchPreferences({ container: value })
+            }
+          />
+
+          <PreferenceOption
             label={t('AxiomTheme:Scale')}
             options={SEGMENTED_OPTIONS.scale}
             value={preferences.scale}

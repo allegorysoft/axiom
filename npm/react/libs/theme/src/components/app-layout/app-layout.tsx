@@ -1,4 +1,5 @@
 import { Outlet } from 'react-router';
+import { cn } from 'cn';
 
 import { getCookie } from '@axiomframework/react-core';
 
@@ -9,6 +10,7 @@ import {
   useScale,
   useRadius,
   useLayout,
+  useContainer,
 } from '../preferences/preferences-hooks';
 import { AppSidebar } from '../app-sidebar/app-sidebar';
 import { SettingsDialogProvider } from '../settings-dialog/settings-dialog-provider';
@@ -22,6 +24,10 @@ import { AppRouteTitle } from './app-page-title';
 export function AppLayout() {
   const state = getCookie<boolean>('sidebar_state');
   const layout = useLayout();
+  const container = useContainer();
+
+  const boxed = container === 'boxed';
+  const fluid = container === 'fluid';
 
   useColorTheme();
   useFont();
@@ -29,20 +35,46 @@ export function AppLayout() {
   useRadius();
 
   return (
-    <SidebarProvider defaultOpen={state ?? true}>
+    <SidebarProvider
+      defaultOpen={state ?? true}
+      className={boxed ? 'mx-auto max-w-7xl' : undefined}
+    >
       <SettingsDialogProvider>
-        <AppSidebar />
+        <AppSidebar
+          className={
+            boxed
+              ? 'data-[side=left]:left-[max(0px,calc((100%-var(--container-7xl))/2))]'
+              : undefined
+          }
+        />
 
-        <SidebarInset className="md:peer-data-[variant=sidebar]:mx-[calc(var(--spacing)*2-1px)] md:peer-data-[variant=floating]:mr-[calc(var(--spacing)*2-1px)] md:peer-data-[variant=floating]:peer-data-[state=collapsed]:mr-[calc(var(--spacing)*2-3px)] md:peer-data-[variant=inset]:ml-1 md:peer-data-[variant=inset]:px-1 md:peer-data-[variant=inset]:[&>footer]:-mx-1 md:peer-data-[variant=inset]:[&>footer]:px-1.5 md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-[calc(var(--spacing)+2px)]">
-          {layout === 'default' ? (
-            <DefaultLayout />
-          ) : (
-            <AppTabLayout>
-              <Header />
-            </AppTabLayout>
+        <SidebarInset
+          className={cn(
+            'md:peer-data-[variant=sidebar]:mx-[calc(var(--spacing)*2-1px)] md:peer-data-[variant=floating]:mr-[calc(var(--spacing)*2-1px)] md:peer-data-[variant=floating]:peer-data-[state=collapsed]:mr-[calc(var(--spacing)*2-3px)] md:peer-data-[variant=inset]:ml-1 md:peer-data-[variant=inset]:px-1 md:peer-data-[variant=inset]:[&>footer]:px-1.5 md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-[calc(var(--spacing)+2px)]',
+            !fluid && 'md:peer-data-[variant=inset]:[&>footer]:-mx-1',
           )}
+        >
+          <div
+            className={cn(
+              'flex w-full flex-1 flex-col',
+              fluid && 'mx-auto max-w-7xl',
+            )}
+          >
+            {layout === 'default' ? (
+              <DefaultLayout />
+            ) : (
+              <AppTabLayout>
+                <Header />
+              </AppTabLayout>
+            )}
+          </div>
 
-          <footer className="mb-2 shrink-0 sticky bottom-0 border-t border-border/70 px-0.5 pt-1">
+          <footer
+            className={cn(
+              'mb-2 shrink-0 sticky bottom-0 border-t border-border/70 px-0.5 pt-1',
+              fluid && 'w-full max-w-7xl self-center',
+            )}
+          >
             <AppBreadcrumb />
           </footer>
         </SidebarInset>

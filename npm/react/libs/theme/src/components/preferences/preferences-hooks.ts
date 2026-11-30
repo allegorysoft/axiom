@@ -87,3 +87,13 @@ export function useLayout() {
 
   return preferences.layout
 }
+
+export function useContainer() {
+  const preferences = usePreferences();
+
+  useLayoutEffect(() => {
+    document.documentElement.dataset.container = preferences.container;
+  }, [preferences.container]);
+
+  return preferences.container
+}
