@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Builder;
@@ -17,15 +16,15 @@ public static class SettingEndpoints
 
         // AddApplicationContributor("settings", GetSettings)
 
-        group.MapGet("/", GetSettingsAsync);
+        group.MapGet("/", GetSettingValuesAsync);
     }
 
-    private static async ValueTask<IResult> GetSettingsAsync(
-        ISettingDefinitionStore store,
-        ISettingValueManager manager)
+    private static async ValueTask<IResult> GetSettingValuesAsync(
+        ISettingDefinitionStore definitionStore,
+        ISettingValueManager valueManager)
     {
-        var definitions = await store.GetListAsync();
-        var result = await manager.FindAsync(definitions.Where(s => s.IsPublic));
+        var definitions = await definitionStore.GetListAsync();
+        var result = await valueManager.FindAsync(definitions.Where(s => s.IsPublic));
 
         var values = result
             .Where(x => x.Value != null)

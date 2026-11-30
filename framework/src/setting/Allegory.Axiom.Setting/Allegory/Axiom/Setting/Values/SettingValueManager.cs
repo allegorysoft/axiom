@@ -75,11 +75,39 @@ public class SettingValueManager : ISettingValueManager, ISingletonService
         return null;
     }
 
-    public virtual async ValueTask<IReadOnlyDictionary<SettingDefinition, SettingValue?>> FindAsync(
+    public virtual async ValueTask<ImmutableDictionary<string, SettingValue?>> FindAsync(
+        IEnumerable<string> names)
+    {
+        var definitions = await SettingDefinitionStore.GetListAsync();
+        return await FindAsync(definitions.Where(d => names.Contains(d.Name)));
+    }
+
+    public virtual async ValueTask<ImmutableDictionary<string, SettingValue?>> FindAsync(
         IEnumerable<SettingDefinition> definitions)
     {
-        
-        return ImmutableDictionary<SettingDefinition, SettingValue?>.Empty;
+        var remaining = definitions.ToList();
+        var result = ImmutableDictionary.CreateBuilder<string, SettingValue?>();
+        result.AddRange(remaining.Select(x => new KeyValuePair<string, SettingValue?>(x.Name, null)));
+
+        foreach (var contributor in Contributors)
+        {
+            var items = remaining.Where(d => IsContributorAllowed(d, contributor.Name)).ToArray();
+
+            var contributorResult = await contributor.FindAsync(items);
+
+            foreach (var (definitionName, value) in contributorResult)
+            {
+                var definition = items.Single(d => d.Name == definitionName);
+
+                result[definitionName] = definition.IsEncrypted && contributor.IsEncrypted
+                    ? new SettingValue(DecryptSettingValue(value))
+                    : value;
+
+                remaining.Remove(definition);
+            }
+        }
+
+        return result.ToImmutable();
     }
 
     public virtual async Task SetAsync<T>(
