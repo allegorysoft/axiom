@@ -5,7 +5,7 @@ import { SidebarTrigger } from '../ui/sidebar';
 
 import type { NavbarBehavior } from '../preferences/options';
 import { PreferencesPopover } from '../preferences/preferences-popover';
-import { useLayout, usePreferences } from '../preferences/preferences-hooks';
+import { useTabBar, usePreferences } from '../preferences/preferences-hooks';
 
 import { WorkspaceTabs } from '../workspace-tab/workspace-tabs';
 
@@ -24,7 +24,7 @@ export function Header() {
   const user = useUser();
   const userMenuPosition = usePreferences().userMenuPosition;
   const navbarBehavior = usePreferences().navbarBehavior;
-  const layout = useLayout();
+  const tabBar = useTabBar();
 
   const behaviorClassNames =
     NAVBAR_BEHAVIOR_CLASS_NAMES[navbarBehavior] ??
@@ -38,7 +38,7 @@ export function Header() {
         className="data-[orientation=vertical]:h-4"
       />
 
-      {layout !== 'default' && <WorkspaceTabs />}
+      {tabBar !== 'hidden' && <WorkspaceTabs />}
 
       <div className="ml-auto flex min-w-0 items-center gap-2">
         <PreferencesPopover />
