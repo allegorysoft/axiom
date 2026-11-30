@@ -17,7 +17,7 @@ export const defaultPreferences: Preferences = {
   navbarBehavior: 'sticky',
   sidebarStyle: 'floating',
   tabBar: 'visible',
-  container: 'full',
+  container: 'fluid',
   userMenuPosition: 'navbar',
   radius: 'md',
   scale: 'md',

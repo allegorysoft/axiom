@@ -153,8 +153,8 @@ export const SEGMENTED_OPTIONS = {
   ],
   container:[
     { value:'boxed', label:'Boxed' },
-    { value:'full', label:'Full' },
-    { value:'fluid', label:'Fluid' }
+    { value:'fixed', label:'Fixed' },
+    { value:'fluid', label:'Fluid' },
   ],
   radius: [
     { value: 'none', label: 'None', icon: CircleOff },

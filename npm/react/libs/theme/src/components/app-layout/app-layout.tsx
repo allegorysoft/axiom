@@ -27,7 +27,7 @@ export function AppLayout() {
   const container = useContainer();
 
   const boxed = container === 'boxed';
-  const fluid = container === 'fluid';
+  const fixed = container === 'fixed';
 
   useColorTheme();
   useFont();
@@ -51,13 +51,13 @@ export function AppLayout() {
         <SidebarInset
           className={cn(
             'md:peer-data-[variant=sidebar]:mx-[calc(var(--spacing)*2-1px)] md:peer-data-[variant=floating]:mr-[calc(var(--spacing)*2-1px)] md:peer-data-[variant=floating]:peer-data-[state=collapsed]:mr-[calc(var(--spacing)*2-3px)] md:peer-data-[variant=inset]:ml-1 md:peer-data-[variant=inset]:px-1 md:peer-data-[variant=inset]:[&>footer]:px-1.5 md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-[calc(var(--spacing)+2px)]',
-            !fluid && 'md:peer-data-[variant=inset]:[&>footer]:-mx-1',
+            !fixed && 'md:peer-data-[variant=inset]:[&>footer]:-mx-1',
           )}
         >
           <div
             className={cn(
               'flex w-full flex-1 flex-col',
-              fluid && 'mx-auto max-w-7xl',
+              fixed && 'mx-auto max-w-7xl',
             )}
           >
             {tabBar === 'hidden' ? (
@@ -72,7 +72,7 @@ export function AppLayout() {
           <footer
             className={cn(
               'mb-2 shrink-0 sticky bottom-0 border-t border-border/70 px-0.5 pt-1',
-              fluid && 'w-full max-w-7xl self-center',
+              fixed && 'w-full max-w-7xl self-center',
             )}
           >
             <AppBreadcrumb />

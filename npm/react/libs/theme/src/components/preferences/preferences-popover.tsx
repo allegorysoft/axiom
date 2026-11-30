@@ -113,7 +113,7 @@ export function PreferencesPopover() {
           />
 
           <PreferenceOption
-            label={t('AxiomTheme:Container')}
+            label={t('AxiomTheme:ContainerWidth')}
             options={SEGMENTED_OPTIONS.container}
             value={preferences.container}
             onChange={(value) =>
