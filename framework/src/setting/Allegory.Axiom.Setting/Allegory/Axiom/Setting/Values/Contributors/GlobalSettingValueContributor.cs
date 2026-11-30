@@ -16,7 +16,7 @@ public class GlobalSettingValueContributor(ISettingValueStore store) : ISettingV
     }
 
     public virtual ValueTask<ImmutableDictionary<string, SettingValue>> FindAsync(
-        IEnumerable<SettingDefinition> definitions)
+        IReadOnlyCollection<SettingDefinition> definitions)
     {
         return Store.FindAsync(
             definitions.Select(x => x.Name),

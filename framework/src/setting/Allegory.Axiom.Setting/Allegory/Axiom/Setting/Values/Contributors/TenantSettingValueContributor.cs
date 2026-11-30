@@ -23,7 +23,7 @@ public class TenantSettingValueContributor(
     }
 
     public virtual ValueTask<ImmutableDictionary<string, SettingValue>> FindAsync(
-        IEnumerable<SettingDefinition> definitions)
+        IReadOnlyCollection<SettingDefinition> definitions)
     {
         return Store.FindAsync(
             definitions.Select(x => x.Name),

@@ -23,11 +23,9 @@ public abstract class SettingValueContributorBase(ISettingValueStore store) : IS
     }
 
     public virtual async ValueTask<ImmutableDictionary<string, SettingValue>> FindAsync(
-        IEnumerable<SettingDefinition> definitions)
+        IReadOnlyCollection<SettingDefinition> definitions)
     {
-        var definitionList = definitions as IReadOnlyCollection<SettingDefinition> ?? definitions.ToArray();
-
-        var key = await GetKeyAsync(definitionList);
+        var key = await GetKeyAsync(definitions);
 
         if (key == null)
         {
@@ -35,7 +33,7 @@ public abstract class SettingValueContributorBase(ISettingValueStore store) : IS
         }
 
         return await Store.FindAsync(
-            definitionList.Select(x => x.Name),
+            definitions.Select(x => x.Name),
             new SettingValueIdentifier(Name, key));
     }
 

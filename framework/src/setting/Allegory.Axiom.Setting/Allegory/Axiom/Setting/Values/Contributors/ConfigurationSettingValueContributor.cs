@@ -26,7 +26,7 @@ public class ConfigurationSettingValueContributor(IConfiguration configuration) 
     }
 
     public virtual ValueTask<ImmutableDictionary<string, SettingValue>> FindAsync(
-        IEnumerable<SettingDefinition> definitions)
+        IReadOnlyCollection<SettingDefinition> definitions)
     {
         var builder = ImmutableDictionary.CreateBuilder<string, SettingValue>();
 
