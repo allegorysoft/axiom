@@ -183,5 +183,7 @@
     <Project Path="modules/setting/src/Allegory.Axiom.Setting.Domain/Allegory.Axiom.Setting.Domain.csproj" />
     <Project Path="modules/setting/src/Allegory.Axiom.Setting.EntityFrameworkCore/Allegory.Axiom.Setting.EntityFrameworkCore.csproj" />
   </Folder>
-  <Folder Name="/modules/setting/test/" />
+  <Folder Name="/modules/setting/test/">
+    <Project Path="modules/setting/test/Allegory.Axiom.Setting.Domain.Tests/Allegory.Axiom.Setting.Domain.Tests.csproj" />
+  </Folder>
 </Solution>

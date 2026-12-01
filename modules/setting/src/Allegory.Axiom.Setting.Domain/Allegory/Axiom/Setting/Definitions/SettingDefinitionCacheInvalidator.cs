@@ -1,5 +1,4 @@
 using System.Threading.Tasks;
-using Allegory.Axiom.Caching;
 using Allegory.Axiom.Domain.Entities.Events;
 using Allegory.Axiom.EventBus.Local;
 using Allegory.Axiom.Priority;
@@ -10,13 +9,13 @@ namespace Allegory.Axiom.Setting;
 
 public class SettingDefinitionCacheInvalidator(
     HybridCache cache,
-    ICacheKeyNormalizer cacheKeyNormalizer,
+    SettingDefinitionCacheKeyNormalizer keyNormalizer,
     IUnitOfWorkManager unitOfWorkManager) :
     ILocalEventHandler<EntityChanged<SettingDefinitionRecord>>
 {
     protected HybridCache Cache { get; } = cache;
     protected IUnitOfWorkManager UnitOfWorkManager { get; } = unitOfWorkManager;
-    protected string CacheKey { get; } = cacheKeyNormalizer.Normalize("settings:definitions");
+    protected SettingDefinitionCacheKeyNormalizer KeyNormalizer { get; } = keyNormalizer;
 
     public Task HandleAsync(EntityChanged<SettingDefinitionRecord> payload)
     {
@@ -24,7 +23,7 @@ public class SettingDefinitionCacheInvalidator(
 
         uow.AddHook(
             UnitOfWorkHookPoint.AfterComplete,
-            async () => { await Cache.RemoveAsync(CacheKey); },
+            async () => { await Cache.RemoveAsync(KeyNormalizer.Key); },
             PriorityLevel.Highest);
 
         return Task.CompletedTask;

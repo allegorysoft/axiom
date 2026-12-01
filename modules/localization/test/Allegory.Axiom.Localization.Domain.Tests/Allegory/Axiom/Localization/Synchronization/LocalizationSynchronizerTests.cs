@@ -22,7 +22,7 @@ public class LocalizationSynchronizerTests(
     protected string Resource { get; } = Random.Shared.Next().ToString();
 
     [Fact]
-    public async Task ShouldSaveResourcesAndTranslationsOnSynchronizeAsync()
+    public async Task ShouldSynchronize()
     {
         await fixture.RunInUnitOfWorkAsync(async _ =>
         {
@@ -70,7 +70,7 @@ public class LocalizationSynchronizerTests(
     }
 
     [Fact]
-    public async Task ShouldUpdateExistingTranslationsOnReSynchronize()
+    public async Task ShouldReSynchronize()
     {
         var context = new LocalizationContext
         {
@@ -99,7 +99,7 @@ public class LocalizationSynchronizerTests(
     }
 
     [Fact]
-    public async Task ShouldReloadContextsFromDatabaseOnReloadAsync()
+    public async Task ShouldReloadContextsFromDatabaseOnReload()
     {
         Provider.Contexts.TryAdd(Resource, new LocalizationContext
         {
