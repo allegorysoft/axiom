@@ -4,13 +4,13 @@ namespace Allegory.Axiom.Setting;
 
 public class SettingDefinitionContext
 {
-    public Dictionary<string, SettingDefinition> Settings { get; } = new();
+    public Dictionary<string, SettingDefinition> Definitions { get; } = new();
 
-    public void Add(params IEnumerable<SettingDefinition> settings)
+    public void Add(params IEnumerable<SettingDefinition> definitions)
     {
-        foreach (var setting in settings)
+        foreach (var definition in definitions)
         {
-            Settings.Add(setting.Name, setting);
+            Definitions.Add(definition.Name, definition);
         }
     }
 }

@@ -44,65 +44,65 @@ public class SettingDefinitionSynchronizer(
 
     public virtual async Task SynchronizeAsync(CancellationToken cancellationToken = default)
     {
-        foreach (var (_, setting) in SettingDefinitionProvider.Settings)
+        foreach (var (_, definition) in SettingDefinitionProvider.Definitions)
         {
-            await SynchronizeAsync(setting, cancellationToken);
+            await SynchronizeAsync(definition, cancellationToken);
         }
     }
 
     protected virtual async Task SynchronizeAsync(
-        SettingDefinition setting,
+        SettingDefinition definition,
         CancellationToken cancellationToken = default)
     {
         await using var handle = await DistributedLock.TryAcquireAsync(
-            $"settings:syncing:{setting.Name}",
+            $"settings:syncing:{definition.Name}",
             cancellationToken: cancellationToken);
 
         if (handle is null)
         {
-            Logger.LogSynchronizationSkipped(setting.Name);
+            Logger.LogSynchronizationSkipped(definition.Name);
             return;
         }
 
-        var cacheKey = CacheKeyNormalizer.Normalize($"settings:sync:{setting.Name}");
+        var cacheKey = CacheKeyNormalizer.Normalize($"settings:sync:{definition.Name}");
         var cachedHash = await HybridCache.GetOrCreateAsync(
             cacheKey,
             static _ => ValueTask.FromResult<ulong>(0), // Never called because DisableUnderlyingData flag
             HashReadCacheOptions,
             cancellationToken: cancellationToken);
 
-        var json = JsonSerializer.Serialize(setting);
+        var json = JsonSerializer.Serialize(definition);
         var hash = XxHash64.HashToUInt64(Encoding.UTF8.GetBytes(json));
 
         if (hash == cachedHash)
         {
-            Logger.LogSynchronizationSkippedNoChanges(setting.Name);
+            Logger.LogSynchronizationSkippedNoChanges(definition.Name);
             return;
         }
 
         await using var uow = UnitOfWorkManager.Begin(cancellationToken: cancellationToken);
 
         var record = await Repository.FindAsync(
-            x => x.Name == setting.Name,
+            x => x.Name == definition.Name,
             cancellationToken: CancellationToken.None);
 
         if (record is null)
         {
             await Repository.AddAsync(
                 new SettingDefinitionRecord(
-                    setting.Name,
-                    setting.DefaultValue,
-                    setting.IsPublic,
-                    setting.IsEncrypted,
-                    setting.Contributors),
+                    definition.Name,
+                    definition.DefaultValue,
+                    definition.IsPublic,
+                    definition.IsEncrypted,
+                    definition.Contributors),
                 cancellationToken: CancellationToken.None);
         }
         else
         {
-            record.SetDefaultValue(setting.DefaultValue);
-            record.IsPublic = setting.IsPublic;
-            record.IsEncrypted = setting.IsEncrypted;
-            record.Contributors = setting.Contributors;
+            record.SetDefaultValue(definition.DefaultValue);
+            record.IsPublic = definition.IsPublic;
+            record.IsEncrypted = definition.IsEncrypted;
+            record.Contributors = definition.Contributors;
         }
 
         uow.AddHook(UnitOfWorkHookPoint.AfterComplete, async () =>
@@ -112,7 +112,7 @@ public class SettingDefinitionSynchronizer(
                 hash,
                 HashWriteCacheOptions,
                 cancellationToken: CancellationToken.None);
-            Logger.LogSynchronized(setting.Name);
+            Logger.LogSynchronized(definition.Name);
         });
 
         await uow.TryCompleteAsync(CancellationToken.None);

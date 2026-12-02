@@ -18,7 +18,7 @@ public class SettingDefinitionProvider : ISettingDefinitionProvider, ISingletonS
             LazyThreadSafetyMode.ExecutionAndPublication);
     }
 
-    public FrozenDictionary<string, SettingDefinition> Settings => LazySettings.Value;
+    public FrozenDictionary<string, SettingDefinition> Definitions => LazySettings.Value;
 
     protected ImmutableList<ISettingDefinitionContributor> Contributors { get; }
     protected Lazy<FrozenDictionary<string, SettingDefinition>> LazySettings { get; }
@@ -37,6 +37,6 @@ public class SettingDefinitionProvider : ISettingDefinitionProvider, ISingletonS
             contributor.PostContribute(context);
         }
 
-        return context.Settings.ToFrozenDictionary();
+        return context.Definitions.ToFrozenDictionary();
     }
 }

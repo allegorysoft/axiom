@@ -14,7 +14,7 @@ public class LocalizationMongoDbModelBuilderContributor : LocalizationModelBuild
     {
         builder.Entity<LocalizationRecord>(e =>
         {
-            e.ToCollection(DbDefaults.TablePrefix + "Localizations");
+            e.ToCollection(LocalizationDefaults.TablePrefix + "Localizations");
         });
     }
 }

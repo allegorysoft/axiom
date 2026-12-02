@@ -22,6 +22,11 @@ public sealed class SettingValue(JsonElement value)
 
     public JsonElement Value { get; } = value;
 
+    public static SettingValue Create<T>(T value)
+    {
+        return new SettingValue(JsonSerializer.SerializeToElement(value));
+    }
+
     public T Get<T>()
     {
         var result = Volatile.Read(ref _object);

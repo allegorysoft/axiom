@@ -1,5 +1,4 @@
 using System;
-using System.Text.Json;
 using Allegory.Axiom.DependencyInjection;
 using Allegory.Axiom.Setting;
 
@@ -9,7 +8,7 @@ public class WebApp1SettingDefinitionContributor : ISettingDefinitionContributor
 {
     public void Contribute(SettingDefinitionContext context)
     {
-        context.Add(new SettingDefinition("WebApp1-Private", new SettingValue(JsonElement.Parse("1"))));
+        context.Add(new SettingDefinition("WebApp1-Private", SettingValue.Create(1)));
 
         context.Add(SettingDefinition.Create("WebApp1-Bool", true, isPublic: true));
         context.Add(SettingDefinition.Create("WebApp1-String", "string-value", isPublic: true));
@@ -23,9 +22,9 @@ public class WebApp1SettingDefinitionContributor : ISettingDefinitionContributor
 
     public void PostContribute(SettingDefinitionContext context)
     {
-        if (context.Settings.TryGetValue("WebApp1-Private", out var privateSetting))
+        if (context.Definitions.TryGetValue("WebApp1-Private", out var privateSetting))
         {
-            context.Settings["WebApp1-Private"] = privateSetting.Clone(isPublic: true);
+            context.Definitions["WebApp1-Private"] = privateSetting.Clone(isPublic: true);
         }
     }
 }

@@ -1,5 +1,4 @@
 using System.Threading.Tasks;
-using Allegory.Axiom.Caching;
 using Allegory.Axiom.Domain.Entities.Events;
 using Allegory.Axiom.EventBus.Local;
 using Allegory.Axiom.Priority;
@@ -10,12 +9,12 @@ namespace Allegory.Axiom.Localization;
 
 public class LocalizationCacheInvalidator(
     HybridCache cache,
-    ICacheKeyNormalizer cacheKeyNormalizer,
+    LocalizationCacheKeyNormalizer cacheKeyNormalizer,
     IUnitOfWorkManager unitOfWorkManager) :
     ILocalEventHandler<EntityChanged<LocalizationRecord>>
 {
     protected HybridCache Cache { get; } = cache;
-    protected ICacheKeyNormalizer CacheKeyNormalizer { get; } = cacheKeyNormalizer;
+    protected LocalizationCacheKeyNormalizer CacheKeyNormalizer { get; } = cacheKeyNormalizer;
     protected IUnitOfWorkManager UnitOfWorkManager { get; } = unitOfWorkManager;
 
     public Task HandleAsync(EntityChanged<LocalizationRecord> payload)
@@ -24,16 +23,13 @@ public class LocalizationCacheInvalidator(
 
         if (payload.ChangeType is EntityChangeType.Created or EntityChangeType.Deleted)
         {
-            var cacheKey = CacheKeyNormalizer.Normalize("localizations:resources");
-
             uow.AddHook(
                 UnitOfWorkHookPoint.AfterComplete,
-                async () => { await Cache.RemoveAsync(cacheKey); },
+                async () => { await Cache.RemoveAsync(CacheKeyNormalizer.ResourcesKey); },
                 PriorityLevel.Highest);
         }
 
-        var key = CacheKeyNormalizer.Normalize(
-            $"localizations:translations:{payload.Entity.Name}:{payload.Entity.Culture}");
+        var key = CacheKeyNormalizer.Normalize(payload.Entity.Name, payload.Entity.Culture);
 
         uow.AddHook(
             UnitOfWorkHookPoint.AfterComplete,

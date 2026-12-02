@@ -13,12 +13,12 @@ public class InProcessSettingDefinitionStore(
 
     public virtual ValueTask<ImmutableArray<SettingDefinition>> GetListAsync()
     {
-        return ValueTask.FromResult(Provider.Settings.Values);
+        return ValueTask.FromResult(Provider.Definitions.Values);
     }
 
     public virtual ValueTask<SettingDefinition?> FindAsync(string name)
     {
-        Provider.Settings.TryGetValue(name, out var value);
+        Provider.Definitions.TryGetValue(name, out var value);
         return ValueTask.FromResult(value);
     }
 }

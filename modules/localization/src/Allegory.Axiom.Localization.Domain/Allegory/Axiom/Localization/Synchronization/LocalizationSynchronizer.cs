@@ -19,7 +19,7 @@ public class LocalizationSynchronizer(
     ILocalizationProvider localizationProvider,
     IDistributedLock distributedLock,
     LocalizationSerializer serializer,
-    ICacheKeyNormalizer cacheKeyNormalizer,
+    LocalizationCacheKeyNormalizer cacheKeyNormalizer,
     HybridCache hybridCache,
     IUnitOfWorkManager unitOfWorkManager,
     ILocalizationRecordRepository repository) :
@@ -29,7 +29,7 @@ public class LocalizationSynchronizer(
     protected ILocalizationProvider LocalizationProvider { get; } = localizationProvider;
     protected IDistributedLock DistributedLock { get; } = distributedLock;
     protected LocalizationSerializer Serializer { get; } = serializer;
-    protected ICacheKeyNormalizer CacheKeyNormalizer { get; } = cacheKeyNormalizer;
+    protected LocalizationCacheKeyNormalizer CacheKeyNormalizer { get; } = cacheKeyNormalizer;
     protected HybridCache HybridCache { get; } = hybridCache;
     protected IUnitOfWorkManager UnitOfWorkManager { get; } = unitOfWorkManager;
     protected ILocalizationRecordRepository Repository { get; } = repository;
@@ -82,7 +82,7 @@ public class LocalizationSynchronizer(
         FrozenDictionary<string, string> translations,
         CancellationToken cancellationToken = default)
     {
-        var cacheKey = CacheKeyNormalizer.Normalize($"localizations:sync:{name}:{culture}");
+        var cacheKey = CacheKeyNormalizer.NormalizeSync(name, culture);
         var cachedHash = await HybridCache.GetOrCreateAsync(
             cacheKey,
             static _ => ValueTask.FromResult<ulong>(0), // Never called because DisableUnderlyingData flag
@@ -157,10 +157,8 @@ public class LocalizationSynchronizer(
     protected virtual ValueTask<LocalizationCacheItem> GetResourceListAsync(
         CancellationToken cancellationToken = default)
     {
-        var key = CacheKeyNormalizer.Normalize("localizations:resources");
-
         return HybridCache.GetOrCreateAsync(
-            key,
+            CacheKeyNormalizer.ResourcesKey,
             this,
             static async (instance, ct) =>
             {
@@ -185,7 +183,7 @@ public class LocalizationSynchronizer(
         string culture,
         CancellationToken cancellationToken = default)
     {
-        var key = CacheKeyNormalizer.Normalize($"localizations:translations:{resource.Name}:{culture}");
+        var key = CacheKeyNormalizer.Normalize(resource.Name, culture);
 
         return HybridCache.GetOrCreateAsync(
             key,

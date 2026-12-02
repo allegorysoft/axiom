@@ -12,14 +12,12 @@ public class GlobalSettingValueContributor(ISettingValueStore store) : ISettingV
 
     public virtual ValueTask<SettingValue?> FindAsync(SettingDefinition definition)
     {
-        return Store.FindAsync(definition.Name, new SettingValueIdentifier(Name, null));
+        return Store.FindAsync(definition.Name, SettingValueIdentifier.Global);
     }
 
     public virtual ValueTask<ImmutableDictionary<string, SettingValue>> FindAsync(
         IReadOnlyCollection<SettingDefinition> definitions)
     {
-        return Store.FindAsync(
-            definitions.Select(x => x.Name),
-            new SettingValueIdentifier(Name, null));
+        return Store.FindAsync(definitions.Select(x => x.Name), SettingValueIdentifier.Global);
     }
 }
