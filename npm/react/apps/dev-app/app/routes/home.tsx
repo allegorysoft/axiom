@@ -68,7 +68,6 @@ const features = [
 
 function useTranslate() {
   const culture = useLocalizer((state) => state.culture.name);
-  console.log(culture);
   const [copy, setCopy] = useState<{
     culture: typeof culture;
     messages: Record<string, string>;
