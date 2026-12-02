@@ -1,8 +1,10 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.Json;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Routing;
 
 namespace Allegory.Axiom.Setting;
@@ -15,25 +17,20 @@ public static class SettingEndpoints
             .MapGroup("/api/axiom/application/settings")
             .WithTags("application", "settings");
 
-        // AddApplicationContributor("settings", GetSettings)
-
-        group.MapGet("/", GetSettingsAsync);
+        group.MapGet("/", GetSettingValuesAsync);
     }
 
-    private static async ValueTask<IResult> GetSettingsAsync(ISettingDefinitionStore store, ISettingValueManager valueManager)
+    private static async ValueTask<Ok<Dictionary<string, JsonElement>>> GetSettingValuesAsync(
+        ISettingDefinitionStore definitionStore,
+        ISettingValueManager valueManager)
     {
-        var values = new Dictionary<string, object>();
+        var definitions = await definitionStore.GetListAsync();
+        var result = await valueManager.FindAsync(definitions.Where(s => s.IsPublic));
 
-        var settings = await store.GetListAsync();
-        foreach (var setting in settings.Where(s => s.IsPublic))
-        {
-            var value = await valueManager.FindAsync(setting);
-            if (value is not null)
-            {
-                values[setting.Name] = value.Value;
-            }
-        }
+        var values = result
+            .Where(x => x.Value != null)
+            .ToDictionary(x => x.Key, x => x.Value!.Value);
 
-        return Results.Ok(values);
+        return TypedResults.Ok(values);
     }
 }

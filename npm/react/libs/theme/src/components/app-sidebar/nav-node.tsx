@@ -52,7 +52,7 @@ export function NavItemNode({
   onSwitchPanel,
 }: NodeProps) {
   const t = useTranslation();
-  const tabLayout = usePreferencesStore((s) => s.preferences.layout === 'tab');
+  const tabBar = usePreferencesStore((s) => s.preferences.tabBar === 'visible');
   const hasChildren = Boolean(item.children?.length);
   const branchActive = isBranchActive(item, pathname);
   const isSub = variant === 'sub';
@@ -71,7 +71,7 @@ export function NavItemNode({
       target,
       branchActive,
       isSub,
-      tabLayout,
+      tabBar,
       external,
     );
   }
@@ -166,7 +166,7 @@ function renderMenuItem(
   target: string | undefined,
   branchActive: boolean,
   isSub: boolean,
-  tabLayout: boolean,
+  tabBar: boolean,
   external?: boolean,
 ) {
   const t = useTranslation();
@@ -184,7 +184,7 @@ function renderMenuItem(
         target={target}
         onClick={(event) => {
           if (
-            !tabLayout ||
+            !tabBar ||
             isExternalUrl(url) ||
             (target && target !== '_self') ||
             event.button !== 0 ||

@@ -147,9 +147,14 @@ export const SEGMENTED_OPTIONS = {
     { value: 'sidebar', label: 'Sidebar' },
     { value: 'floating', label: 'Floating' },
   ] as const,
-  layout: [
-    { value: 'default', label: 'Default' },
-    { value: 'tab', label: 'Tab' },
+  tabBar: [
+    { value: 'hidden', label: 'Hidden' },
+    { value: 'visible', label: 'Visible' },
+  ],
+  container:[
+    { value:'boxed', label:'Boxed' },
+    { value:'fixed', label:'Fixed' },
+    { value:'fluid', label:'Fluid' },
   ],
   radius: [
     { value: 'none', label: 'None', icon: CircleOff },
@@ -170,6 +175,7 @@ export type FontVariants = (typeof FONT_OPTIONS)[number]['value'];
 type SegmentedOptions = typeof SEGMENTED_OPTIONS;
 export type NavbarBehavior = SegmentedOptions['navbar'][number]['value'];
 export type SidebarVariants = SegmentedOptions['sidebar'][number]['value'];
-export type Layout = SegmentedOptions['layout'][number]['value'];
+export type TabBar = SegmentedOptions['tabBar'][number]['value'];
+export type Container = SegmentedOptions['container'][number]['value'];
 export type RadiusValue = SegmentedOptions['radius'][number]['value'];
 export type BaseSize = SegmentedOptions['scale'][number]['value'];

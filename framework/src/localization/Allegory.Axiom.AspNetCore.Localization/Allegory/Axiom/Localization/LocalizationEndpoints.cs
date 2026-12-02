@@ -25,7 +25,8 @@ public static class LocalizationEndpoints
         group.MapGet("/translations", GetTranslations);
     }
 
-    private static Ok<ImmutableList<ApplicationLanguageDto>> GetLanguages(IOptions<RequestLocalizationOptions> options)
+    private static Ok<ImmutableList<ApplicationLanguageDto>> GetLanguages(
+        IOptions<RequestLocalizationOptions> options)
     {
         if (_languages is null)
         {

@@ -38,6 +38,17 @@ export default function LayoutSection() {
         />
       </SettingRow>
       <SettingRow
+        title="Tab bar"
+        description="Choose whether pages open in tabs."
+      >
+        <ChoiceGroup
+          label="Tab bar"
+          options={SEGMENTED_OPTIONS.tabBar}
+          value={preferences.tabBar}
+          onChange={(tabBar) => preferencesStore.patchPreferences({ tabBar })}
+        />
+      </SettingRow>
+      <SettingRow
         title="Corner Radius"
         description="Choose how rounded interface elements appear."
       >

@@ -4,7 +4,8 @@ import type {
   FontVariants,
   NavbarBehavior,
   SidebarVariants,
-  Layout,
+  TabBar,
+  Container,
   BaseSize,
   RadiusValue,
 } from './options';
@@ -14,7 +15,8 @@ export interface Preferences {
   font: FontVariants;
   navbarBehavior: NavbarBehavior;
   sidebarStyle: SidebarVariants;
-  layout: Layout;
+  tabBar: TabBar;
+  container: Container;
   userMenuPosition: 'navbar' | 'sidebar';
   scale: BaseSize;
   radius: RadiusValue;

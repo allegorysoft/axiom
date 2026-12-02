@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Immutable;
-using System.Text.Json;
 using Allegory.Axiom.Domain.Entities;
 
 namespace Allegory.Axiom.Setting;
@@ -14,7 +13,7 @@ public class SettingDefinitionRecord : AggregateRoot<Guid>
 
     public SettingDefinitionRecord(
         string name,
-        JsonElement? defaultValue = null,
+        SettingValue? defaultValue = null,
         bool isPublic = false,
         bool isEncrypted = false,
         ImmutableSortedSet<string>? contributors = null)
@@ -41,7 +40,7 @@ public class SettingDefinitionRecord : AggregateRoot<Guid>
         Name = name;
     }
 
-    public void SetDefaultValue(JsonElement? defaultValue)
+    public void SetDefaultValue(SettingValue? defaultValue)
     {
         if (defaultValue == null)
         {
@@ -49,7 +48,7 @@ public class SettingDefinitionRecord : AggregateRoot<Guid>
             return;
         }
 
-        DefaultValue = JsonSerializer.Serialize(defaultValue);
+        DefaultValue = defaultValue.Value.GetRawText();
         ArgumentOutOfRangeException.ThrowIfGreaterThan(DefaultValue.Length, MaxDefaultValue);
     }
 }

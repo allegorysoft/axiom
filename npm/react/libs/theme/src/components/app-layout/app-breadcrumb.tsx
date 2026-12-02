@@ -33,9 +33,9 @@ import { findGroupPath } from '../workspace-tab/workspace-tab-utils';
 export function AppBreadcrumb() {
   const t = useTranslation();
   const tabs = useWorkspaceTabs();
-  const { layout } = usePreferences();
-  const isDefaultLayout = layout === 'default';
-  const tab = isDefaultLayout
+  const { tabBar } = usePreferences();
+  const isTabBarVisible = tabBar === 'hidden';
+  const tab = isTabBarVisible
     ? undefined
     : (tabs.find((item) => item.active) ?? tabs[0]);
   const groups = useNavGroups();
@@ -43,7 +43,7 @@ export function AppBreadcrumb() {
   const path = tab?.empty ? [] : findGroupPath(groups, location.pathname);
 
   return (
-    <Breadcrumb className="p-1 mx-1 rounded-t-lg backdrop-blur-xl">
+    <Breadcrumb className="p-1 mx-1">
       <BreadcrumbList>
         <BreadcrumbItem>
           <BreadcrumbLink href="/">
