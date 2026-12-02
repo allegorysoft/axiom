@@ -1,4 +1,4 @@
-import { useState, type ComponentProps } from 'react';
+import { useEffect, useState, type ComponentProps } from 'react';
 import { matchRoutes, useNavigate } from 'react-router';
 import {
   Award01Icon,
@@ -16,7 +16,7 @@ import {
   Tick01Icon,
 } from '@hugeicons/core-free-icons';
 import { HugeiconsIcon } from '@hugeicons/react';
-import { useLocalizer } from '@axiomframework/react-core';
+import { getHttpClient, useLocalizer } from '@axiomframework/react-core';
 import {
   AXIOM_DISCORD_URL,
   Button,
@@ -29,8 +29,6 @@ import {
   DropdownMenuTrigger,
 } from '@axiomframework/react-theme/components';
 import { routes } from '../routes';
-import englishCopy from './home.en.json';
-import turkishCopy from './home.tr.json';
 
 const welcomeFeatures = [
   'ModularFoundation',
@@ -68,17 +66,45 @@ const features = [
   { key: 'Infrastructure', icon: CodeIcon },
 ] as const;
 
-function useHomeCopy() {
+function useTranslate() {
   const culture = useLocalizer((state) => state.culture.name);
-  const copy: typeof englishCopy = /^tr(?:-|$)/i.test(culture)
-    ? turkishCopy
-    : englishCopy;
+  console.log(culture);
+  const [copy, setCopy] = useState<{
+    culture: typeof culture;
+    messages: Record<string, string>;
+  }>();
 
-  return (key: keyof typeof englishCopy) => copy[key];
+  useEffect(() => {
+    let active = true;
+
+    async function loadCopy() {
+      try {
+        const client = getHttpClient();
+        const messages = await client.get<Record<string, string> | undefined>(
+          `${import.meta.env.BASE_URL}i18n/home/${culture}.json`,
+          { headers: { Accept: 'application/json' } },
+        );
+
+        if (messages && active) {
+          setCopy({ culture, messages });
+        }
+      } catch {
+        // Keep using translation keys if the file cannot be loaded.
+      }
+    }
+
+    void loadCopy();
+    return () => {
+      active = false;
+    };
+  }, [culture]);
+
+  return (key: string) =>
+    copy?.culture === culture ? (copy.messages[key] ?? key) : key;
 }
 
 function CopyCommand() {
-  const translate = useHomeCopy();
+  const translate = useTranslate();
   const [feedback, setFeedback] = useState<'Copied' | 'CopyFailed'>();
 
   async function copy() {
@@ -172,7 +198,7 @@ function ExternalButton({
 
 export function Component() {
   const navigate = useNavigate();
-  const translate = useHomeCopy();
+  const translate = useTranslate();
 
   return (
     <div className="@container p-2 @xl:p-4">
