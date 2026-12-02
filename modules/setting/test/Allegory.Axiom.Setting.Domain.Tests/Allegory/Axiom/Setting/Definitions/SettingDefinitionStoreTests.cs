@@ -13,7 +13,7 @@ public class SettingDefinitionStoreTests(IntegrationTestFixture fixture) : IClas
     protected HybridCache HybridCache { get; } = fixture.Service<HybridCache>();
     protected ISettingDefinitionStore Store { get; } = fixture.Service<ISettingDefinitionStore>();
 
-    protected SettingDefinitionCacheKeyNormalizer KeyNormalizer { get; } =
+    protected SettingDefinitionCacheKeyNormalizer CacheKeyNormalizer { get; } =
         fixture.Service<SettingDefinitionCacheKeyNormalizer>();
 
     [Fact]
@@ -62,7 +62,7 @@ public class SettingDefinitionStoreTests(IntegrationTestFixture fixture) : IClas
     public async Task ShouldCacheDefinitions()
     {
         var result = await HybridCache.GetOrCreateAsync(
-            KeyNormalizer.Key,
+            CacheKeyNormalizer.Key,
             static _ => ValueTask.FromResult<SettingDefinitionCacheItem?>(null),
             new HybridCacheEntryOptions {Flags = HybridCacheEntryFlags.DisableUnderlyingData},
             cancellationToken: CancellationToken.None);
@@ -72,7 +72,7 @@ public class SettingDefinitionStoreTests(IntegrationTestFixture fixture) : IClas
         await Store.GetListAsync(); // populates cache
 
         result = await HybridCache.GetOrCreateAsync(
-            KeyNormalizer.Key,
+            CacheKeyNormalizer.Key,
             static _ => ValueTask.FromResult<SettingDefinitionCacheItem?>(null),
             new HybridCacheEntryOptions {Flags = HybridCacheEntryFlags.DisableUnderlyingData},
             cancellationToken: CancellationToken.None);

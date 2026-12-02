@@ -9,13 +9,13 @@ namespace Allegory.Axiom.Setting;
 
 public class SettingDefinitionCacheInvalidator(
     HybridCache cache,
-    SettingDefinitionCacheKeyNormalizer keyNormalizer,
+    SettingDefinitionCacheKeyNormalizer cacheKeyNormalizer,
     IUnitOfWorkManager unitOfWorkManager) :
     ILocalEventHandler<EntityChanged<SettingDefinitionRecord>>
 {
     protected HybridCache Cache { get; } = cache;
     protected IUnitOfWorkManager UnitOfWorkManager { get; } = unitOfWorkManager;
-    protected SettingDefinitionCacheKeyNormalizer KeyNormalizer { get; } = keyNormalizer;
+    protected SettingDefinitionCacheKeyNormalizer CacheKeyNormalizer { get; } = cacheKeyNormalizer;
 
     public Task HandleAsync(EntityChanged<SettingDefinitionRecord> payload)
     {
@@ -23,7 +23,7 @@ public class SettingDefinitionCacheInvalidator(
 
         uow.AddHook(
             UnitOfWorkHookPoint.AfterComplete,
-            async () => { await Cache.RemoveAsync(KeyNormalizer.Key); },
+            async () => { await Cache.RemoveAsync(CacheKeyNormalizer.Key); },
             PriorityLevel.Highest);
 
         return Task.CompletedTask;

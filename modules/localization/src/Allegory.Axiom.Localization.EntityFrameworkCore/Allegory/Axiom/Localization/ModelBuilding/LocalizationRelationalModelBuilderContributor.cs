@@ -13,7 +13,7 @@ public class LocalizationRelationalModelBuilderContributor : LocalizationModelBu
     {
         builder.Entity<LocalizationRecord>(e =>
         {
-            e.ToTable(DbDefaults.TablePrefix + "Localizations", DbDefaults.Schema);
+            e.ToTable(LocalizationDefaults.TablePrefix + "Localizations", LocalizationDefaults.Schema);
         });
     }
 }

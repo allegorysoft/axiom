@@ -13,7 +13,7 @@ public class SettingDefinitionCacheInvalidatorTests(
     protected HybridCache HybridCache { get; } = fixture.Service<HybridCache>();
     protected ISettingDefinitionStore Store { get; } = fixture.Service<ISettingDefinitionStore>();
 
-    protected SettingDefinitionCacheKeyNormalizer KeyNormalizer { get; } =
+    protected SettingDefinitionCacheKeyNormalizer CacheKeyNormalizer { get; } =
         fixture.Service<SettingDefinitionCacheKeyNormalizer>();
 
     protected ISettingDefinitionRecordRepository Repository { get; } =
@@ -25,7 +25,7 @@ public class SettingDefinitionCacheInvalidatorTests(
         await Store.GetListAsync(); // populates cache
 
         var result = await HybridCache.GetOrCreateAsync(
-            KeyNormalizer.Key,
+            CacheKeyNormalizer.Key,
             static _ => ValueTask.FromResult<SettingDefinitionCacheItem?>(null),
             new HybridCacheEntryOptions {Flags = HybridCacheEntryFlags.DisableUnderlyingData},
             cancellationToken: CancellationToken.None);
@@ -37,7 +37,7 @@ public class SettingDefinitionCacheInvalidatorTests(
         });
 
         result = await HybridCache.GetOrCreateAsync(
-            KeyNormalizer.Key,
+            CacheKeyNormalizer.Key,
             static _ => ValueTask.FromResult<SettingDefinitionCacheItem?>(null),
             new HybridCacheEntryOptions {Flags = HybridCacheEntryFlags.DisableUnderlyingData},
             cancellationToken: CancellationToken.None);

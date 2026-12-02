@@ -11,7 +11,7 @@ namespace Allegory.Axiom.Setting;
 
 public class SettingDefinitionStore(
     ILogger<SettingDefinitionStore> logger,
-    SettingDefinitionCacheKeyNormalizer keyNormalizer,
+    SettingDefinitionCacheKeyNormalizer cacheKeyNormalizer,
     HybridCache hybridCache,
     ISettingDefinitionRecordRepository repository,
     IUnitOfWorkManager unitOfWorkManager) :
@@ -21,7 +21,7 @@ public class SettingDefinitionStore(
     protected HybridCache HybridCache { get; } = hybridCache;
     protected ISettingDefinitionRecordRepository Repository { get; } = repository;
     protected IUnitOfWorkManager UnitOfWorkManager { get; } = unitOfWorkManager;
-    protected SettingDefinitionCacheKeyNormalizer KeyNormalizer { get; } = keyNormalizer;
+    protected SettingDefinitionCacheKeyNormalizer CacheKeyNormalizer { get; } = cacheKeyNormalizer;
     protected HybridCacheEntryOptions ReadCacheOptions { get; } = new() {Expiration = TimeSpan.FromDays(1)};
 
     public virtual async ValueTask<ImmutableArray<SettingDefinition>> GetListAsync()
@@ -41,7 +41,7 @@ public class SettingDefinitionStore(
     protected virtual async ValueTask<FrozenDictionary<string, SettingDefinition>> GetDefinitionListAsync()
     {
         var cache = await HybridCache.GetOrCreateAsync(
-            KeyNormalizer.Key,
+            CacheKeyNormalizer.Key,
             this,
             static async (instance, ct) =>
             {
