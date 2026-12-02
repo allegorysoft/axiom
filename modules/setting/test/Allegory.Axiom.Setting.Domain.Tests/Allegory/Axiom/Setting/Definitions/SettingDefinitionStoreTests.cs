@@ -61,6 +61,9 @@ public class SettingDefinitionStoreTests(IntegrationTestFixture fixture) : IClas
     [Fact]
     public async Task ShouldCacheDefinitions()
     {
+        // cache might populated by other tests
+        await HybridCache.RemoveAsync(CacheKeyNormalizer.Key, CancellationToken.None);
+
         var result = await HybridCache.GetOrCreateAsync(
             CacheKeyNormalizer.Key,
             static _ => ValueTask.FromResult<SettingDefinitionCacheItem?>(null),
