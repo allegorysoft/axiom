@@ -4,7 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Shouldly;
 using Xunit;
 
-namespace Allegory.Axiom.Setting.Definitions;
+namespace Allegory.Axiom.Setting;
 
 public class SettingDefinitionProviderTests(IntegrationTestFixture fixture) : IClassFixture<IntegrationTestFixture>
 {

@@ -2,7 +2,7 @@ using System.Text.Json;
 using Shouldly;
 using Xunit;
 
-namespace Allegory.Axiom.Setting.Definitions;
+namespace Allegory.Axiom.Setting;
 
 public class SettingDefinitionTests
 {

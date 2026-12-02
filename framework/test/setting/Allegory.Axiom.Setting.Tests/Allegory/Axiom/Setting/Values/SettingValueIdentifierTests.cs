@@ -1,7 +1,7 @@
 using Shouldly;
 using Xunit;
 
-namespace Allegory.Axiom.Setting.Values;
+namespace Allegory.Axiom.Setting;
 
 public class SettingValueIdentifierTests
 {
