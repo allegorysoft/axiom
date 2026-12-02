@@ -10,8 +10,7 @@ public class SettingValueTests
     [Fact]
     public void ShouldCreate()
     {
-        var element = JsonSerializer.SerializeToElement("test-value");
-        var value = new SettingValue(element);
+        var value = SettingValue.Create("test-value");
 
         value.Value.ValueKind.ShouldBe(JsonValueKind.String);
         value.Value.GetString().ShouldBe("test-value");
@@ -20,8 +19,7 @@ public class SettingValueTests
     [Fact]
     public void ShouldDeserializeString()
     {
-        var element = JsonSerializer.SerializeToElement("hello world");
-        var value = new SettingValue(element);
+        var value = SettingValue.Create("hello world");
 
         value.Get<string>().ShouldBe("hello world");
     }
@@ -29,8 +27,7 @@ public class SettingValueTests
     [Fact]
     public void ShouldDeserializeInt()
     {
-        var element = JsonSerializer.SerializeToElement(42);
-        var value = new SettingValue(element);
+        var value = SettingValue.Create(42);
 
         value.Get<int>().ShouldBe(42);
     }
@@ -38,8 +35,7 @@ public class SettingValueTests
     [Fact]
     public void ShouldDeserializeBool()
     {
-        var element = JsonSerializer.SerializeToElement(true);
-        var value = new SettingValue(element);
+        var value = SettingValue.Create(true);
 
         value.Get<bool>().ShouldBeTrue();
     }
@@ -47,8 +43,7 @@ public class SettingValueTests
     [Fact]
     public void ShouldDeserializeArray()
     {
-        var element = JsonSerializer.SerializeToElement(new[] {1, 2, 3});
-        var value = new SettingValue(element);
+        var value = SettingValue.Create(new[] {1, 2, 3});
 
         value.Get<int[]>().ShouldBe([1, 2, 3]);
     }
@@ -56,9 +51,7 @@ public class SettingValueTests
     [Fact]
     public void ShouldDeserializeComplexObject()
     {
-        var obj = new TestObject {Name = "Test", Value = 123};
-        var element = JsonSerializer.SerializeToElement(obj);
-        var value = new SettingValue(element);
+        var value = SettingValue.Create(new TestObject {Name = "Test", Value = 123});
 
         var result = value.Get<TestObject>();
 
@@ -69,8 +62,7 @@ public class SettingValueTests
     [Fact]
     public void ShouldDeserializeEnumFromString()
     {
-        var element = JsonSerializer.SerializeToElement("Value2");
-        var value = new SettingValue(element);
+        var value = SettingValue.Create("Value2");
 
         value.Get<TestEnum>().ShouldBe(TestEnum.Value2);
     }
@@ -78,8 +70,7 @@ public class SettingValueTests
     [Fact]
     public void ShouldCacheDeserializedObject()
     {
-        var element = JsonSerializer.SerializeToElement("cached-value");
-        var value = new SettingValue(element);
+        var value = SettingValue.Create("cached-value");
 
         var first = value.Get<string>();
         var second = value.Get<string>();
@@ -90,8 +81,7 @@ public class SettingValueTests
     [Fact]
     public void ShouldThrowWhenDeserializeToWrongType()
     {
-        var element = JsonSerializer.SerializeToElement("not-a-number");
-        var value = new SettingValue(element);
+        var value = SettingValue.Create("not-a-number");
 
         value.Get<string>().ShouldBe("not-a-number");
 
@@ -101,8 +91,7 @@ public class SettingValueTests
     [Fact]
     public void ShouldHandleNumberFromString()
     {
-        var element = JsonSerializer.SerializeToElement("123");
-        var value = new SettingValue(element);
+        var value = SettingValue.Create("123");
 
         value.Get<int>().ShouldBe(123);
     }

@@ -24,8 +24,8 @@ public class SettingValueCacheInvalidatorTests(
     public async Task ShouldInvalidateCache()
     {
         const string name = "SettingValueCacheInvalidatorTest.Setting";
-        var identifier = new SettingValueIdentifier(ISettingValueContributor.Global, null);
-        new SettingValue(JsonElement.Parse("1"));
+        var identifier = SettingValueIdentifier.Global;
+        SettingValue.Create(1);
         // populates cache
         await Store.FindAsync(name, identifier);
 

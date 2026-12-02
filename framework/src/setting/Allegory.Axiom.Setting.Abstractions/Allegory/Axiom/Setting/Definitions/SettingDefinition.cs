@@ -1,6 +1,5 @@
 ﻿using System.Collections.Immutable;
 using System.ComponentModel;
-using System.Text.Json;
 
 namespace Allegory.Axiom.Setting;
 
@@ -27,7 +26,7 @@ public sealed class SettingDefinition(
     {
         return new SettingDefinition(
             name,
-            new SettingValue(JsonSerializer.SerializeToElement(defaultValue)),
+            SettingValue.Create(defaultValue),
             isPublic,
             isEncrypted,
             contributors);
@@ -55,7 +54,7 @@ public sealed class SettingDefinition(
     {
         return new SettingDefinition(
             Name,
-            new SettingValue(JsonSerializer.SerializeToElement(defaultValue)),
+            SettingValue.Create(defaultValue),
             isPublic ?? IsPublic,
             isEncrypted ?? IsEncrypted,
             contributors ?? Contributors);

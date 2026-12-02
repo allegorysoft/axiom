@@ -19,7 +19,7 @@ public class TenantSettingValueContributor(
     {
         return Store.FindAsync(
             definition.Name,
-            new SettingValueIdentifier(Name, TenantContextAccessor.Current?.Id.ToString()));
+            SettingValueIdentifier.Tenant(TenantContextAccessor.Current?.Id));
     }
 
     public virtual ValueTask<ImmutableDictionary<string, SettingValue>> FindAsync(
@@ -27,6 +27,6 @@ public class TenantSettingValueContributor(
     {
         return Store.FindAsync(
             definitions.Select(x => x.Name),
-            new SettingValueIdentifier(Name, TenantContextAccessor.Current?.Id.ToString()));
+            SettingValueIdentifier.Tenant(TenantContextAccessor.Current?.Id));
     }
 }

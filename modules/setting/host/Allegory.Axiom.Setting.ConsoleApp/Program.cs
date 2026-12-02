@@ -57,7 +57,7 @@ internal sealed class AppPackage : IConfigureApplication, IInitializeApplication
 
         await manager.SetAsync(
             setting,
-            new SettingValueIdentifier(ISettingValueContributor.Tenant, null),
+            SettingValueIdentifier.Tenant(null),
             "ahmetfarukulu");
     }
 }

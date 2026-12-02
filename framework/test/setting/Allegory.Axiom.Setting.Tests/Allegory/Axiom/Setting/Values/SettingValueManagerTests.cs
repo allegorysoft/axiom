@@ -42,18 +42,18 @@ public class SettingValueManagerTests(
 
         await Store.SetAsync(
             TestContributor.Setting1,
-            new SettingValueIdentifier(ISettingValueContributor.User, "user-123"),
-            new SettingValue(JsonSerializer.SerializeToElement("user-value")));
+            SettingValueIdentifier.User("user-123"),
+            SettingValue.Create("user-value"));
 
         await Store.SetAsync(
             TestContributor.Setting1,
-            new SettingValueIdentifier(ISettingValueContributor.Tenant, Tenant.Id.ToString()),
-            new SettingValue(JsonSerializer.SerializeToElement("tenant-value")));
+            SettingValueIdentifier.Tenant(Tenant.Id),
+            SettingValue.Create("tenant-value"));
 
         await Store.SetAsync(
             TestContributor.Setting1,
-            new SettingValueIdentifier(ISettingValueContributor.Global, null),
-            new SettingValue(JsonSerializer.SerializeToElement("global-value")));
+            SettingValueIdentifier.Global,
+            SettingValue.Create("global-value"));
 
         TenantContextAccessor.Set(Tenant);
         Thread.CurrentPrincipal = User;
@@ -67,18 +67,18 @@ public class SettingValueManagerTests(
     {
         await Store.SetAsync(
             TestContributor.Setting1,
-            new SettingValueIdentifier(ISettingValueContributor.User, "user-123"),
-            new SettingValue(JsonSerializer.SerializeToElement("user-value")));
+            SettingValueIdentifier.User("user-123"),
+            SettingValue.Create("user-value"));
 
         await Store.SetAsync(
             TestContributor.Setting1,
-            new SettingValueIdentifier(ISettingValueContributor.Tenant, Tenant.Id.ToString()),
-            new SettingValue(JsonSerializer.SerializeToElement("tenant-value")));
+            SettingValueIdentifier.Tenant(Tenant.Id),
+            SettingValue.Create("tenant-value"));
 
         await Store.SetAsync(
             TestContributor.Setting1,
-            new SettingValueIdentifier(ISettingValueContributor.Global, null),
-            new SettingValue(JsonSerializer.SerializeToElement("global-value")));
+            SettingValueIdentifier.Global,
+            SettingValue.Create("global-value"));
 
         TenantContextAccessor.Set(Tenant);
         // No user
@@ -107,13 +107,13 @@ public class SettingValueManagerTests(
 
         await Store.SetAsync(
             TestContributor.Filtered,
-            new SettingValueIdentifier(ISettingValueContributor.User, "user-123"),
-            new SettingValue(JsonSerializer.SerializeToElement("user-value")));
+            SettingValueIdentifier.User("user-123"),
+            SettingValue.Create("user-value"));
 
         await Store.SetAsync(
             TestContributor.Filtered,
-            new SettingValueIdentifier(ISettingValueContributor.Tenant, Tenant.Id.ToString()),
-            new SettingValue(JsonSerializer.SerializeToElement("tenant-value")));
+            SettingValueIdentifier.Tenant(Tenant.Id),
+            SettingValue.Create("tenant-value"));
 
         TenantContextAccessor.Set(Tenant);
         Thread.CurrentPrincipal = User;
@@ -128,12 +128,10 @@ public class SettingValueManagerTests(
         const string content = "secret-password";
 
         var json = JsonSerializer.Serialize(content);
-        var encrypted = JsonSerializer.SerializeToElement(EncryptionService.Encrypt(json));
-
         await Store.SetAsync(
             TestContributor.Encrypted,
-            new SettingValueIdentifier(ISettingValueContributor.Global, null),
-            new SettingValue(encrypted));
+            SettingValueIdentifier.Global,
+            SettingValue.Create(EncryptionService.Encrypt(json)));
 
         var result = await Manager.FindAsync<string>(TestContributor.Encrypted);
 
@@ -151,8 +149,8 @@ public class SettingValueManagerTests(
         // Setting is not encrypted, but value was stored encrypted (shouldn't happen in practice)
         await Store.SetAsync(
             TestContributor.Plain,
-            new SettingValueIdentifier(ISettingValueContributor.Global, null),
-            new SettingValue(JsonSerializer.SerializeToElement(encrypted)));
+            SettingValueIdentifier.Global,
+            SettingValue.Create(encrypted));
 
         var result = await Manager.FindAsync<string>(TestContributor.Plain);
 
@@ -177,7 +175,7 @@ public class SettingValueManagerTests(
 
         await Manager.SetAsync(
             TestContributor.Smtp,
-            new SettingValueIdentifier(ISettingValueContributor.Global, null),
+            SettingValueIdentifier.Global,
             config);
 
         var result = await Manager.FindAsync<SmtpSetting>(TestContributor.Smtp);
@@ -218,13 +216,13 @@ public class SettingValueManagerTests(
     {
         await Store.SetAsync(
             TestContributor.Setting1,
-            new SettingValueIdentifier(ISettingValueContributor.Global, null),
-            new SettingValue(JsonSerializer.SerializeToElement("value-a")));
+            SettingValueIdentifier.Global,
+            SettingValue.Create("value-a"));
 
         await Store.SetAsync(
             TestContributor.Setting2,
-            new SettingValueIdentifier(ISettingValueContributor.Global, null),
-            new SettingValue(JsonSerializer.SerializeToElement("value-b")));
+            SettingValueIdentifier.Global,
+            SettingValue.Create("value-b"));
 
         var result = await Manager.FindAsync(
         [
@@ -244,18 +242,18 @@ public class SettingValueManagerTests(
     {
         await Store.SetAsync(
             TestContributor.Setting1,
-            new SettingValueIdentifier(ISettingValueContributor.User, "user-123"),
-            new SettingValue(JsonSerializer.SerializeToElement("user-a")));
+            SettingValueIdentifier.User("user-123"),
+            SettingValue.Create("user-a"));
 
         await Store.SetAsync(
             TestContributor.Setting1,
-            new SettingValueIdentifier(ISettingValueContributor.Tenant, Tenant.Id.ToString()),
-            new SettingValue(JsonSerializer.SerializeToElement("tenant-a")));
+            SettingValueIdentifier.Tenant(Tenant.Id),
+            SettingValue.Create("tenant-a"));
 
         await Store.SetAsync(
             TestContributor.Setting2,
-            new SettingValueIdentifier(ISettingValueContributor.Tenant, Tenant.Id.ToString()),
-            new SettingValue(JsonSerializer.SerializeToElement("tenant-b")));
+            SettingValueIdentifier.Tenant(Tenant.Id),
+            SettingValue.Create("tenant-b"));
 
         TenantContextAccessor.Set(Tenant);
         Thread.CurrentPrincipal = User;
@@ -271,12 +269,10 @@ public class SettingValueManagerTests(
         const string content = "secret-password";
 
         var json = JsonSerializer.Serialize(content);
-        var encrypted = JsonSerializer.SerializeToElement(EncryptionService.Encrypt(json));
-
         await Store.SetAsync(
             TestContributor.Encrypted,
-            new SettingValueIdentifier(ISettingValueContributor.Global, null),
-            new SettingValue(JsonSerializer.SerializeToElement(encrypted)));
+            SettingValueIdentifier.Global,
+            SettingValue.Create(EncryptionService.Encrypt(json)));
 
         var result = await Manager.FindAsync([TestContributor.Encrypted, TestContributor.Default]);
 
@@ -291,12 +287,12 @@ public class SettingValueManagerTests(
     {
         await Manager.SetAsync(
             TestContributor.Setting1,
-            new SettingValueIdentifier(ISettingValueContributor.Global, null),
+            SettingValueIdentifier.Global,
             "new-global-value");
 
         var stored = await Store.FindAsync(
             TestContributor.Setting1,
-            new SettingValueIdentifier(ISettingValueContributor.Global, null));
+            SettingValueIdentifier.Global);
 
         stored.ShouldNotBeNull();
         stored.Get<string>().ShouldBe("new-global-value");
@@ -309,12 +305,12 @@ public class SettingValueManagerTests(
 
         await Manager.SetAsync(
             TestContributor.Encrypted,
-            new SettingValueIdentifier(ISettingValueContributor.Global, null),
+            SettingValueIdentifier.Global,
             content);
 
         var stored = await Store.FindAsync(
             TestContributor.Encrypted,
-            new SettingValueIdentifier(ISettingValueContributor.Global, null));
+            SettingValueIdentifier.Global);
 
         stored.ShouldNotBeNull();
         stored!.Value.GetString().ShouldNotBe(content); // Stored encrypted
@@ -330,25 +326,25 @@ public class SettingValueManagerTests(
         // First set a global value
         await Manager.SetAsync(
             TestContributor.Setting1,
-            new SettingValueIdentifier(ISettingValueContributor.Global, null),
+            SettingValueIdentifier.Global,
             "global-value");
 
         // Then set tenant value to same value with checkFallbackValue=true (default)
         await Manager.SetAsync(
             TestContributor.Setting1,
-            new SettingValueIdentifier(ISettingValueContributor.Tenant, Tenant.Id.ToString()),
+            SettingValueIdentifier.Tenant(Tenant.Id),
             "global-value");
 
         // Tenant value should be removed (falls back to global)
         var tenantValue = await Store.FindAsync(
             TestContributor.Setting1,
-            new SettingValueIdentifier(ISettingValueContributor.Tenant, Tenant.Id.ToString()));
+            SettingValueIdentifier.Tenant(Tenant.Id));
         tenantValue.ShouldBeNull();
 
         // Global value should still exist
         var globalValue = await Store.FindAsync(
             TestContributor.Setting1,
-            new SettingValueIdentifier(ISettingValueContributor.Global, null));
+            SettingValueIdentifier.Global);
         globalValue.ShouldNotBeNull();
         globalValue!.Get<string>().ShouldBe("global-value");
     }
@@ -358,17 +354,17 @@ public class SettingValueManagerTests(
     {
         await Manager.SetAsync(
             TestContributor.Setting1,
-            new SettingValueIdentifier(ISettingValueContributor.Global, null),
+            SettingValueIdentifier.Global,
             "global-value");
 
         await Manager.SetAsync(
             TestContributor.Setting1,
-            new SettingValueIdentifier(ISettingValueContributor.Tenant, Tenant.Id.ToString()),
+            SettingValueIdentifier.Tenant(Tenant.Id),
             "tenant-value");
 
         var tenantValue = await Store.FindAsync(
             TestContributor.Setting1,
-            new SettingValueIdentifier(ISettingValueContributor.Tenant, Tenant.Id.ToString()));
+            SettingValueIdentifier.Tenant(Tenant.Id));
         tenantValue.ShouldNotBeNull();
         tenantValue!.Get<string>().ShouldBe("tenant-value");
     }
@@ -378,21 +374,21 @@ public class SettingValueManagerTests(
     {
         await Manager.SetAsync(
             TestContributor.Setting1,
-            new SettingValueIdentifier(ISettingValueContributor.Global, null),
+            SettingValueIdentifier.Global,
             "global-value");
 
         // Explicitly disable fallback check - should store even if equals fallback
         await Manager.SetAsync(
             TestContributor.Setting1,
-            new SettingValueIdentifier(ISettingValueContributor.Tenant, Tenant.Id.ToString()),
+            SettingValueIdentifier.Tenant(Tenant.Id),
             "global-value",
             checkFallbackValue: false);
 
         var tenantValue = await Store.FindAsync(
             TestContributor.Setting1,
-            new SettingValueIdentifier(ISettingValueContributor.Tenant, Tenant.Id.ToString()));
+            SettingValueIdentifier.Tenant(Tenant.Id));
         tenantValue.ShouldNotBeNull();
-        tenantValue!.Get<string>().ShouldBe("global-value");
+        tenantValue.Get<string>().ShouldBe("global-value");
     }
 
     [Fact]
@@ -403,7 +399,8 @@ public class SettingValueManagerTests(
         {
             await Manager.SetAsync(
                 TestContributor.Filtered,
-                new SettingValueIdentifier(ISettingValueContributor.User, "user-123"), "user-value");
+                SettingValueIdentifier.User("user-123"),
+                "user-value");
         });
 
         exception.Code.ShouldBe(SettingExceptionCodes.ContributorNotAllowed);

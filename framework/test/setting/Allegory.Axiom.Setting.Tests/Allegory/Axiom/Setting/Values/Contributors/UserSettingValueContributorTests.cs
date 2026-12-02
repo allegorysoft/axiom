@@ -1,6 +1,5 @@
 using System.Security.Claims;
 using System.Security.Principal;
-using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Allegory.Axiom.Security.Principal;
@@ -48,21 +47,23 @@ public class UserSettingValueContributorTests : IClassFixture<IntegrationTestFix
 
         await Store.SetAsync(
             "TestSetting",
-            new SettingValueIdentifier(ISettingValueContributor.User, User1.Identity!.FindNameIdentifier()),
-            new SettingValue(JsonSerializer.SerializeToElement("user-1-value")));
+            SettingValueIdentifier.User(User1.Identity!.GetNameIdentifier()),
+            SettingValue.Create("user-1-value"));
 
         await Store.SetAsync(
             "TestSetting",
-            new SettingValueIdentifier(ISettingValueContributor.User, User2.Identity!.FindNameIdentifier()),
-            new SettingValue(JsonSerializer.SerializeToElement("user-2-value")));
+            SettingValueIdentifier.User(User2.Identity!.GetNameIdentifier()),
+            SettingValue.Create("user-2-value"));
 
         Thread.CurrentPrincipal = User1;
         var result = await Contributor.FindAsync(definition);
+
         result.ShouldNotBeNull();
         result!.Get<string>().ShouldBe("user-1-value");
 
         Thread.CurrentPrincipal = User2;
         var result2 = await Contributor.FindAsync(definition);
+
         result2.ShouldNotBeNull();
         result2.Get<string>().ShouldBe("user-2-value");
     }
@@ -74,6 +75,7 @@ public class UserSettingValueContributorTests : IClassFixture<IntegrationTestFix
 
         Thread.CurrentPrincipal = User1;
         var result = await Contributor.FindAsync(definition);
+
         result.ShouldBeNull();
     }
 
@@ -85,6 +87,7 @@ public class UserSettingValueContributorTests : IClassFixture<IntegrationTestFix
 
         Thread.CurrentPrincipal = userWithoutSub;
         var result = await Contributor.FindAsync(definition);
+
         result.ShouldBeNull();
     }
 
@@ -98,20 +101,16 @@ public class UserSettingValueContributorTests : IClassFixture<IntegrationTestFix
             new SettingDefinition("Setting3")
         };
 
-        await Store.SetAsync(
-            "Setting1",
-            new SettingValueIdentifier(ISettingValueContributor.User, User1.Identity!.FindNameIdentifier()),
-            new SettingValue(JsonSerializer.SerializeToElement("value1")));
-        await Store.SetAsync(
-            "Setting3",
-            new SettingValueIdentifier(ISettingValueContributor.User, User1.Identity!.FindNameIdentifier()),
-            new SettingValue(JsonSerializer.SerializeToElement("value3")));
+        var userId = User1.Identity!.GetNameIdentifier();
+        var identifier = SettingValueIdentifier.User(userId);
+
+        await Store.SetAsync("Setting1", identifier, SettingValue.Create("value1"));
+        await Store.SetAsync("Setting3", identifier, SettingValue.Create("value3"));
 
         Thread.CurrentPrincipal = User1;
         var result = await Contributor.FindAsync(definitions);
 
         result.Count.ShouldBe(2);
-        result["Setting1"].ShouldNotBeNull();
         result["Setting1"]!.Get<string>().ShouldBe("value1");
         result["Setting3"]!.Get<string>().ShouldBe("value3");
         result.ShouldNotContainKey("Setting2");

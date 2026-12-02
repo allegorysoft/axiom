@@ -1,4 +1,3 @@
-using System.Text.Json;
 using System.Threading.Tasks;
 using Shouldly;
 using Xunit;
@@ -21,7 +20,7 @@ public class DefaultSettingValueContributorTests
     {
         var definition = new SettingDefinition(
             "TestSetting",
-            defaultValue: new SettingValue(JsonSerializer.SerializeToElement("default-value")));
+            SettingValue.Create("default-value"));
 
         var result = await Contributor.FindAsync(definition);
 
@@ -46,10 +45,10 @@ public class DefaultSettingValueContributorTests
         {
             new SettingDefinition(
                 "Setting1",
-                defaultValue: new SettingValue(JsonSerializer.SerializeToElement("value1"))),
+                defaultValue: SettingValue.Create("value1")),
             new SettingDefinition(
                 "Setting2",
-                defaultValue: new SettingValue(JsonSerializer.SerializeToElement("value2"))),
+                defaultValue: SettingValue.Create("value2")),
             new SettingDefinition("Setting3") // No default
         };
 

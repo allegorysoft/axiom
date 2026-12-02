@@ -1,4 +1,3 @@
-using System.Text.Json;
 using System.Threading.Tasks;
 using Shouldly;
 using Xunit;
@@ -30,8 +29,8 @@ public class GlobalSettingValueContributorTests
 
         await Store.SetAsync(
             "TestSetting",
-            new SettingValueIdentifier(ISettingValueContributor.Global, null),
-            new SettingValue(JsonSerializer.SerializeToElement("global-value")));
+            SettingValueIdentifier.Global,
+            SettingValue.Create("global-value"));
 
         var result = await Contributor.FindAsync(definition);
 
@@ -59,36 +58,29 @@ public class GlobalSettingValueContributorTests
             new SettingDefinition("Setting3")
         };
 
-        await Store.SetAsync(
-            "Setting1",
-            new SettingValueIdentifier(ISettingValueContributor.Global, null),
-            new SettingValue(JsonSerializer.SerializeToElement("value1")));
-        await Store.SetAsync(
-            "Setting3",
-            new SettingValueIdentifier(ISettingValueContributor.Global, null),
-            new SettingValue(JsonSerializer.SerializeToElement("value3")));
+        await Store.SetAsync("Setting1", SettingValueIdentifier.Global, SettingValue.Create("value1"));
+        await Store.SetAsync("Setting3", SettingValueIdentifier.Global, SettingValue.Create("value3"));
 
         var result = await Contributor.FindAsync(definitions);
 
         result.Count.ShouldBe(2);
-        result["Setting1"].ShouldNotBeNull();
         result["Setting1"]!.Get<string>().ShouldBe("value1");
         result["Setting3"]!.Get<string>().ShouldBe("value3");
         result.ShouldNotContainKey("Setting2");
     }
 
     [Fact]
-    public async Task FindAsyncShouldUseCorrectIdentifier()
+    public async Task ShouldUseGlobalIdentifier()
     {
         var definition = new SettingDefinition("TestSetting");
 
         await Store.SetAsync(
             "TestSetting",
-            new SettingValueIdentifier(ISettingValueContributor.Global, "wrong-key"),
-            new SettingValue(JsonSerializer.SerializeToElement("should-not-find")));
+            SettingValueIdentifier.User("user-123"),
+            SettingValue.Create("user-value"));
 
         var result = await Contributor.FindAsync(definition);
 
-        result.ShouldBeNull(); // Key should be null for Global
+        result.ShouldBeNull();
     }
 }

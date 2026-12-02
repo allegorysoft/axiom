@@ -11,7 +11,7 @@ public class SettingDefinitionTests
     {
         var definition = new SettingDefinition(
             "TestSetting",
-            defaultValue: new SettingValue(JsonSerializer.SerializeToElement("default")),
+            defaultValue: SettingValue.Create("default"),
             isPublic: true,
             isEncrypted: true,
             contributors: ["Contributor1", "Contributor2"]);
