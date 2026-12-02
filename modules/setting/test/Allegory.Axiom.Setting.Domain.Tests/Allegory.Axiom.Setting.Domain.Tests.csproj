@@ -17,8 +17,4 @@
         <ProjectReference Include="..\..\..\..\framework\src\core\Allegory.Axiom.TestBase\Allegory.Axiom.TestBase.csproj"/>
     </ItemGroup>
 
-    <ItemGroup>
-        <Compile Remove="Allegory\Axiom\Setting\SettingDomainTestFixture.cs"/>
-    </ItemGroup>
-
 </Project>
