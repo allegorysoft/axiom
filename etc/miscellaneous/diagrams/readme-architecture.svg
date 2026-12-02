@@ -1,0 +1,153 @@
+<svg width="1200" height="760" viewBox="0 0 1200 760" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="archTitle archDesc">
+  <title id="archTitle">Axiom architecture at a glance</title>
+  <desc id="archDesc">Application modules sit on top of the Axiom framework, which provides modularity, dependency injection, interception, unit of work, data access, caching, eventing, multi-tenancy, localization, security, settings, file providers, distributed locking, and observability, running on .NET, ASP.NET Core, and EF Core.</desc>
+
+  <defs>
+    <linearGradient id="archBg" x1="0" y1="0" x2="1200" y2="760" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B1220"/>
+      <stop offset="1" stop-color="#0D1626"/>
+    </linearGradient>
+
+    <linearGradient id="axiomStroke" x1="80" y1="290" x2="1120" y2="540" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0096FC" stop-opacity="0.65"/>
+      <stop offset="0.55" stop-color="#9E5FF3" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#FF318E" stop-opacity="0.55"/>
+    </linearGradient>
+
+    <linearGradient id="axiomWash" x1="600" y1="290" x2="600" y2="540" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0E1A2E"/>
+      <stop offset="1" stop-color="#111326"/>
+    </linearGradient>
+
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10V0Z" fill="#3B5A85"/>
+    </marker>
+
+    <marker id="arrowSoft" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10V0Z" fill="#2C4264"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="760" rx="24" fill="url(#archBg)"/>
+
+  <text x="64" y="70" fill="#F4F7FC" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="30" font-weight="650" letter-spacing="-0.6">Architecture at a glance</text>
+  <text x="64" y="102" fill="#8FA3BF" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="400">One composition model from your modules down to the platform.</text>
+
+  <!-- Application -->
+  <rect x="120" y="150" width="960" height="96" rx="18" fill="#101A2E" stroke="#24334F"/>
+  <text x="148" y="181" fill="#7E92AE" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="600" letter-spacing="1.8">YOUR APPLICATION</text>
+
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="500">
+    <rect x="148" y="196" width="92" height="34" rx="9" fill="#16233C" stroke="#2B4062"/>
+    <text x="194" y="218" text-anchor="middle" fill="#D7E2F2">Sales</text>
+
+    <rect x="252" y="196" width="104" height="34" rx="9" fill="#16233C" stroke="#2B4062"/>
+    <text x="304" y="218" text-anchor="middle" fill="#D7E2F2">Billing</text>
+
+    <rect x="368" y="196" width="112" height="34" rx="9" fill="#16233C" stroke="#2B4062"/>
+    <text x="424" y="218" text-anchor="middle" fill="#D7E2F2">Identity</text>
+
+    <rect x="492" y="196" width="150" height="34" rx="9" fill="#16233C" stroke="#2B4062"/>
+    <text x="567" y="218" text-anchor="middle" fill="#D7E2F2">Custom modules</text>
+  </g>
+
+  <text x="1052" y="218" text-anchor="end" fill="#6F829E" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13">business logic stays here</text>
+
+  <!-- Arrow to Axiom -->
+  <line x1="600" y1="246" x2="600" y2="282" stroke="#3B5A85" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="616" y="273" fill="#7E92AE" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12">discovered and composed automatically</text>
+
+  <!-- Axiom panel -->
+  <rect x="80" y="290" width="1040" height="250" rx="24" fill="url(#axiomWash)" stroke="url(#axiomStroke)"/>
+
+  <g transform="translate(110 314) scale(0.85)">
+    <path d="M33.928 13.7512C34.5729 13.3544 35.4775 13.6111 35.6301 14.3528C35.8725 15.5306 35.9999 16.7505 35.9999 18.0001C35.9999 27.9411 27.9411 36 18 36C16.7504 36 15.5306 35.8726 14.3527 35.6302C13.611 35.4775 13.3544 34.573 13.7511 33.9281C14.0062 33.5134 14.4924 33.2819 14.9701 33.3756C15.9504 33.5677 16.9635 33.6686 18 33.6686C26.6535 33.6686 33.6685 26.6535 33.6685 18.0001C33.6685 16.9635 33.5677 15.9505 33.3755 14.9702C33.2819 14.4925 33.5134 14.0063 33.928 13.7512Z" fill="#0096FC"/>
+    <path d="M17.9999 0C19.2494 0 20.4692 0.127322 21.647 0.3697C22.3887 0.52233 22.6454 1.42684 22.2486 2.07179C21.9935 2.48643 21.5074 2.71792 21.0297 2.62429C20.0494 2.43218 19.0364 2.3314 17.9999 2.3314C9.34644 2.3314 2.3314 9.34644 2.3314 17.9999C2.3314 19.0364 2.43218 20.0494 2.62429 21.0297C2.71792 21.5074 2.48643 21.9935 2.07179 22.2486C1.42684 22.6454 0.52233 22.3887 0.3697 21.647C0.127322 20.4692 0 19.2494 0 17.9999C0 8.05883 8.05883 0 17.9999 0Z" fill="#FF318E"/>
+    <path d="M25.131 1.80604L29.5017 6.21112L35.502 4.62849L31.1312 0.223412L25.131 1.80604Z" fill="#77C8FF"/>
+    <path d="M29.5017 6.21112L27.8673 12.2166L33.8676 10.634L35.502 4.62849L29.5017 6.21112Z" fill="#0096FC"/>
+    <path d="M29.5017 6.21112L25.131 1.80604L23.4966 7.81155L27.8673 12.2166L29.5017 6.21112Z" fill="#007CEC"/>
+    <path d="M0.332031 28.1945L6.45635 29.2838L10.4618 24.5246L4.33751 23.4353L0.332031 28.1945Z" fill="#FF73AF"/>
+    <path d="M6.45635 29.2838L8.58148 35.1496L12.587 30.3904L10.4618 24.5246L6.45635 29.2838Z" fill="#FF318E"/>
+    <path d="M6.45635 29.2838L0.332031 28.1945L2.45717 34.0603L8.58148 35.1496L6.45635 29.2838Z" fill="#C30A5B"/>
+  </g>
+
+  <text x="150" y="336" fill="#F4F7FC" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="600">Axiom framework</text>
+  <text x="1096" y="336" text-anchor="end" fill="#7E92AE" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12">one container · one lifecycle · one application model</text>
+
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="500">
+    <!-- Row 1 -->
+    <rect x="104" y="360" width="128" height="54" rx="12" fill="#111D33" stroke="#28405F"/>
+    <text x="168" y="392" text-anchor="middle" fill="#DCE6F4">Modularity</text>
+
+    <rect x="248" y="360" width="128" height="54" rx="12" fill="#111D33" stroke="#28405F"/>
+    <text x="312" y="392" text-anchor="middle" fill="#DCE6F4">Dependency injection</text>
+
+    <rect x="392" y="360" width="128" height="54" rx="12" fill="#111D33" stroke="#28405F"/>
+    <text x="456" y="392" text-anchor="middle" fill="#DCE6F4">Interception</text>
+
+    <rect x="536" y="360" width="128" height="54" rx="12" fill="#13213A" stroke="#3A4F86"/>
+    <text x="600" y="392" text-anchor="middle" fill="#E8EEF9">Unit of work</text>
+
+    <rect x="680" y="360" width="128" height="54" rx="12" fill="#111D33" stroke="#28405F"/>
+    <text x="744" y="392" text-anchor="middle" fill="#DCE6F4">Data &amp; EF Core</text>
+
+    <rect x="824" y="360" width="128" height="54" rx="12" fill="#111D33" stroke="#28405F"/>
+    <text x="888" y="392" text-anchor="middle" fill="#DCE6F4">Caching</text>
+
+    <rect x="968" y="360" width="128" height="54" rx="12" fill="#111D33" stroke="#28405F"/>
+    <text x="1032" y="392" text-anchor="middle" fill="#DCE6F4">Event bus</text>
+
+    <!-- Row 2 -->
+    <rect x="104" y="432" width="128" height="54" rx="12" fill="#111D33" stroke="#28405F"/>
+    <text x="168" y="464" text-anchor="middle" fill="#DCE6F4">Multi-tenancy</text>
+
+    <rect x="248" y="432" width="128" height="54" rx="12" fill="#111D33" stroke="#28405F"/>
+    <text x="312" y="464" text-anchor="middle" fill="#DCE6F4">Localization</text>
+
+    <rect x="392" y="432" width="128" height="54" rx="12" fill="#111D33" stroke="#28405F"/>
+    <text x="456" y="464" text-anchor="middle" fill="#DCE6F4">Security</text>
+
+    <rect x="536" y="432" width="128" height="54" rx="12" fill="#111D33" stroke="#28405F"/>
+    <text x="600" y="464" text-anchor="middle" fill="#DCE6F4">Settings</text>
+
+    <rect x="680" y="432" width="128" height="54" rx="12" fill="#111D33" stroke="#28405F"/>
+    <text x="744" y="464" text-anchor="middle" fill="#DCE6F4">File providers</text>
+
+    <rect x="824" y="432" width="128" height="54" rx="12" fill="#111D33" stroke="#28405F"/>
+    <text x="888" y="464" text-anchor="middle" fill="#DCE6F4">Distributed locking</text>
+
+    <rect x="968" y="432" width="128" height="54" rx="12" fill="#111D33" stroke="#28405F"/>
+    <text x="1032" y="464" text-anchor="middle" fill="#DCE6F4">Observability</text>
+  </g>
+
+  <!-- Arrow to platform -->
+  <line x1="600" y1="542" x2="600" y2="576" stroke="#2C4264" stroke-width="1.5" marker-end="url(#arrowSoft)"/>
+  <text x="616" y="566" fill="#6F829E" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12">runs on the platform you already use</text>
+
+  <!-- Platform -->
+  <rect x="120" y="582" width="960" height="90" rx="18" fill="#101A2E" stroke="#24334F"/>
+  <text x="148" y="614" fill="#7E92AE" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="600" letter-spacing="1.8">PLATFORM</text>
+  <text x="148" y="644" fill="#DCE6F4" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600">.NET 11+</text>
+
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="500">
+    <rect x="454" y="610" width="118" height="34" rx="9" fill="#16233C" stroke="#2B4062"/>
+    <text x="513" y="632" text-anchor="middle" fill="#D7E2F2">ASP.NET Core</text>
+
+    <rect x="582" y="610" width="78" height="34" rx="9" fill="#16233C" stroke="#2B4062"/>
+    <text x="621" y="632" text-anchor="middle" fill="#D7E2F2">EF Core</text>
+
+    <rect x="670" y="610" width="72" height="34" rx="9" fill="#16233C" stroke="#2B4062"/>
+    <text x="706" y="632" text-anchor="middle" fill="#D7E2F2">Redis</text>
+
+    <rect x="752" y="610" width="98" height="34" rx="9" fill="#16233C" stroke="#2B4062"/>
+    <text x="801" y="632" text-anchor="middle" fill="#D7E2F2">RabbitMQ</text>
+
+    <rect x="860" y="610" width="92" height="34" rx="9" fill="#16233C" stroke="#2B4062"/>
+    <text x="906" y="632" text-anchor="middle" fill="#D7E2F2">MongoDB</text>
+
+    <rect x="962" y="610" width="90" height="34" rx="9" fill="#16233C" stroke="#2B4062"/>
+    <text x="1007" y="632" text-anchor="middle" fill="#D7E2F2">OpenTelemetry</text>
+  </g>
+
+  <text x="64" y="724" fill="#5F7290" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12">Axiom integrates with the platform instead of replacing it. Adopt only the packages you need.</text>
+</svg>

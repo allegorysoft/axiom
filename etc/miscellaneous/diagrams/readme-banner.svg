@@ -1,0 +1,60 @@
+<svg width="1200" height="300" viewBox="0 0 1200 300" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="bannerTitle bannerDesc">
+  <title id="bannerTitle">Axiom</title>
+  <desc id="bannerDesc">Axiom, the modular .NET application framework.</desc>
+
+  <defs>
+    <linearGradient id="bannerBg" x1="0" y1="0" x2="1200" y2="300" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#070B14"/>
+      <stop offset="0.55" stop-color="#0B1426"/>
+      <stop offset="1" stop-color="#101B33"/>
+    </linearGradient>
+
+    <radialGradient id="bannerGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse"
+      gradientTransform="translate(1002 150) rotate(90) scale(190)">
+      <stop stop-color="#0096FC" stop-opacity="0.18"/>
+      <stop offset="0.55" stop-color="#FF318E" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#0B1426" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="logoRingA" x1="36" y1="14" x2="15" y2="35" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0096FC"/>
+      <stop offset="1" stop-color="#FF318E"/>
+    </linearGradient>
+
+    <linearGradient id="logoRingB" x1="22" y1="1" x2="2" y2="22" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0096FC"/>
+      <stop offset="1" stop-color="#FF318E"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="300" rx="24" fill="url(#bannerBg)"/>
+  <rect width="1200" height="300" rx="24" fill="url(#bannerGlow)"/>
+
+  <g opacity="0.55" stroke="#2A3A57" stroke-width="1" stroke-dasharray="3 8">
+    <circle cx="1002" cy="150" r="112"/>
+    <circle cx="1002" cy="150" r="148"/>
+  </g>
+
+  <g>
+    <circle cx="1088" cy="222" r="5" fill="#77C8FF"/>
+    <circle cx="916" cy="78" r="4" fill="#FF73AF"/>
+    <circle cx="1141" cy="100" r="4" fill="#0DC4CA"/>
+    <circle cx="863" cy="201" r="3.5" fill="#FCB36A"/>
+  </g>
+
+  <g transform="translate(930 78) scale(4)">
+    <path d="M33.928 13.7512C34.5729 13.3544 35.4775 13.6111 35.6301 14.3528C35.8725 15.5306 35.9999 16.7505 35.9999 18.0001C35.9999 27.9411 27.9411 36 18 36C16.7504 36 15.5306 35.8726 14.3527 35.6302C13.611 35.4775 13.3544 34.573 13.7511 33.9281C14.0062 33.5134 14.4924 33.2819 14.9701 33.3756C15.9504 33.5677 16.9635 33.6686 18 33.6686C26.6535 33.6686 33.6685 26.6535 33.6685 18.0001C33.6685 16.9635 33.5677 15.9505 33.3755 14.9702C33.2819 14.4925 33.5134 14.0063 33.928 13.7512Z" fill="url(#logoRingA)"/>
+    <path d="M17.9999 0C19.2494 0 20.4692 0.127322 21.647 0.3697C22.3887 0.52233 22.6454 1.42684 22.2486 2.07179C21.9935 2.48643 21.5074 2.71792 21.0297 2.62429C20.0494 2.43218 19.0364 2.3314 17.9999 2.3314C9.34644 2.3314 2.3314 9.34644 2.3314 17.9999C2.3314 19.0364 2.43218 20.0494 2.62429 21.0297C2.71792 21.5074 2.48643 21.9935 2.07179 22.2486C1.42684 22.6454 0.52233 22.3887 0.3697 21.647C0.127322 20.4692 0 19.2494 0 17.9999C0 8.05883 8.05883 0 17.9999 0Z" fill="url(#logoRingB)"/>
+    <path d="M25.131 1.80604L29.5017 6.21112L35.502 4.62849L31.1312 0.223412L25.131 1.80604Z" fill="#77C8FF"/>
+    <path d="M29.5017 6.21112L27.8673 12.2166L33.8676 10.634L35.502 4.62849L29.5017 6.21112Z" fill="#0096FC"/>
+    <path d="M29.5017 6.21112L25.131 1.80604L23.4966 7.81155L27.8673 12.2166L29.5017 6.21112Z" fill="#007CEC"/>
+    <path d="M0.332031 28.1945L6.45635 29.2838L10.4618 24.5246L4.33751 23.4353L0.332031 28.1945Z" fill="#FF73AF"/>
+    <path d="M6.45635 29.2838L8.58148 35.1496L12.587 30.3904L10.4618 24.5246L6.45635 29.2838Z" fill="#FF318E"/>
+    <path d="M6.45635 29.2838L0.332031 28.1945L2.45717 34.0603L8.58148 35.1496L6.45635 29.2838Z" fill="#C30A5B"/>
+  </g>
+
+  <text x="80" y="104" fill="#6F93C9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600" letter-spacing="2.4">OPEN-SOURCE .NET APPLICATION FRAMEWORK</text>
+  <text x="78" y="184" fill="#FFFFFF" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="64" font-weight="700" letter-spacing="-1.5">Axiom</text>
+  <text x="82" y="226" fill="#A9B9D2" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" font-weight="400">The modular .NET application framework</text>
+  <text x="82" y="258" fill="#6F829E" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="400">Compose modules. Keep business logic clean.</text>
+</svg>
