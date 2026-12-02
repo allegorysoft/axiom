@@ -1,20 +1,22 @@
 <p align="center">
-  <img src="etc/miscellaneous/diagrams/readme-banner.png" alt="Axiom  the modular .NET application framework" width="100%" />
+  <a href="https://axiomframework.dev" target="_blank" rel="noopener noreferrer">
+    <img src="etc/miscellaneous/diagrams/readme-banner.png" alt="Axiom - the modular .NET application framework" width="100%" />
+  </a>
 </p>
 
 <p align="center">
-  <a href="https://www.nuget.org/profiles/allegorysoft"><img alt="NuGet packages" src="https://img.shields.io/badge/NuGet-packages-004880?logo=nuget&amp;logoColor=white" /></a>
+  <a href="https://www.nuget.org/profiles/allegorysoft" target="_blank" rel="noopener noreferrer"><img alt="NuGet packages" src="https://img.shields.io/badge/NuGet-packages-004880?logo=nuget&amp;logoColor=white" /></a>
   <a href="LICENSE.md"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-22c55e" /></a>
   <img alt=".NET 11+" src="https://img.shields.io/badge/.NET-11%2B-512BD4?logo=dotnet&amp;logoColor=white" />
-  <a href="https://axiomframework.dev/docs"><img alt="Documentation" src="https://img.shields.io/badge/docs-axiomframework.dev-0096FC" /></a>
-  <a href="https://discord.com/invite/E8JfGEKcsj"><img alt="Discord" src="https://img.shields.io/badge/Discord-join-5865F2?logo=discord&amp;logoColor=white" /></a>
+  <a href="https://axiomframework.dev/docs" target="_blank" rel="noopener noreferrer"><img alt="Documentation" src="https://img.shields.io/badge/docs-axiomframework.dev-0096FC" /></a>
+  <a href="https://discord.com/invite/E8JfGEKcsj" target="_blank" rel="noopener noreferrer"><img alt="Discord" src="https://img.shields.io/badge/Discord-join-5865F2?logo=discord&amp;logoColor=white" /></a>
   <img alt="Status: early alpha" src="https://img.shields.io/badge/status-early%20alpha-f59e0b" />
 </p>
 
 <p align="center">
   Axiom is an open-source .NET framework for building modular business applications.<br />
-  Dependency injection, modular composition, data access, transactions, caching, eventing, multi-tenancy, localization, and more <br />
-  in one coherent foundation, so you can focus on your business logic.
+  It brings together dependency injection, modular composition, data access, transactions, caching, eventing, multi-tenancy, localization, and more into one coherent foundation.<br />
+  <a href="https://axiomframework.dev/docs" target="_blank" rel="noopener noreferrer">Explore the documentation</a>
 </p>
 
 > [!WARNING]
@@ -22,7 +24,11 @@
 
 ## Why Axiom
 
-Most applications end up rebuilding the same infrastructure: service registration, module boundaries, transaction handling, cache invalidation, integration events, localization, and tenancy. Axiom provides that infrastructure once, with a consistent composition model and lifecycle, while staying out of your domain code.
+Building business applications shouldn't mean rebuilding the same infrastructure every time.
+
+Most applications end up implementing the same foundational concerns: service registration, module boundaries, transaction handling, cache invalidation, integration events, localization, and tenancy.
+
+Axiom provides these capabilities through a consistent composition model and lifecycle, while staying out of your domain code.
 
 - **Compose, don't configure.** Modules are discovered from the dependency graph, and services register themselves through conventions or attributes.
 - **One transaction boundary.** A single unit of work coordinates services, repositories, local events, cache invalidation, and distributed events.
@@ -32,8 +38,29 @@ Most applications end up rebuilding the same infrastructure: service registratio
 ## Architecture at a glance
 
 <p align="center">
-  <img src="etc/miscellaneous/diagrams/readme-architecture.png" alt="Axiom sits between application modules and the .NET platform, providing modularity, dependency injection, interception, unit of work, data access, caching, eventing, multi-tenancy, localization, security, settings, file providers, distributed locking, and observability." width="100%" />
+  <img src="etc/miscellaneous/diagrams/readme-architecture.png" alt="Axiom architecture overview" width="100%" />
 </p>
+
+Axiom sits between your application modules and the .NET platform, providing a shared foundation for cross-cutting infrastructure without imposing application-specific abstractions on your domain.
+
+## One lifecycle for every operation
+
+<p align="center">
+  <img src="etc/miscellaneous/diagrams/readme-lifecycle.png" alt="Axiom unit of work lifecycle" width="100%" />
+</p>
+
+Whether an operation starts from an HTTP request, a distributed event, or an explicit `[UnitOfWork]` boundary, Axiom coordinates it through a single transactional lifecycle:
+
+1. Save changes.
+2. Dispatch local events.
+3. Commit the transaction.
+4. Invalidate caches.
+5. Execute after-commit hooks.
+6. Publish distributed events.
+
+Failures before commit roll back the transaction. Side effects that must not run on failure are deferred until the data is durable.
+
+Nested service calls automatically join the ambient unit of work, allowing the same lifecycle to follow an operation across module and service boundaries.
 
 ## What's included
 
@@ -54,90 +81,52 @@ Most applications end up rebuilding the same infrastructure: service registratio
 | **ASP.NET Core** | Endpoints, middleware, MVC, exception handling, and unit-of-work integration. |
 | **Observability** | OpenTelemetry tracing for unit of work and eventing. |
 
-Packages follow the `Allegory.Axiom.*` naming convention. Install only what you need  browse the full list on [NuGet](https://www.nuget.org/profiles/allegorysoft).
+Packages follow the `Allegory.Axiom.*` naming convention. Install only what you need.
 
-## Quick start
+Browse all available packages on <a href="https://www.nuget.org/profiles/allegorysoft" target="_blank" rel="noopener noreferrer">NuGet</a>.
 
-Requires the .NET 11 SDK. Install the hosting infrastructure:
+## Getting started
+
+Requires the .NET 11 SDK.
+
+Install the hosting packages:
 
 ```bash
-dotnet new console -n MyAxiomApp
-cd MyAxiomApp
 dotnet add package Allegory.Axiom.Hosting.Abstractions
 dotnet add package Microsoft.Extensions.Hosting
 ```
 
-Create a service. Implementing a marker interface is enough for Axiom to discover and register it:
+Integrate Axiom into your application with just two calls:
 
 ```csharp
-// Greeter.cs
-using Allegory.Axiom.DependencyInjection;
-
-namespace MyAxiomApp;
-
-public interface IGreeter
-{
-    string Greet(string name);
-}
-
-public sealed class Greeter : IGreeter, ITransientService
-{
-    public string Greet(string name) => $"Hello, {name}!";
-}
-```
-
-Configure the host and resolve the service:
-
-```csharp
-// Program.cs
-using Allegory.Axiom.Hosting;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Hosting;
-using MyAxiomApp;
-
 var builder = Host.CreateApplicationBuilder(args);
+
+// Configure Axiom and its modules.
 await builder.ConfigureApplicationAsync();
 
 var host = builder.Build();
+
+// Initialize the application and its modules.
 await host.InitializeApplicationAsync();
 
-var greeter = host.Services.GetRequiredService<IGreeter>();
-Console.WriteLine(greeter.Greet("Axiom"));
+await host.RunAsync();
 ```
 
-Run it with `dotnet run`. You should see `Hello, Axiom!`.
+That's it! Axiom discovers and configures your modules during application setup, then initializes them when the host starts.
 
-## One lifecycle for every operation
-
-<p align="center">
-  <img src="etc/miscellaneous/diagrams/readme-lifecycle.png" alt="A unit of work saves changes, dispatches local events, commits the transaction, then invalidates caches, runs after-commit hooks, and publishes distributed events. Failures before commit roll back." width="100%" />
-</p>
-
-When an operation starts  an HTTP request, a distributed event, or an explicit `[UnitOfWork]` boundary  Axiom opens a unit of work and runs the whole operation through one transactional lifecycle: save changes, dispatch local events, commit, then invalidate caches, run after-commit hooks, and publish distributed events. A failure before commit rolls everything back, while side effects that must not run on failure wait until the data is durable. Nested service calls join the ambient unit of work automatically, so the same boundary follows the operation across module and service boundaries.
-
-## Works with your stack
-
-Axiom runs on **.NET 11+** and uses the **ASP.NET Core** and **EF Core** you already have. Add **Redis**, **RabbitMQ**, **MongoDB**, or **OpenTelemetry** when you need them. Console apps, web APIs, and background workers share the same application model and the same set of modules.
-
-## Documentation
-
-Visit **[axiomframework.dev](https://axiomframework.dev)** for the project website, or jump into the docs:
-
-- [Getting started](https://axiomframework.dev/docs/get-started/overview)
-- [Dependency injection](https://axiomframework.dev/docs/concepts/dependency-injection)
-- [Modularity](https://axiomframework.dev/docs/concepts/modularity/overview)
-- [Interception](https://axiomframework.dev/docs/concepts/interception)
-- [Unit of work](https://axiomframework.dev/docs/concepts/unit-of-work)
-- [File providers](https://axiomframework.dev/docs/concepts/file-providers)
-- [Localization](https://axiomframework.dev/docs/concepts/localization)
-- [Multi-tenancy](https://axiomframework.dev/docs/concepts/multi-tenancy)
-- [Current user](https://axiomframework.dev/docs/concepts/current-user)
-- [Exception handling](https://axiomframework.dev/docs/concepts/exception-handling)
+Explore the <a href="https://axiomframework.dev/docs/get-started/overview" target="_blank" rel="noopener noreferrer">Getting started guide</a> for more details.
 
 ## Status and community
 
-Axiom is actively evolving. Follow the [open issues](https://github.com/allegorysoft/axiom/issues) or join the conversation on [Discord](https://discord.com/invite/E8JfGEKcsj), [Reddit](https://www.reddit.com/r/AxiomFramework/), and [NuGet](https://www.nuget.org/profiles/allegorysoft). Contributions are welcome.
+Axiom is actively evolving. Contributions, feedback, and discussions are welcome.
+
+- **Issues:** <a href="https://github.com/allegorysoft/axiom/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>
+- **Discussions:** <a href="https://discord.com/invite/E8JfGEKcsj" target="_blank" rel="noopener noreferrer">Discord</a>
+- **Community:** <a href="https://www.reddit.com/r/AxiomFramework/" target="_blank" rel="noopener noreferrer">Reddit</a>
+- **Packages:** <a href="https://www.nuget.org/profiles/allegorysoft" target="_blank" rel="noopener noreferrer">NuGet</a>
 
 ## License
 
-The open-source core  everything outside `/enterprise`  is licensed under the [MIT License](etc/licenses/MIT.md). Enterprise packages use the [PolyForm Internal Use License](etc/licenses/POLYFORM-Internal-Use.md), with a [Commercial License](etc/licenses/COMMERCIAL_LICENSE.md) available for commercial distribution.
+The open-source core, everything outside `/enterprise`, is licensed under the [MIT License](etc/licenses/MIT.md).
+
+Enterprise packages use the [PolyForm Internal Use License](etc/licenses/POLYFORM-Internal-Use.md), with a [Commercial License](etc/licenses/COMMERCIAL_LICENSE.md) available for commercial distribution.
