@@ -21,6 +21,10 @@
     <Project Path="framework/src/core/Allegory.Axiom.OpenTelemetry/Allegory.Axiom.OpenTelemetry.csproj" />
     <Project Path="framework/src/core/Allegory.Axiom.TestBase/Allegory.Axiom.TestBase.csproj" />
   </Folder>
+  <Folder Name="/framework/src/feature/">
+    <Project Path="framework/src/feature/Allegory.Axiom.Feature.Abstractions/Allegory.Axiom.Feature.Abstractions.csproj" />
+    <Project Path="framework/src/feature/Allegory.Axiom.Feature/Allegory.Axiom.Feature.csproj" />
+  </Folder>
   <Folder Name="/framework/src/file-provider/">
     <Project Path="framework/src/file-provider/Allegory.Axiom.FileProvider.Abstractions/Allegory.Axiom.FileProvider.Abstractions.csproj" />
     <Project Path="framework/src/file-provider/Allegory.Axiom.FileProvider/Allegory.Axiom.FileProvider.csproj" />
@@ -116,6 +120,9 @@
     <Project Path="framework/test/event-bus/Allegory.Axiom.EventBus.Tests/Allegory.Axiom.EventBus.Tests.csproj" />
     <Project Path="framework/test/event-bus/Allegory.Axiom.EventBus.RabbitMQ.Tests/Allegory.Axiom.EventBus.RabbitMQ.Tests.csproj" />
   </Folder>
+  <Folder Name="/framework/test/feature/">
+    <Project Path="framework/test/feature/Allegory.Axiom.Feature.Tests/Allegory.Axiom.Feature.Tests.csproj" />
+  </Folder>
   <Folder Name="/framework/test/file-provider/">
     <Project Path="framework/test/file-provider/Allegory.Axiom.FileProvider.Tests/Allegory.Axiom.FileProvider.Tests.csproj" />
   </Folder>
@@ -159,6 +166,17 @@
     <Project Path="framework/test/unit-of-work/Allegory.Axiom.AspNetCore.UnitOfWork.Tests/Allegory.Axiom.AspNetCore.UnitOfWork.Tests.csproj" />
   </Folder>
   <Folder Name="/modules/" />
+  <Folder Name="/modules/feature/" />
+  <Folder Name="/modules/feature/host/">
+    <Project Path="modules/feature/host/Allegory.Axiom.Feature.ConsoleApp/Allegory.Axiom.Feature.ConsoleApp.csproj" />
+  </Folder>
+  <Folder Name="/modules/feature/src/">
+    <Project Path="modules/feature/src/Allegory.Axiom.Feature.Domain/Allegory.Axiom.Feature.Domain.csproj" />
+    <Project Path="modules/feature/src/Allegory.Axiom.Feature.EntityFrameworkCore/Allegory.Axiom.Feature.EntityFrameworkCore.csproj" />
+  </Folder>
+  <Folder Name="/modules/feature/test/">
+    <Project Path="modules/feature/test/Allegory.Axiom.Feature.Domain.Tests/Allegory.Axiom.Feature.Domain.Tests.csproj" />
+  </Folder>
   <Folder Name="/modules/localization/" />
   <Folder Name="/modules/localization/host/">
     <Project Path="modules/localization/host/Allegory.Axiom.Localization.ConsoleApp/Allegory.Axiom.Localization.ConsoleApp.csproj" />
