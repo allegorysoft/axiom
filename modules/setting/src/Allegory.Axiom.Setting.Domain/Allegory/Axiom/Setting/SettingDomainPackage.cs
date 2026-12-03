@@ -5,7 +5,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Allegory.Axiom.Setting;
 
-public sealed class SettingDomainPackage : IConfigureApplication
+internal sealed class SettingDomainPackage : IConfigureApplication
 {
     public static Task ConfigureAsync(IHostApplicationBuilder builder)
     {

@@ -181,6 +181,7 @@
   </Folder>
   <Folder Name="/modules/setting/src/">
     <Project Path="modules/setting/src/Allegory.Axiom.Setting.Domain/Allegory.Axiom.Setting.Domain.csproj" />
+    <Project Path="modules/setting/src/Allegory.Axiom.Setting.EntityFrameworkCore.MongoDB/Allegory.Axiom.Setting.EntityFrameworkCore.MongoDB.csproj" />
     <Project Path="modules/setting/src/Allegory.Axiom.Setting.EntityFrameworkCore/Allegory.Axiom.Setting.EntityFrameworkCore.csproj" />
   </Folder>
   <Folder Name="/modules/setting/test/">
