@@ -148,6 +148,7 @@
     <Project Path="framework/test/multi-tenancy/Allegory.Axiom.MultiTenancy.Tests/Allegory.Axiom.MultiTenancy.Tests.csproj" />
   </Folder>
   <Folder Name="/framework/test/playground/">
+    <Project Path="framework/test/playground/Allegory.Axiom.Aspire.ServiceDefaults/Allegory.Axiom.Aspire.ServiceDefaults.csproj" />
     <Project Path="framework/test/playground/Allegory.Axiom.Assembly1/Allegory.Axiom.Assembly1.csproj" />
     <Project Path="framework/test/playground/Allegory.Axiom.Assembly2/Allegory.Axiom.Assembly2.csproj" />
     <Project Path="framework/test/playground/Allegory.Axiom.Assembly3/Allegory.Axiom.Assembly3.csproj" />

@@ -30,6 +30,7 @@
         <PackageVersion Include="OpenTelemetry.Extensions.Hosting" Version="$(OpenTelemetryVersion)"/>
         <PackageVersion Include="OpenTelemetry.Instrumentation.AspNetCore" Version="$(OpenTelemetryVersion)"/>
         <PackageVersion Include="OpenTelemetry.Instrumentation.Http" Version="$(OpenTelemetryVersion)"/>
+        <PackageVersion Include="OpenTelemetry.Instrumentation.Runtime" Version="$(OpenTelemetryVersion)"/>
 
         <PackageVersion Include="RabbitMQ.Client" Version="7.3.0"/>
 
@@ -67,12 +68,14 @@
         <PackageVersion Include="Microsoft.Extensions.FileProviders.Physical" Version="$(RuntimePackageVersion)"/>
         <PackageVersion Include="Microsoft.Extensions.Hosting" Version="$(RuntimePackageVersion)"/>
         <PackageVersion Include="Microsoft.Extensions.Hosting.Abstractions" Version="$(RuntimePackageVersion)"/>
+        <PackageVersion Include="Microsoft.Extensions.Http.Resilience" Version="$(RuntimePackageVersion)"/>
         <PackageVersion Include="Microsoft.Extensions.Localization" Version="$(RuntimePackageVersion)"/>
         <PackageVersion Include="Microsoft.Extensions.Localization.Abstractions" Version="$(RuntimePackageVersion)"/>
         <PackageVersion Include="Microsoft.Extensions.Logging" Version="$(RuntimePackageVersion)"/>
         <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="$(RuntimePackageVersion)"/>
         <PackageVersion Include="Microsoft.Extensions.Options" Version="$(RuntimePackageVersion)"/>
         <PackageVersion Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="$(RuntimePackageVersion)"/>
+        <PackageVersion Include="Microsoft.Extensions.ServiceDiscovery" Version="$(RuntimePackageVersion)"/>
         <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="$(RuntimePackageVersion)"/>
         <PackageVersion Include="System.IO.Hashing" Version="$(RuntimePackageVersion)"/>
         <PackageVersion Include="System.Text.Json" Version="$(RuntimePackageVersion)"/>

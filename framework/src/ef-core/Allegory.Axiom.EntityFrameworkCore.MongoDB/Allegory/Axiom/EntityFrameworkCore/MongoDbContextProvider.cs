@@ -20,7 +20,8 @@ public class MongoDbContextProvider<TContext>(
     IOptions<AxiomDbContextOptions<TContext>> options,
     IConnectionStringProvider connectionStringProvider,
     DbContextOptions<TContext> dbContextOptions) :
-    DbContextProvider<TContext>(dbContextFactory, unitOfWorkManager, options, connectionStringProvider), IDisposable
+    DbContextProvider<TContext>(dbContextFactory, unitOfWorkManager, options, connectionStringProvider),
+    IDisposable
     where TContext : DbContext
 {
     protected DbContextOptions<TContext> DbContextOptions { get; } = dbContextOptions;
