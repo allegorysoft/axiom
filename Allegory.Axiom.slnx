@@ -180,6 +180,7 @@
   </Folder>
   <Folder Name="/modules/localization/" />
   <Folder Name="/modules/localization/host/">
+    <Project Path="modules/localization/host/Allegory.Axiom.Localization.AppHost/Allegory.Axiom.Localization.AppHost.csproj" />
     <Project Path="modules/localization/host/Allegory.Axiom.Localization.ConsoleApp/Allegory.Axiom.Localization.ConsoleApp.csproj" />
     <Project Path="modules/localization/host/Allegory.Axiom.Localization.WebApp1/Allegory.Axiom.Localization.WebApp1.csproj" />
     <Project Path="modules/localization/host/Allegory.Axiom.Localization.WebApp2/Allegory.Axiom.Localization.WebApp2.csproj" />

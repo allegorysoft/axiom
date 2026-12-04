@@ -17,6 +17,7 @@ internal sealed class WebApp1Package : IConfigureApplication, IInitializeApplica
 {
     public static Task ConfigureAsync(IHostApplicationBuilder builder)
     {
+        builder.AddAspNetCoreServiceDefaults();
         ConfigureAxiom(builder);
 
         return Task.CompletedTask;
@@ -50,6 +51,8 @@ internal sealed class WebApp1Package : IConfigureApplication, IInitializeApplica
         await TryCreateDatabaseAsync(host);
 
         var app = host.GetWebApplication();
+
+        app.MapDefaultEndpoints();
 
         app.UseRequestLocalization();
         app.UseExceptionHandler();
