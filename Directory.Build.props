@@ -21,12 +21,19 @@
     </ItemGroup>
 
     <PropertyGroup>
+        <IsHostProject>$(MSBuildProjectDirectory.Replace('\', '/').Contains('/host/'))</IsHostProject>
+    </PropertyGroup>
+
+    <PropertyGroup Condition="'$(IsHostProject)' == 'true'">
+        <IsPackable>false</IsPackable>
+        <WarnOnPackingNonPackableProject>false</WarnOnPackingNonPackableProject>
+    </PropertyGroup>
+
+    <PropertyGroup>
         <IsTestProject>$(MSBuildProjectDirectory.Replace('\', '/').Contains('/test/'))</IsTestProject>
-        <IsPackable Condition="$([System.String]::Copy('$(MSBuildProjectDirectory)').Replace('\', '/').Contains('/host/'))">false</IsPackable>
     </PropertyGroup>
 
     <PropertyGroup Condition="'$(IsTestProject)' == 'true'">
-        <IsPackable>false</IsPackable>
         <OutputType>Exe</OutputType>
         <UseMicrosoftTestingPlatformRunner>true</UseMicrosoftTestingPlatformRunner>
     </PropertyGroup>
