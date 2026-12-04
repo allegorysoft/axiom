@@ -5,17 +5,21 @@ const string name = "localizations";
 var builder = DistributedApplication.CreateBuilder(args);
 
 var postgresPassword = builder.AddParameter("postgres-password", secret: true);
-var postgres = builder.AddPostgres("postgres")
+var postgres = builder.AddPostgres("postgres", port: 5432)
     .WithDataVolume($"{name}.postgres")
     .WithPassword(postgresPassword)
-    .WithPgAdmin();
-
+    .WithPgAdmin(e => e.WithHostPort(5050));
 var database = postgres.AddDatabase(name);
 
-var redis = builder.AddRedis("redis")
+var redisPassword = builder.AddParameter("redis-password", secret: true);
+var redis = builder.AddRedis("redis", 6379)
     .WithDataVolume($"{name}.redis")
+    .WithPassword(redisPassword)
     .WithRedisInsight(insight =>
-        insight.WithDataVolume($"{name}.redis-insight"));
+    {
+        insight.WithDataVolume($"{name}.redis-insight");
+        insight.WithHostPort(5540);
+    });
 
 var consoleApp = builder.AddDotnetProject(
         "ConsoleApp",
