@@ -195,6 +195,7 @@
   </Folder>
   <Folder Name="/modules/setting/" />
   <Folder Name="/modules/setting/host/">
+    <Project Path="modules/setting/host/Allegory.Axiom.Setting.AppHost/Allegory.Axiom.Setting.AppHost.csproj" />
     <Project Path="modules/setting/host/Allegory.Axiom.Setting.ConsoleApp/Allegory.Axiom.Setting.ConsoleApp.csproj" />
     <Project Path="modules/setting/host/Allegory.Axiom.Setting.WebApp1/Allegory.Axiom.Setting.WebApp1.csproj" />
     <Project Path="modules/setting/host/Allegory.Axiom.Setting.WebApp2/Allegory.Axiom.Setting.WebApp2.csproj" />
