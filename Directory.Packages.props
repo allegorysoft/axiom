@@ -4,6 +4,7 @@
         <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
         <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
         <RuntimePackageVersion>11.0.0</RuntimePackageVersion>
+        <AspireVersion>17.0.1</AspireVersion>
         <OpenTelemetryVersion>1.21.0</OpenTelemetryVersion>
         <FusionCacheVersion>2.10.0</FusionCacheVersion>
         <TestcontainersVersion>4.17.0</TestcontainersVersion>
@@ -30,6 +31,7 @@
         <PackageVersion Include="OpenTelemetry.Extensions.Hosting" Version="$(OpenTelemetryVersion)"/>
         <PackageVersion Include="OpenTelemetry.Instrumentation.AspNetCore" Version="$(OpenTelemetryVersion)"/>
         <PackageVersion Include="OpenTelemetry.Instrumentation.Http" Version="$(OpenTelemetryVersion)"/>
+        <PackageVersion Include="OpenTelemetry.Instrumentation.Runtime" Version="$(OpenTelemetryVersion)"/>
 
         <PackageVersion Include="RabbitMQ.Client" Version="7.3.0"/>
 
@@ -41,6 +43,11 @@
         <!-- General Section End -->
 
         <!-- Official Microsoft Section Begin -->
+        <PackageVersion Include="Aspire.Hosting.AppHost" Version="$(AspireVersion)"/>
+        <PackageVersion Include="Aspire.Hosting.Dotnet" Version="$(AspireVersion)"/>
+        <PackageVersion Include="Aspire.Hosting.PostgreSQL" Version="$(AspireVersion)"/>
+        <PackageVersion Include="Aspire.Hosting.Redis" Version="$(AspireVersion)"/>
+
         <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="$(RuntimePackageVersion)"/>
         <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="$(RuntimePackageVersion)"/>
 
@@ -67,12 +74,14 @@
         <PackageVersion Include="Microsoft.Extensions.FileProviders.Physical" Version="$(RuntimePackageVersion)"/>
         <PackageVersion Include="Microsoft.Extensions.Hosting" Version="$(RuntimePackageVersion)"/>
         <PackageVersion Include="Microsoft.Extensions.Hosting.Abstractions" Version="$(RuntimePackageVersion)"/>
+        <PackageVersion Include="Microsoft.Extensions.Http.Resilience" Version="$(RuntimePackageVersion)"/>
         <PackageVersion Include="Microsoft.Extensions.Localization" Version="$(RuntimePackageVersion)"/>
         <PackageVersion Include="Microsoft.Extensions.Localization.Abstractions" Version="$(RuntimePackageVersion)"/>
         <PackageVersion Include="Microsoft.Extensions.Logging" Version="$(RuntimePackageVersion)"/>
         <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="$(RuntimePackageVersion)"/>
         <PackageVersion Include="Microsoft.Extensions.Options" Version="$(RuntimePackageVersion)"/>
         <PackageVersion Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="$(RuntimePackageVersion)"/>
+        <PackageVersion Include="Microsoft.Extensions.ServiceDiscovery" Version="$(RuntimePackageVersion)"/>
         <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="$(RuntimePackageVersion)"/>
         <PackageVersion Include="System.IO.Hashing" Version="$(RuntimePackageVersion)"/>
         <PackageVersion Include="System.Text.Json" Version="$(RuntimePackageVersion)"/>

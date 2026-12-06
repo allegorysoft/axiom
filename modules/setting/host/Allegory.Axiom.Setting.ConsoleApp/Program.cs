@@ -19,6 +19,8 @@ internal sealed class AppPackage : IConfigureApplication, IInitializeApplication
 {
     public static Task ConfigureAsync(IHostApplicationBuilder builder)
     {
+        builder.AddServiceDefaults();
+
         builder.Services.ConfigureAxiomDbContext<SettingDbContext>(o =>
         {
             o.Configure(b => b.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
@@ -30,7 +32,7 @@ internal sealed class AppPackage : IConfigureApplication, IInitializeApplication
     public static async Task InitializeAsync(IHost host)
     {
         await MigrateDatabase(host);
-        await Test(host);
+        //await Test(host);
     }
 
     static async Task MigrateDatabase(IHost host)
@@ -58,6 +60,6 @@ internal sealed class AppPackage : IConfigureApplication, IInitializeApplication
         await manager.SetAsync(
             setting,
             SettingValueIdentifier.Tenant(null),
-            "ahmetfarukulu");
+            "custom-str");
     }
 }
