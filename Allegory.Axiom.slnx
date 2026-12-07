@@ -22,6 +22,7 @@
     <Project Path="framework/src/core/Allegory.Axiom.TestBase/Allegory.Axiom.TestBase.csproj" />
   </Folder>
   <Folder Name="/framework/src/feature/">
+    <Project Path="framework/src/feature/Allegory.Axiom.AspNetCore.Feature/Allegory.Axiom.AspNetCore.Feature.csproj" />
     <Project Path="framework/src/feature/Allegory.Axiom.Feature.Abstractions/Allegory.Axiom.Feature.Abstractions.csproj" />
     <Project Path="framework/src/feature/Allegory.Axiom.Feature/Allegory.Axiom.Feature.csproj" />
   </Folder>
@@ -169,7 +170,10 @@
   <Folder Name="/modules/" />
   <Folder Name="/modules/feature/" />
   <Folder Name="/modules/feature/host/">
+    <Project Path="modules/feature/host/Allegory.Axiom.Feature.AppHost/Allegory.Axiom.Feature.AppHost.csproj" />
     <Project Path="modules/feature/host/Allegory.Axiom.Feature.ConsoleApp/Allegory.Axiom.Feature.ConsoleApp.csproj" />
+    <Project Path="modules/feature/host/Allegory.Axiom.Feature.WebApp1/Allegory.Axiom.Feature.WebApp1.csproj" />
+    <Project Path="modules/feature/host/Allegory.Axiom.Feature.WebApp2/Allegory.Axiom.Feature.WebApp2.csproj" />
   </Folder>
   <Folder Name="/modules/feature/src/">
     <Project Path="modules/feature/src/Allegory.Axiom.Feature.Domain/Allegory.Axiom.Feature.Domain.csproj" />
