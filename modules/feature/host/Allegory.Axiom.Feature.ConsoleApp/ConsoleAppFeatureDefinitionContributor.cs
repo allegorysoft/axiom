@@ -13,16 +13,16 @@ public class ConsoleAppFeatureDefinitionContributor : IFeatureDefinitionContribu
         context.Add(FeatureDefinition.Create("Bool", true, isPublic: true));
         context.Add(FeatureDefinition.Create("String", "string-value", isPublic: true));
         context.Add(FeatureDefinition.Create("Datetime", DateTime.MinValue, isPublic: true));
-        context.Add(FeatureDefinition.Create("Complex", new ComplexSetting
+        context.Add(FeatureDefinition.Create("Complex", new ConsoleAppComplexFeature
         {
-            Host = "127.0.0.1",
-            Port = 1234
+            AllowedExtensions = ["pdf", "xml"],
+            MaxUserCount = 1234
         }, isPublic: true));
     }
 }
 
-public class ComplexSetting
+public class ConsoleAppComplexFeature
 {
-    public string Host { get; set; } = null!;
-    public int Port { get; set; }
+    public string[] AllowedExtensions { get; set; } = null!;
+    public int MaxUserCount { get; set; }
 }

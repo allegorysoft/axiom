@@ -15,8 +15,8 @@ public class WebApp1FeatureDefinitionContributor : IFeatureDefinitionContributor
         context.Add(FeatureDefinition.Create("WebApp1-Datetime", DateTime.MinValue, isPublic: true));
         context.Add(FeatureDefinition.Create("WebApp1-Complex", new WebApp1ComplexFeature
         {
-            Host = "127.0.0.1",
-            Port = 1234
+            AllowedExtensions = ["xml"],
+            MaxUserCount = 1234
         }, isPublic: true));
     }
 
@@ -31,6 +31,6 @@ public class WebApp1FeatureDefinitionContributor : IFeatureDefinitionContributor
 
 public class WebApp1ComplexFeature
 {
-    public string Host { get; set; } = null!;
-    public int Port { get; set; }
+    public string[] AllowedExtensions { get; set; } = null!;
+    public int MaxUserCount { get; set; }
 }

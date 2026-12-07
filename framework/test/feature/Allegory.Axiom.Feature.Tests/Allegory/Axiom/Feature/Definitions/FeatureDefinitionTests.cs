@@ -1,3 +1,4 @@
+using System;
 using Shouldly;
 using Xunit;
 
@@ -25,21 +26,23 @@ public class FeatureDefinitionTests
     {
         var definition = FeatureDefinition.Create(
             "TypedFeature",
-            new TestFeature {Host = "localhost", Port = 587});
+            new TestFeature {AllowedExtensions = ["pdf", "xml"], MaxUserCount = 587});
 
         definition.Name.ShouldBe("TypedFeature");
         definition.IsPublic.ShouldBeFalse();
 
         definition.DefaultValue.ShouldNotBeNull();
         var config = definition.DefaultValue.Get<TestFeature>();
-        config.Host.ShouldBe("localhost");
-        config.Port.ShouldBe(587);
+        config.AllowedExtensions.ShouldBe(["pdf", "xml"]);
+        config.MaxUserCount.ShouldBe(587);
     }
 
     [Fact]
     public void ShouldClonePreserveOriginalValues()
     {
-        var original = FeatureDefinition.Create("Original", new TestFeature {Host = "a", Port = 1});
+        var original = FeatureDefinition.Create(
+            "Original",
+            new TestFeature {AllowedExtensions = ["xml", "pdf"], MaxUserCount = 1});
         var cloned = original.Clone(isPublic: true);
 
         cloned.Name.ShouldBe("Original");
@@ -52,10 +55,10 @@ public class FeatureDefinitionTests
     {
         var original = FeatureDefinition.Create(
             "Original",
-            new TestFeature {Host = "a", Port = 1},
+            new TestFeature {AllowedExtensions = ["pdf"], MaxUserCount = 1},
             isPublic: true);
 
-        var cloned = original.Clone(new TestFeature {Host = "b", Port = 2});
+        var cloned = original.Clone(new TestFeature {AllowedExtensions = ["xml"], MaxUserCount = 2});
 
         cloned.Name.ShouldBe("Original");
         cloned.IsPublic.ShouldBeTrue();
@@ -63,13 +66,13 @@ public class FeatureDefinitionTests
         cloned.DefaultValue.ShouldNotBe(original.DefaultValue);
         cloned.DefaultValue.ShouldNotBeNull();
         var config = cloned.DefaultValue.Get<TestFeature>();
-        config.Host.ShouldBe("b");
-        config.Port.ShouldBe(2);
+        config.AllowedExtensions.ShouldBe(["xml"]);
+        config.MaxUserCount.ShouldBe(2);
     }
 }
 
 file class TestFeature
 {
-    public string Host { get; set; } = "";
-    public int Port { get; set; }
+    public string[] AllowedExtensions { get; set; } = Array.Empty<string>();
+    public int MaxUserCount { get; set; }
 }

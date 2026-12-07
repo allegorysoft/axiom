@@ -15,14 +15,14 @@ public class WebApp2FeatureDefinitionContributor : IFeatureDefinitionContributor
         context.Add(FeatureDefinition.Create("WebApp2-Datetime", DateTime.MinValue, isPublic: true));
         context.Add(FeatureDefinition.Create("WebApp2-Complex", new WebApp2ComplexFeature
         {
-            Host = "127.0.0.1",
-            Port = 1234
+            AllowedExtensions = ["excel"],
+            MaxUserCount = 1234
         }, isPublic: true));
     }
 }
 
 public class WebApp2ComplexFeature
 {
-    public string Host { get; set; } = null!;
-    public int Port { get; set; }
+    public string[] AllowedExtensions { get; set; } = null!;
+    public int MaxUserCount { get; set; }
 }
