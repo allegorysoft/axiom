@@ -45,6 +45,12 @@
     "vitest": "catalog:",
     "@testing-library/react": "catalog:",
     "@testing-library/jest-dom": "catalog:",
-    "jsdom": "catalog:"
+    "jsdom": "catalog:",
+    "@microsoft/kiota-abstractions": "catalog:",
+    "@microsoft/kiota-http-fetchlibrary": "catalog:",
+    "@microsoft/kiota-serialization-form": "catalog:",
+    "@microsoft/kiota-serialization-json": "catalog:",
+    "@microsoft/kiota-serialization-multipart": "catalog:",
+    "@microsoft/kiota-serialization-text": "catalog:"
   }
 }

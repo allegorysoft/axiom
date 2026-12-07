@@ -54,6 +54,13 @@ catalog:
   '@types/react': ^19
   '@types/react-dom': ^19
 
-  "typescript": "npm:@typescript/typescript6@~6.0.0"
-  "@typescript/native": "npm:typescript@~7.0.0"
+  'typescript': 'npm:@typescript/typescript6@~6.0.0'
+  '@typescript/native': 'npm:typescript@~7.0.0'
   json-server: ~0.17.0
+
+  '@microsoft/kiota-abstractions': '1.0.0-preview.115'
+  '@microsoft/kiota-http-fetchlibrary': '1.0.0-preview.115'
+  '@microsoft/kiota-serialization-form': '1.0.0-preview.115'
+  '@microsoft/kiota-serialization-json': '1.0.0-preview.115'
+  '@microsoft/kiota-serialization-multipart': '1.0.0-preview.115'
+  '@microsoft/kiota-serialization-text': '1.0.0-preview.115'

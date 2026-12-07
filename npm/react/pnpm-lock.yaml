@@ -188,6 +188,24 @@ catalogs:
     '@hugeicons/react':
       specifier: ~1.1.0
       version: 1.1.10
+    '@microsoft/kiota-abstractions':
+      specifier: 1.0.0-preview.115
+      version: 1.0.0-preview.115
+    '@microsoft/kiota-http-fetchlibrary':
+      specifier: 1.0.0-preview.115
+      version: 1.0.0-preview.115
+    '@microsoft/kiota-serialization-form':
+      specifier: 1.0.0-preview.115
+      version: 1.0.0-preview.115
+    '@microsoft/kiota-serialization-json':
+      specifier: 1.0.0-preview.115
+      version: 1.0.0-preview.115
+    '@microsoft/kiota-serialization-multipart':
+      specifier: 1.0.0-preview.115
+      version: 1.0.0-preview.115
+    '@microsoft/kiota-serialization-text':
+      specifier: 1.0.0-preview.115
+      version: 1.0.0-preview.115
     '@nx/js':
       specifier: ~23.3.0
       version: 23.3.1
@@ -298,21 +316,39 @@ importers:
 
   .:
     devDependencies:
+      '@microsoft/kiota-abstractions':
+        specifier: 'catalog:'
+        version: 1.0.0-preview.115
+      '@microsoft/kiota-http-fetchlibrary':
+        specifier: 'catalog:'
+        version: 1.0.0-preview.115
+      '@microsoft/kiota-serialization-form':
+        specifier: 'catalog:'
+        version: 1.0.0-preview.115
+      '@microsoft/kiota-serialization-json':
+        specifier: 'catalog:'
+        version: 1.0.0-preview.115
+      '@microsoft/kiota-serialization-multipart':
+        specifier: 'catalog:'
+        version: 1.0.0-preview.115
+      '@microsoft/kiota-serialization-text':
+        specifier: 'catalog:'
+        version: 1.0.0-preview.115
       '@nx/js':
         specifier: 'catalog:'
         version: 23.3.1(@babel/traverse@7.29.13(supports-color@7.2.0))(@swc-node/register@1.11.1(@swc/core@1.15.47(@swc/helpers@0.5.24))(@swc/types@0.1.28)(@typescript/typescript6@6.0.2)(supports-color@7.2.0))(@swc/core@1.15.47(@swc/helpers@0.5.24))(nx@23.3.1(@swc-node/register@1.11.1(@swc/core@1.15.47(@swc/helpers@0.5.24))(@swc/types@0.1.28)(@typescript/typescript6@6.0.2)(supports-color@7.2.0))(@swc/core@1.15.47(@swc/helpers@0.5.24)))(supports-color@7.2.0)
       '@nx/react':
         specifier: 'catalog:'
-        version: 23.3.1(@babel/core@7.29.13(supports-color@7.2.0))(@babel/traverse@7.29.13(supports-color@7.2.0))(@swc-node/register@1.11.1(@swc/core@1.15.47(@swc/helpers@0.5.24))(@swc/types@0.1.28)(@typescript/typescript6@6.0.2)(supports-color@7.2.0))(@swc/core@1.15.47(@swc/helpers@0.5.24))(@typescript/typescript6@6.0.2)(@zkochan/js-yaml@0.0.7)(debug@4.4.3(supports-color@7.2.0))(eslint@10.14.0(jiti@2.7.0)(supports-color@7.2.0))(express@4.22.3(supports-color@7.2.0))(nx@23.3.1(@swc-node/register@1.11.1(@swc/core@1.15.47(@swc/helpers@0.5.24))(@swc/types@0.1.28)(@typescript/typescript6@6.0.2)(supports-color@7.2.0))(@swc/core@1.15.47(@swc/helpers@0.5.24)))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(vite@8.3.6(@types/node@26.6.6)(jiti@2.7.0)(yaml@2.9.0))(vitest@5.1.0(@types/node@26.6.6)(jsdom@31.0.0)(vite@8.3.6(@types/node@26.6.6)(jiti@2.7.0)(yaml@2.9.0)))
+        version: 23.3.1(@babel/core@7.29.13(supports-color@7.2.0))(@babel/traverse@7.29.13(supports-color@7.2.0))(@swc-node/register@1.11.1(@swc/core@1.15.47(@swc/helpers@0.5.24))(@swc/types@0.1.28)(@typescript/typescript6@6.0.2)(supports-color@7.2.0))(@swc/core@1.15.47(@swc/helpers@0.5.24))(@typescript/typescript6@6.0.2)(@zkochan/js-yaml@0.0.7)(debug@4.4.3(supports-color@7.2.0))(eslint@10.14.0(jiti@2.7.0)(supports-color@7.2.0))(express@4.22.3(supports-color@7.2.0))(nx@23.3.1(@swc-node/register@1.11.1(@swc/core@1.15.47(@swc/helpers@0.5.24))(@swc/types@0.1.28)(@typescript/typescript6@6.0.2)(supports-color@7.2.0))(@swc/core@1.15.47(@swc/helpers@0.5.24)))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(vite@8.3.6(@types/node@26.6.6)(jiti@2.7.0)(yaml@2.9.0))(vitest@5.1.0(@opentelemetry/api@1.10.0)(@types/node@26.6.6)(jsdom@31.0.0)(vite@8.3.6(@types/node@26.6.6)(jiti@2.7.0)(yaml@2.9.0)))
       '@nx/vite':
         specifier: 'catalog:'
-        version: 23.3.1(820845cf9f2a19669fe2380345f900b9)
+        version: 23.3.1(64f1ae23037fa7d25ea78d398e429722)
       '@nx/vitest':
         specifier: 'catalog:'
-        version: 23.3.1(820845cf9f2a19669fe2380345f900b9)
+        version: 23.3.1(64f1ae23037fa7d25ea78d398e429722)
       '@nx/web':
         specifier: 'catalog:'
-        version: 23.3.1(fb30a645efd35597325e94d3459d4ded)
+        version: 23.3.1(5f7b66e9642c39316ab597921d2ff5d1)
       '@nx/workspace':
         specifier: 'catalog:'
         version: 23.3.1(@swc-node/register@1.11.1(@swc/core@1.15.47(@swc/helpers@0.5.24))(@swc/types@0.1.28)(@typescript/typescript6@6.0.2)(supports-color@7.2.0))(@swc/core@1.15.47(@swc/helpers@0.5.24))
@@ -330,7 +366,7 @@ importers:
         version: 4.3.5(vite@8.3.6(@types/node@26.6.6)(jiti@2.7.0)(yaml@2.9.0))
       '@testing-library/jest-dom':
         specifier: 'catalog:'
-        version: 7.0.1(@testing-library/dom@10.4.2)(vitest@5.1.0(@types/node@26.6.6)(jsdom@31.0.0)(vite@8.3.6(@types/node@26.6.6)(jiti@2.7.0)(yaml@2.9.0)))
+        version: 7.0.1(@testing-library/dom@10.4.2)(vitest@5.1.0(@opentelemetry/api@1.10.0)(@types/node@26.6.6)(jsdom@31.0.0)(vite@8.3.6(@types/node@26.6.6)(jiti@2.7.0)(yaml@2.9.0)))
       '@testing-library/react':
         specifier: 'catalog:'
         version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -378,7 +414,7 @@ importers:
         version: 4.1.1(vite@8.3.6(@types/node@26.6.6)(jiti@2.7.0)(yaml@2.9.0))
       vitest:
         specifier: 'catalog:'
-        version: 5.1.0(@types/node@26.6.6)(jsdom@31.0.0)(vite@8.3.6(@types/node@26.6.6)(jiti@2.7.0)(yaml@2.9.0))
+        version: 5.1.0(@opentelemetry/api@1.10.0)(@types/node@26.6.6)(jsdom@31.0.0)(vite@8.3.6(@types/node@26.6.6)(jiti@2.7.0)(yaml@2.9.0))
 
   apps/dev-app:
     dependencies:
@@ -461,6 +497,9 @@ importers:
 
   libs/core:
     dependencies:
+      '@microsoft/kiota-abstractions':
+        specifier: 'catalog:'
+        version: 1.0.0-preview.115
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -1396,6 +1435,24 @@ packages:
   '@keyv/serialize@1.1.1':
     resolution: {integrity: sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==}
 
+  '@microsoft/kiota-abstractions@1.0.0-preview.115':
+    resolution: {integrity: sha512-mxcVOC3ZjylHiNjx/Lb1ZnDpukjbPWeL7yOKOmzOgsO1JgTWuUvFc+cohahLWLG64NjAmmUlyERVnATCNdY1TA==}
+
+  '@microsoft/kiota-http-fetchlibrary@1.0.0-preview.115':
+    resolution: {integrity: sha512-IaVM4xaD3zabqSnQFTACU5awxl58eUnPExunPPenNF9fFSeIhu2YgNQDFcrOYbESaDhX48Gpt7G6ixI7PmK9Ag==}
+
+  '@microsoft/kiota-serialization-form@1.0.0-preview.115':
+    resolution: {integrity: sha512-WReS7/uT40C3C/LCz7vrG/I12kVenfunQ+zcsC9ZlvCLd49KywfiuBKX4SWY9yzWijnYfHIKC8YTH/yli4FweQ==}
+
+  '@microsoft/kiota-serialization-json@1.0.0-preview.115':
+    resolution: {integrity: sha512-AVOm4/h5KsHSJxqxTqobd9YtVEaP1h5rp5QwUmswT3IR4x9DJBLN6YSFA7B06F46eUHh9A2FZn6z+NfWGGZ6xw==}
+
+  '@microsoft/kiota-serialization-multipart@1.0.0-preview.115':
+    resolution: {integrity: sha512-vtO5Y68JKiU/OPcMETll788gxgAyjn1t3a9n4LiHLlyWEdUy+7LAZdQOhCsjhy2hpf/+/NjxEJgpVUrtUde5jg==}
+
+  '@microsoft/kiota-serialization-text@1.0.0-preview.115':
+    resolution: {integrity: sha512-IlkgU7aMX4YTnk+FRzX4ER7AzYwC/ksI5SDWiO9wLUAJiWzt+9Kio1eaY5Qc2YkxZnpL3TJgsEUWZkkeHs2mAg==}
+
   '@modelcontextprotocol/core@2.4.0':
     resolution: {integrity: sha512-z8QBKqdfXLPzkLQuG4xp8hrVEMm1PZ1IgxMN2sMbJiFiAKOWXnAzogXn2W4aqIBlP1ea6U5yiqVquvUNM1Cj6Q==}
     engines: {node: '>=20'}
@@ -1571,6 +1628,10 @@ packages:
 
   '@nx/workspace@23.3.1':
     resolution: {integrity: sha512-t5F+iaFM8aQA2GJaHrt1e66RVxHDSqVnCZ062y3M86i7O3fwV0i1O+U1Bf1Wbhh5nJdoUaAU1iMv+zsVq0V2fA==}
+
+  '@opentelemetry/api@1.10.0':
+    resolution: {integrity: sha512-lMkyes8iHrG+mk6WH7X70MdCLI2RS0FwNBY1PyQ8UemaijE2m5mv5A0Niy3HtbYTFrgkUEQjFMXmSAk2hQDuPQ==}
+    engines: {node: '>=8.0.0'}
 
   '@oxc-project/types@0.156.0':
     resolution: {integrity: sha512-1Duyg48TdJNdyhEB8Xn1L36bT9Pv6GUtlKjHxOys8xkaF/rQq3XJE+bAurSK/AgIz5mGFsb77cn9Pb20+WCScw==}
@@ -1969,6 +2030,9 @@ packages:
 
   '@standard-schema/utils@0.3.0':
     resolution: {integrity: sha512-e7Mew686owMaPJVNNLs55PUvgz371nKgwsc4vxE49zsODpJEnxgxRo2y/OKrqueavXgZNMDVj3DdHFlaSAeU8g==}
+
+  '@std-uritemplate/std-uritemplate@2.0.13':
+    resolution: {integrity: sha512-T1E3n3OUphqYkGWyOJt0MAUgKc1DO8TcGFdgX+iXmIOB+qXSNRVsQQDiV6S8o6blMqOOuL93hanYzH3PHyiI0g==}
 
   '@swc-node/core@1.15.0':
     resolution: {integrity: sha512-WAerrrl087WgenB92XG4Th2t0NQFfMNLYSe0sW2cEMMqM/LQmP4rozsDJl0vuzTrbewjpKQryxFXI+aYig/dBg==}
@@ -4467,6 +4531,9 @@ packages:
     resolution: {integrity: sha512-Al01C2JIBnO2CXCAPbpAl6sUiOZHeThGtHYNTa51JRw9PyWOCdr+9Ong05R4qg/Sk3+H645E8ov1h2c58ityNw==}
     engines: {node: '>=20.0.0'}
 
+  tinyduration@3.4.1:
+    resolution: {integrity: sha512-NemFoamVYn7TmtwZKZ3OiliM9fZkr6EWiTM+wKknco6POSy2gS689xx/pXip0JYp40HXpUw6k65CUYHWYUXdaA==}
+
   tinyexec@1.3.1:
     resolution: {integrity: sha512-GCvB3aoys96IuDFBMcTB46JOR6mdMtAToqwiW8JlWhsoh1mhHi/xn9ss/Dg7N555GiJyEt2qzoG/NHCwM6h1EA==}
     engines: {node: '>=18'}
@@ -5900,6 +5967,39 @@ snapshots:
 
   '@keyv/serialize@1.1.1': {}
 
+  '@microsoft/kiota-abstractions@1.0.0-preview.115':
+    dependencies:
+      '@opentelemetry/api': 1.10.0
+      '@std-uritemplate/std-uritemplate': 2.0.13
+      tinyduration: 3.4.1
+      tslib: 2.9.1
+
+  '@microsoft/kiota-http-fetchlibrary@1.0.0-preview.115':
+    dependencies:
+      '@microsoft/kiota-abstractions': 1.0.0-preview.115
+      '@opentelemetry/api': 1.10.0
+      tslib: 2.9.1
+
+  '@microsoft/kiota-serialization-form@1.0.0-preview.115':
+    dependencies:
+      '@microsoft/kiota-abstractions': 1.0.0-preview.115
+      tslib: 2.9.1
+
+  '@microsoft/kiota-serialization-json@1.0.0-preview.115':
+    dependencies:
+      '@microsoft/kiota-abstractions': 1.0.0-preview.115
+      tslib: 2.9.1
+
+  '@microsoft/kiota-serialization-multipart@1.0.0-preview.115':
+    dependencies:
+      '@microsoft/kiota-abstractions': 1.0.0-preview.115
+      tslib: 2.9.1
+
+  '@microsoft/kiota-serialization-text@1.0.0-preview.115':
+    dependencies:
+      '@microsoft/kiota-abstractions': 1.0.0-preview.115
+      tslib: 2.9.1
+
   '@modelcontextprotocol/core@2.4.0':
     dependencies:
       zod: 4.6.7
@@ -6030,13 +6130,13 @@ snapshots:
   '@nx/nx-win32-x64-msvc@23.3.1':
     optional: true
 
-  '@nx/react@23.3.1(@babel/core@7.29.13(supports-color@7.2.0))(@babel/traverse@7.29.13(supports-color@7.2.0))(@swc-node/register@1.11.1(@swc/core@1.15.47(@swc/helpers@0.5.24))(@swc/types@0.1.28)(@typescript/typescript6@6.0.2)(supports-color@7.2.0))(@swc/core@1.15.47(@swc/helpers@0.5.24))(@typescript/typescript6@6.0.2)(@zkochan/js-yaml@0.0.7)(debug@4.4.3(supports-color@7.2.0))(eslint@10.14.0(jiti@2.7.0)(supports-color@7.2.0))(express@4.22.3(supports-color@7.2.0))(nx@23.3.1(@swc-node/register@1.11.1(@swc/core@1.15.47(@swc/helpers@0.5.24))(@swc/types@0.1.28)(@typescript/typescript6@6.0.2)(supports-color@7.2.0))(@swc/core@1.15.47(@swc/helpers@0.5.24)))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(vite@8.3.6(@types/node@26.6.6)(jiti@2.7.0)(yaml@2.9.0))(vitest@5.1.0(@types/node@26.6.6)(jsdom@31.0.0)(vite@8.3.6(@types/node@26.6.6)(jiti@2.7.0)(yaml@2.9.0)))':
+  '@nx/react@23.3.1(@babel/core@7.29.13(supports-color@7.2.0))(@babel/traverse@7.29.13(supports-color@7.2.0))(@swc-node/register@1.11.1(@swc/core@1.15.47(@swc/helpers@0.5.24))(@swc/types@0.1.28)(@typescript/typescript6@6.0.2)(supports-color@7.2.0))(@swc/core@1.15.47(@swc/helpers@0.5.24))(@typescript/typescript6@6.0.2)(@zkochan/js-yaml@0.0.7)(debug@4.4.3(supports-color@7.2.0))(eslint@10.14.0(jiti@2.7.0)(supports-color@7.2.0))(express@4.22.3(supports-color@7.2.0))(nx@23.3.1(@swc-node/register@1.11.1(@swc/core@1.15.47(@swc/helpers@0.5.24))(@swc/types@0.1.28)(@typescript/typescript6@6.0.2)(supports-color@7.2.0))(@swc/core@1.15.47(@swc/helpers@0.5.24)))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(vite@8.3.6(@types/node@26.6.6)(jiti@2.7.0)(yaml@2.9.0))(vitest@5.1.0(@opentelemetry/api@1.10.0)(@types/node@26.6.6)(jsdom@31.0.0)(vite@8.3.6(@types/node@26.6.6)(jiti@2.7.0)(yaml@2.9.0)))':
     dependencies:
       '@babel/preset-react': 7.29.7(@babel/core@7.29.13(supports-color@7.2.0))(supports-color@7.2.0)
       '@nx/devkit': 23.3.1(nx@23.3.1(@swc-node/register@1.11.1(@swc/core@1.15.47(@swc/helpers@0.5.24))(@swc/types@0.1.28)(@typescript/typescript6@6.0.2)(supports-color@7.2.0))(@swc/core@1.15.47(@swc/helpers@0.5.24)))
       '@nx/eslint': 23.3.1(@babel/traverse@7.29.13(supports-color@7.2.0))(@swc-node/register@1.11.1(@swc/core@1.15.47(@swc/helpers@0.5.24))(@swc/types@0.1.28)(@typescript/typescript6@6.0.2)(supports-color@7.2.0))(@swc/core@1.15.47(@swc/helpers@0.5.24))(@zkochan/js-yaml@0.0.7)(eslint@10.14.0(jiti@2.7.0)(supports-color@7.2.0))(nx@23.3.1(@swc-node/register@1.11.1(@swc/core@1.15.47(@swc/helpers@0.5.24))(@swc/types@0.1.28)(@typescript/typescript6@6.0.2)(supports-color@7.2.0))(@swc/core@1.15.47(@swc/helpers@0.5.24)))(supports-color@7.2.0)
       '@nx/js': 23.3.1(@babel/traverse@7.29.13(supports-color@7.2.0))(@swc-node/register@1.11.1(@swc/core@1.15.47(@swc/helpers@0.5.24))(@swc/types@0.1.28)(@typescript/typescript6@6.0.2)(supports-color@7.2.0))(@swc/core@1.15.47(@swc/helpers@0.5.24))(nx@23.3.1(@swc-node/register@1.11.1(@swc/core@1.15.47(@swc/helpers@0.5.24))(@swc/types@0.1.28)(@typescript/typescript6@6.0.2)(supports-color@7.2.0))(@swc/core@1.15.47(@swc/helpers@0.5.24)))(supports-color@7.2.0)
-      '@nx/web': 23.3.1(fb30a645efd35597325e94d3459d4ded)
+      '@nx/web': 23.3.1(5f7b66e9642c39316ab597921d2ff5d1)
       '@phenomnomnominal/tsquery': 6.2.0(@typescript/typescript6@6.0.2)
       minimatch: 10.2.5
       react: 19.3.1
@@ -6044,7 +6144,7 @@ snapshots:
       semver: 7.8.6
       tslib: 2.9.1
     optionalDependencies:
-      '@nx/vite': 23.3.1(820845cf9f2a19669fe2380345f900b9)
+      '@nx/vite': 23.3.1(64f1ae23037fa7d25ea78d398e429722)
       express: 4.22.3(supports-color@7.2.0)
     transitivePeerDependencies:
       - '@babel/core'
@@ -6066,11 +6166,11 @@ snapshots:
       - vite
       - vitest
 
-  '@nx/vite@23.3.1(820845cf9f2a19669fe2380345f900b9)':
+  '@nx/vite@23.3.1(64f1ae23037fa7d25ea78d398e429722)':
     dependencies:
       '@nx/devkit': 23.3.1(nx@23.3.1(@swc-node/register@1.11.1(@swc/core@1.15.47(@swc/helpers@0.5.24))(@swc/types@0.1.28)(@typescript/typescript6@6.0.2)(supports-color@7.2.0))(@swc/core@1.15.47(@swc/helpers@0.5.24)))
       '@nx/js': 23.3.1(@babel/traverse@7.29.13(supports-color@7.2.0))(@swc-node/register@1.11.1(@swc/core@1.15.47(@swc/helpers@0.5.24))(@swc/types@0.1.28)(@typescript/typescript6@6.0.2)(supports-color@7.2.0))(@swc/core@1.15.47(@swc/helpers@0.5.24))(nx@23.3.1(@swc-node/register@1.11.1(@swc/core@1.15.47(@swc/helpers@0.5.24))(@swc/types@0.1.28)(@typescript/typescript6@6.0.2)(supports-color@7.2.0))(@swc/core@1.15.47(@swc/helpers@0.5.24)))(supports-color@7.2.0)
-      '@nx/vitest': 23.3.1(820845cf9f2a19669fe2380345f900b9)
+      '@nx/vitest': 23.3.1(64f1ae23037fa7d25ea78d398e429722)
       '@phenomnomnominal/tsquery': 6.2.0(@typescript/typescript6@6.0.2)
       ajv: 8.20.0
       picomatch: 4.0.4
@@ -6090,7 +6190,7 @@ snapshots:
       - verdaccio
       - vitest
 
-  '@nx/vitest@23.3.1(820845cf9f2a19669fe2380345f900b9)':
+  '@nx/vitest@23.3.1(64f1ae23037fa7d25ea78d398e429722)':
     dependencies:
       '@nx/devkit': 23.3.1(nx@23.3.1(@swc-node/register@1.11.1(@swc/core@1.15.47(@swc/helpers@0.5.24))(@swc/types@0.1.28)(@typescript/typescript6@6.0.2)(supports-color@7.2.0))(@swc/core@1.15.47(@swc/helpers@0.5.24)))
       '@nx/js': 23.3.1(@babel/traverse@7.29.13(supports-color@7.2.0))(@swc-node/register@1.11.1(@swc/core@1.15.47(@swc/helpers@0.5.24))(@swc/types@0.1.28)(@typescript/typescript6@6.0.2)(supports-color@7.2.0))(@swc/core@1.15.47(@swc/helpers@0.5.24))(nx@23.3.1(@swc-node/register@1.11.1(@swc/core@1.15.47(@swc/helpers@0.5.24))(@swc/types@0.1.28)(@typescript/typescript6@6.0.2)(supports-color@7.2.0))(@swc/core@1.15.47(@swc/helpers@0.5.24)))(supports-color@7.2.0)
@@ -6100,7 +6200,7 @@ snapshots:
     optionalDependencies:
       '@nx/eslint': 23.3.1(@babel/traverse@7.29.13(supports-color@7.2.0))(@swc-node/register@1.11.1(@swc/core@1.15.47(@swc/helpers@0.5.24))(@swc/types@0.1.28)(@typescript/typescript6@6.0.2)(supports-color@7.2.0))(@swc/core@1.15.47(@swc/helpers@0.5.24))(@zkochan/js-yaml@0.0.7)(eslint@10.14.0(jiti@2.7.0)(supports-color@7.2.0))(nx@23.3.1(@swc-node/register@1.11.1(@swc/core@1.15.47(@swc/helpers@0.5.24))(@swc/types@0.1.28)(@typescript/typescript6@6.0.2)(supports-color@7.2.0))(@swc/core@1.15.47(@swc/helpers@0.5.24)))(supports-color@7.2.0)
       vite: 8.3.6(@types/node@26.6.6)(jiti@2.7.0)(yaml@2.9.0)
-      vitest: 5.1.0(@types/node@26.6.6)(jsdom@31.0.0)(vite@8.3.6(@types/node@26.6.6)(jiti@2.7.0)(yaml@2.9.0))
+      vitest: 5.1.0(@opentelemetry/api@1.10.0)(@types/node@26.6.6)(jsdom@31.0.0)(vite@8.3.6(@types/node@26.6.6)(jiti@2.7.0)(yaml@2.9.0))
     transitivePeerDependencies:
       - '@babel/traverse'
       - '@swc-node/register'
@@ -6111,7 +6211,7 @@ snapshots:
       - typescript
       - verdaccio
 
-  '@nx/web@23.3.1(fb30a645efd35597325e94d3459d4ded)':
+  '@nx/web@23.3.1(5f7b66e9642c39316ab597921d2ff5d1)':
     dependencies:
       '@nx/devkit': 23.3.1(nx@23.3.1(@swc-node/register@1.11.1(@swc/core@1.15.47(@swc/helpers@0.5.24))(@swc/types@0.1.28)(@typescript/typescript6@6.0.2)(supports-color@7.2.0))(@swc/core@1.15.47(@swc/helpers@0.5.24)))
       '@nx/js': 23.3.1(@babel/traverse@7.29.13(supports-color@7.2.0))(@swc-node/register@1.11.1(@swc/core@1.15.47(@swc/helpers@0.5.24))(@swc/types@0.1.28)(@typescript/typescript6@6.0.2)(supports-color@7.2.0))(@swc/core@1.15.47(@swc/helpers@0.5.24))(nx@23.3.1(@swc-node/register@1.11.1(@swc/core@1.15.47(@swc/helpers@0.5.24))(@swc/types@0.1.28)(@typescript/typescript6@6.0.2)(supports-color@7.2.0))(@swc/core@1.15.47(@swc/helpers@0.5.24)))(supports-color@7.2.0)
@@ -6121,7 +6221,7 @@ snapshots:
       tslib: 2.9.1
     optionalDependencies:
       '@nx/eslint': 23.3.1(@babel/traverse@7.29.13(supports-color@7.2.0))(@swc-node/register@1.11.1(@swc/core@1.15.47(@swc/helpers@0.5.24))(@swc/types@0.1.28)(@typescript/typescript6@6.0.2)(supports-color@7.2.0))(@swc/core@1.15.47(@swc/helpers@0.5.24))(@zkochan/js-yaml@0.0.7)(eslint@10.14.0(jiti@2.7.0)(supports-color@7.2.0))(nx@23.3.1(@swc-node/register@1.11.1(@swc/core@1.15.47(@swc/helpers@0.5.24))(@swc/types@0.1.28)(@typescript/typescript6@6.0.2)(supports-color@7.2.0))(@swc/core@1.15.47(@swc/helpers@0.5.24)))(supports-color@7.2.0)
-      '@nx/vite': 23.3.1(820845cf9f2a19669fe2380345f900b9)
+      '@nx/vite': 23.3.1(64f1ae23037fa7d25ea78d398e429722)
     transitivePeerDependencies:
       - '@babel/traverse'
       - '@swc-node/register'
@@ -6145,6 +6245,8 @@ snapshots:
     transitivePeerDependencies:
       - '@swc-node/register'
       - '@swc/core'
+
+  '@opentelemetry/api@1.10.0': {}
 
   '@oxc-project/types@0.156.0': {}
 
@@ -6442,6 +6544,8 @@ snapshots:
 
   '@standard-schema/utils@0.3.0': {}
 
+  '@std-uritemplate/std-uritemplate@2.0.13': {}
+
   '@swc-node/core@1.15.0(@swc/core@1.15.47(@swc/helpers@0.5.24))(@swc/types@0.1.28)':
     dependencies:
       '@swc/core': 1.15.47(@swc/helpers@0.5.24)
@@ -6630,7 +6734,7 @@ snapshots:
       picocolors: 1.1.1
       pretty-format: 27.5.1
 
-  '@testing-library/jest-dom@7.0.1(@testing-library/dom@10.4.2)(vitest@5.1.0(@types/node@26.6.6)(jsdom@31.0.0)(vite@8.3.6(@types/node@26.6.6)(jiti@2.7.0)(yaml@2.9.0)))':
+  '@testing-library/jest-dom@7.0.1(@testing-library/dom@10.4.2)(vitest@5.1.0(@opentelemetry/api@1.10.0)(@types/node@26.6.6)(jsdom@31.0.0)(vite@8.3.6(@types/node@26.6.6)(jiti@2.7.0)(yaml@2.9.0)))':
     dependencies:
       '@adobe/css-tools': 4.5.0
       '@testing-library/dom': 10.4.2
@@ -6640,7 +6744,7 @@ snapshots:
       picocolors: 1.1.1
       redent: 3.0.0
     optionalDependencies:
-      vitest: 5.1.0(@types/node@26.6.6)(jsdom@31.0.0)(vite@8.3.6(@types/node@26.6.6)(jiti@2.7.0)(yaml@2.9.0))
+      vitest: 5.1.0(@opentelemetry/api@1.10.0)(@types/node@26.6.6)(jsdom@31.0.0)(vite@8.3.6(@types/node@26.6.6)(jiti@2.7.0)(yaml@2.9.0))
 
   '@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
@@ -8926,6 +9030,8 @@ snapshots:
 
   tinybench@6.2.3: {}
 
+  tinyduration@3.4.1: {}
+
   tinyexec@1.3.1: {}
 
   tinyglobby@0.2.17:
@@ -9124,7 +9230,7 @@ snapshots:
       jiti: 2.7.0
       yaml: 2.9.0
 
-  vitest@5.1.0(@types/node@26.6.6)(jsdom@31.0.0)(vite@8.3.6(@types/node@26.6.6)(jiti@2.7.0)(yaml@2.9.0)):
+  vitest@5.1.0(@opentelemetry/api@1.10.0)(@types/node@26.6.6)(jsdom@31.0.0)(vite@8.3.6(@types/node@26.6.6)(jiti@2.7.0)(yaml@2.9.0)):
     dependencies:
       '@types/chai': 5.2.3
       '@vitest/mocker': 5.1.0(vite@8.3.6(@types/node@26.6.6)(jiti@2.7.0)(yaml@2.9.0))
@@ -9141,6 +9247,7 @@ snapshots:
       vite: 8.3.6(@types/node@26.6.6)(jiti@2.7.0)(yaml@2.9.0)
       why-is-node-running: 3.2.1
     optionalDependencies:
+      '@opentelemetry/api': 1.10.0
       '@types/node': 26.6.6
       jsdom: 31.0.0
     transitivePeerDependencies:
