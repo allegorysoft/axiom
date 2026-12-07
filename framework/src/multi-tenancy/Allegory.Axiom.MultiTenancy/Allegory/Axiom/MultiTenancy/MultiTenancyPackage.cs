@@ -11,12 +11,14 @@ namespace Allegory.Axiom.MultiTenancy;
 
 internal sealed class MultiTenancyPackage : IConfigureApplication
 {
+    static MultiTenancyPackage()
+    {
+        ITenantContextAccessor.TryGetCurrent = static () => TenantContextAccessor.CurrentTenantContext.Value;
+    }
+
     public static Task ConfigureAsync(IHostApplicationBuilder builder)
     {
-        builder.Services.Configure<FileProviderOptions>(options =>
-        {
-            options.AddEmbedded<MultiTenancyPackage>();
-        });
+        builder.Services.Configure<FileProviderOptions>(options => { options.AddEmbedded<MultiTenancyPackage>(); });
 
         builder.Services.Configure<LocalizationOptions>(options =>
         {
