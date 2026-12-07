@@ -1,4 +1,5 @@
 ﻿using System.Threading.Tasks;
+using Allegory.Axiom.EntityFrameworkCore;
 using Allegory.Axiom.Hosting;
 using Microsoft.Extensions.Hosting;
 
@@ -8,6 +9,11 @@ internal sealed class FeatureEntityFrameworkCorePackage : IConfigureApplication
 {
     public static Task ConfigureAsync(IHostApplicationBuilder builder)
     {
+        builder.Services.AddAxiomDbContext<FeatureDbContext>(o =>
+        {
+            o.AddRepository(typeof(EfCoreFeatureDefinitionRecordRepository<>));
+        });
+
         return Task.CompletedTask;
     }
 }

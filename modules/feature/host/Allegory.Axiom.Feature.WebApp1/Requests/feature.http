@@ -1,0 +1,6 @@
+@feature = {{api}}/axiom/application/features
+
+### Features
+
+GET {{feature}}
+Accept: application/json

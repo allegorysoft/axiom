@@ -12,16 +12,22 @@
     </ItemGroup>
 
     <ItemGroup>
+        <ProjectReference Include="..\..\..\..\framework\src\template\Allegory.Axiom.Template.Framework.Implementations\Allegory.Axiom.Template.Framework.Implementations.csproj"/>
+
         <ProjectReference Include="..\..\..\..\framework\src\caching\Allegory.Axiom.Caching.FusionCache\Allegory.Axiom.Caching.FusionCache.csproj"/>
         <ProjectReference Include="..\..\..\..\framework\src\distributed-locking\Allegory.Axiom.DistributedLocking.Madelson\Allegory.Axiom.DistributedLocking.Madelson.csproj"/>
-        <ProjectReference Include="..\..\..\..\framework\src\template\Allegory.Axiom.Template.Framework.Implementations\Allegory.Axiom.Template.Framework.Implementations.csproj"/>
+
+        <ProjectReference Include="..\..\..\..\framework\test\playground\Allegory.Axiom.Aspire.ServiceDefaults\Allegory.Axiom.Aspire.ServiceDefaults.csproj"/>
+    </ItemGroup>
+
+    <ItemGroup>
         <ProjectReference Include="..\..\src\Allegory.Axiom.Feature.EntityFrameworkCore\Allegory.Axiom.Feature.EntityFrameworkCore.csproj"/>
     </ItemGroup>
 
     <ItemGroup>
-      <None Update="appsettings.json">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </None>
+        <None Update="appsettings.json">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
     </ItemGroup>
 
 </Project>
