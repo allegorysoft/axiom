@@ -35,6 +35,7 @@
     <Project Path="framework/src/data/Allegory.Axiom.Data/Allegory.Axiom.Data.csproj" />
   </Folder>
   <Folder Name="/framework/src/ddd/">
+    <Project Path="framework/src/ddd/Allegory.Axiom.Application/Allegory.Axiom.Application.csproj" />
     <Project Path="framework/src/ddd/Allegory.Axiom.Domain/Allegory.Axiom.Domain.csproj" />
   </Folder>
   <Folder Name="/framework/src/distributed-locking/">
@@ -176,6 +177,7 @@
     <Project Path="modules/feature/host/Allegory.Axiom.Feature.WebApp2/Allegory.Axiom.Feature.WebApp2.csproj" />
   </Folder>
   <Folder Name="/modules/feature/src/">
+    <Project Path="modules/feature/src/Allegory.Axiom.Feature.Application/Allegory.Axiom.Feature.Application.csproj" />
     <Project Path="modules/feature/src/Allegory.Axiom.Feature.Domain/Allegory.Axiom.Feature.Domain.csproj" />
     <Project Path="modules/feature/src/Allegory.Axiom.Feature.EntityFrameworkCore/Allegory.Axiom.Feature.EntityFrameworkCore.csproj" />
   </Folder>
