@@ -8,6 +8,4 @@ public class EfCoreSettingValueRecordRepository<TDbContext>(
     IServiceProvider serviceProvider) :
     EfCoreRepository<TDbContext, SettingValueRecord, Guid>(serviceProvider),
     ISettingValueRecordRepository
-    where TDbContext : DbContext
-{
-}
+    where TDbContext : DbContext;
