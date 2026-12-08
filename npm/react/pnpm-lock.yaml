@@ -497,9 +497,6 @@ importers:
 
   libs/core:
     dependencies:
-      '@microsoft/kiota-abstractions':
-        specifier: 'catalog:'
-        version: 1.0.0-preview.115
       react:
         specifier: 'catalog:'
         version: 19.3.1

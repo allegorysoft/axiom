@@ -17,6 +17,10 @@
     ".": {
       "types": "./index.d.ts",
       "import": "./index.js"
+    },
+    "./proxy": {
+      "types": "./proxy/index.d.ts",
+      "import": "./proxy/index.js"
     }
   },
   "peerDependencies": {

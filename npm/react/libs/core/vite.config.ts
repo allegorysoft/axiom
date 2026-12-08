@@ -17,18 +17,32 @@ export default defineConfig(() => ({
       tsconfigPath: path.join(import.meta.dirname, 'tsconfig.lib.json'),
       pathsToAliases: false,
     }),
+    dts({
+      entryRoot: 'proxy',
+      tsconfigPath: path.join(import.meta.dirname, 'tsconfig.lib.json'),
+      pathsToAliases: false,
+      outDirs: '../../dist/libs/core/proxy',
+    }),
   ],
   build: {
     target: 'esnext',
     outDir: '../../dist/libs/core',
     emptyOutDir: true,
     lib: {
-      entry: { index: 'src/index' },
+      entry: {
+        index: 'src/index',
+        'proxy/index': 'proxy/index',
+      },
       name: 'core',
       formats: ['es' as const],
     },
     rolldownOptions: {
-      external: ['react', /^react\/jsx-runtime$/],
+      external: [
+        'react',
+        /^react-dom(\/.*)?$/,
+        /^react\/jsx-runtime$/,
+        '@microsoft/kiota-abstractions',
+      ],
       output: {
         preserveModules: true,
         preserveModulesRoot: path.join(import.meta.dirname, 'src'),
