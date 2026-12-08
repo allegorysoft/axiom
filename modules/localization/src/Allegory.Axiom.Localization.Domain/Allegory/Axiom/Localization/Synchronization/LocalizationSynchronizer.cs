@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Frozen;
+using System.Diagnostics;
 using System.IO.Hashing;
 using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using Allegory.Axiom.Caching;
 using Allegory.Axiom.DependencyInjection;
 using Allegory.Axiom.DistributedLocking;
 using Allegory.Axiom.UnitOfWork;
@@ -48,9 +48,24 @@ public class LocalizationSynchronizer(
 
     public virtual async Task SynchronizeAsync(CancellationToken cancellationToken = default)
     {
-        foreach (var (name, context) in LocalizationProvider.Contexts)
+        using var activity = LocalizationActivity.Source.StartActivity("Localization.Synchronize.Resources");
+
+        try
         {
-            await SynchronizeAsync(name, context, cancellationToken);
+            foreach (var (name, context) in LocalizationProvider.Contexts)
+            {
+                await SynchronizeAsync(name, context, cancellationToken);
+            }
+        }
+        catch (Exception e)
+        {
+            if (activity != null)
+            {
+                activity.AddException(e);
+                activity.SetStatus(ActivityStatusCode.Error, e.Message);
+            }
+
+            throw;
         }
     }
 
@@ -134,23 +149,38 @@ public class LocalizationSynchronizer(
 
     public virtual async Task ReloadAsync(CancellationToken cancellationToken = default)
     {
-        var cache = await GetResourceListAsync(cancellationToken);
+        using var activity = LocalizationActivity.Source.StartActivity("Localization.Reload.Resources");
 
-        foreach (var resource in cache.Resources)
+        try
         {
-            var context = LocalizationProvider.Contexts.GetOrAdd(
-                resource.Name,
-                static (_, r) => new LocalizationContext
-                {
-                    DefaultCulture = r.DefaultCulture
-                },
-                resource);
+            var cache = await GetResourceListAsync(cancellationToken);
 
-            foreach (var culture in resource.Cultures)
+            foreach (var resource in cache.Resources)
             {
-                var translationCache = await GetTranslationAsync(resource, culture, cancellationToken);
-                context.Translations[culture] = translationCache.Translations;
+                var context = LocalizationProvider.Contexts.GetOrAdd(
+                    resource.Name,
+                    static (_, r) => new LocalizationContext
+                    {
+                        DefaultCulture = r.DefaultCulture
+                    },
+                    resource);
+
+                foreach (var culture in resource.Cultures)
+                {
+                    var translationCache = await GetTranslationAsync(resource, culture, cancellationToken);
+                    context.Translations[culture] = translationCache.Translations;
+                }
             }
+        }
+        catch (Exception e)
+        {
+            if (activity != null)
+            {
+                activity.AddException(e);
+                activity.SetStatus(ActivityStatusCode.Error, e.Message);
+            }
+
+            throw;
         }
     }
 

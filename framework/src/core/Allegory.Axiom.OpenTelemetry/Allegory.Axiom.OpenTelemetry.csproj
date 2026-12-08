@@ -11,6 +11,9 @@
 
     <ItemGroup>
         <ProjectReference Include="..\..\event-bus\Allegory.Axiom.EventBus.Abstractions\Allegory.Axiom.EventBus.Abstractions.csproj"/>
+        <ProjectReference Include="..\..\feature\Allegory.Axiom.Feature.Abstractions\Allegory.Axiom.Feature.Abstractions.csproj"/>
+        <ProjectReference Include="..\..\localization\Allegory.Axiom.Localization.Abstractions\Allegory.Axiom.Localization.Abstractions.csproj"/>
+        <ProjectReference Include="..\..\setting\Allegory.Axiom.Setting.Abstractions\Allegory.Axiom.Setting.Abstractions.csproj"/>
         <ProjectReference Include="..\..\unit-of-work\Allegory.Axiom.UnitOfWork.Abstractions\Allegory.Axiom.UnitOfWork.Abstractions.csproj"/>
     </ItemGroup>
 
