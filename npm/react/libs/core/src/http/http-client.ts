@@ -54,6 +54,10 @@ export class HttpClient {
     return this.request('DELETE', url, undefined, request);
   }
 
+  send(url: string, request: HttpRequest = {}): Promise<Response> {
+    return this.dispatch({ url, request: { ...request } }, 0);
+  }
+
   protected async request<T>(
     method: string,
     url: string,
@@ -76,7 +80,7 @@ export class HttpClient {
       };
     }
 
-    const response = await this.dispatch(context, 0);
+    const response = await this.send(context.url, context.request);
     if (response.status === 204) {
       return undefined as T;
     }
