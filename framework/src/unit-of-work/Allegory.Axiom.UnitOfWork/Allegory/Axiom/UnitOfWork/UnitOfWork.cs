@@ -13,8 +13,8 @@ internal sealed class UnitOfWork(
     IServiceProvider serviceProvider,
     AsyncServiceScope? asyncServiceScope = null,
     CancellationToken cancellationToken = default,
-    CancellationTokenSource? cancellationTokenSource = null)
-    : IUnitOfWork
+    CancellationTokenSource? cancellationTokenSource = null) :
+    IUnitOfWork
 {
     private readonly Dictionary<string, UnitOfWorkDbHandle> _dbHandles = new();
     private readonly Dictionary<UnitOfWorkHookPoint, PriorityQueue<Func<Task>, PrioritySortOrder<ushort>>> _hooks = new();
@@ -76,11 +76,7 @@ internal sealed class UnitOfWork(
 
     public async Task SaveChangesAsync(CancellationToken cancellationToken = default)
     {
-        if (State != UnitOfWorkState.Started)
-        {
-            throw new InvalidOperationException(
-                $"Cannot save UnitOfWork. Expected state '{UnitOfWorkState.Started}', but was '{State}'.");
-        }
+        CheckState();
 
         // No partial-state problem here, so the token stays live through the
         // database handle calls below instead of being pinned to None
@@ -95,12 +91,7 @@ internal sealed class UnitOfWork(
 
     public async Task CompleteAsync(CancellationToken cancellationToken = default)
     {
-        if (State != UnitOfWorkState.Started)
-        {
-            throw new InvalidOperationException(
-                $"Cannot complete UnitOfWork. Expected state '{UnitOfWorkState.Started}', but was '{State}'.");
-        }
-
+        CheckState();
         await SaveChangesAsync(cancellationToken);
         await InvokeHooksAsync(UnitOfWorkHookPoint.BeforeComplete, saveChanges: true);
 
@@ -123,11 +114,7 @@ internal sealed class UnitOfWork(
 
     public async Task RollbackAsync(CancellationToken cancellationToken = default)
     {
-        if (State != UnitOfWorkState.Started)
-        {
-            throw new InvalidOperationException(
-                $"Cannot rollback UnitOfWork. Expected state '{UnitOfWorkState.Started}', but was '{State}'.");
-        }
+        CheckState();
 
         await InvokeHooksAsync(UnitOfWorkHookPoint.BeforeRollback);
 
@@ -145,6 +132,17 @@ internal sealed class UnitOfWork(
         State = UnitOfWorkState.RolledBack;
 
         await InvokeHooksAsync(UnitOfWorkHookPoint.AfterRollback);
+    }
+
+    private void CheckState()
+    {
+        if (State == UnitOfWorkState.Started)
+        {
+            return;
+        }
+
+        throw new InvalidOperationException(
+            $"UnitOfWork must be in '{UnitOfWorkState.Started}' state, but was '{State}'.");
     }
 
     public void Dispose()
