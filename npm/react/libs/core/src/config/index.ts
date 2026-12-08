@@ -8,6 +8,7 @@ import {
   type LocalizationOptions,
   configureLocalization,
 } from '../localization/config';
+import { initializeSettings } from './settings';
 
 type CoreOptions = {
   errorHandler?: ErrorHandlerOptions;
@@ -19,4 +20,6 @@ export function configureCore(options?: CoreOptions) {
   provideErrorHandler(options?.errorHandler);
   provideHttpClient(options?.httpClient);
   configureLocalization(options?.localization);
+
+  initializeSettings();
 }
