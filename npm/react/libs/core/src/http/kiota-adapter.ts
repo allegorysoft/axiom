@@ -6,9 +6,16 @@ import {
 import { getApiClient } from './api-client';
 import { getHttpClient } from './http-client-factory';
 
-export function createKiotaAdapter(moduleName?: string) {
-  const http = getHttpClient();
+const adapters = new Map<string, FetchRequestAdapter>();
 
+export function createKiotaAdapter(moduleName?: string) {
+  const baseUrl = getApiClient().resolve('', moduleName).replace(/\/+$/, '');
+  const existing = adapters.get(baseUrl);
+  if (existing) {
+    return existing;
+  }
+
+  const http = getHttpClient();
   const adapter = new FetchRequestAdapter(
     new AnonymousAuthenticationProvider(),
     undefined,
@@ -17,7 +24,8 @@ export function createKiotaAdapter(moduleName?: string) {
       http.send(url, { ...request, signal: request.signal ?? undefined }),
     ),
   );
-  adapter.baseUrl = getApiClient().resolve('', moduleName).replace(/\/+$/, '');
+  adapter.baseUrl = baseUrl;
+  adapters.set(baseUrl, adapter);
 
   return adapter;
 }
