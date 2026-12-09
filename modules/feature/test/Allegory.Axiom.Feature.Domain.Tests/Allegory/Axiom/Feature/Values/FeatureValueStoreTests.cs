@@ -7,13 +7,15 @@ using Xunit;
 
 namespace Allegory.Axiom.Feature;
 
-public class FeatureValueStoreTests(IntegrationTestFixture fixture) : IClassFixture<IntegrationTestFixture>
+public class FeatureValueStoreTests(
+    IntegrationTestFixture fixture) : 
+    SharedIntegrationTest(fixture)
 {
-    protected HybridCache HybridCache { get; } = fixture.Service<HybridCache>();
-    protected IFeatureValueStore Store { get; } = fixture.Service<IFeatureValueStore>();
+    protected HybridCache HybridCache => Fixture.Service<HybridCache>();
+    protected IFeatureValueStore Store => Fixture.Service<IFeatureValueStore>();
 
-    protected FeatureValueCacheKeyNormalizer CacheKeyNormalizer { get; } =
-        fixture.Service<FeatureValueCacheKeyNormalizer>();
+    protected FeatureValueCacheKeyNormalizer CacheKeyNormalizer =>
+        Fixture.Service<FeatureValueCacheKeyNormalizer>();
 
     [Fact]
     public async Task ShouldReturnNullWhenValueNotExists()

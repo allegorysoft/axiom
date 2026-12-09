@@ -20,15 +20,17 @@ using Xunit;
 
 namespace Allegory.Axiom.EntityFrameworkCore;
 
-public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixture<EfCoreRepositoryFixture>
+public class EfCoreRepositoryTests(
+    EfCoreRepositoryFixture fixture) : 
+    SharedIntegrationTest<EfCoreRepositoryFixture>(fixture)
 {
     protected IDbContextProvider<App2DbContext> DbContextProvider =>
-        fixture.Service<IDbContextProvider<App2DbContext>>();
+        Fixture.Service<IDbContextProvider<App2DbContext>>();
 
-    protected IRepository<App2Entity1, Guid> Repository => fixture.Service<IRepository<App2Entity1, Guid>>();
-    protected IGuidGenerator GuidGenerator => fixture.Service<IGuidGenerator>();
-    protected ITenantContextAccessor TenantContextAccessor => fixture.Service<ITenantContextAccessor>();
-    protected IFilterSwitch FilterSwitch => fixture.Service<IFilterSwitch>();
+    protected IRepository<App2Entity1, Guid> Repository => Fixture.Service<IRepository<App2Entity1, Guid>>();
+    protected IGuidGenerator GuidGenerator => Fixture.Service<IGuidGenerator>();
+    protected ITenantContextAccessor TenantContextAccessor => Fixture.Service<ITenantContextAccessor>();
+    protected IFilterSwitch FilterSwitch => Fixture.Service<IFilterSwitch>();
 
     protected string Number { get; } = Random.Shared.Next().ToString();
     protected string GetNewNumber => Random.Shared.Next().ToString();
@@ -38,9 +40,9 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
     [Fact]
     public async Task ShouldFindByPredicate()
     {
-        await fixture.RunInUnitOfWorkAsync(async _ => { await Repository.AddAsync(new App2Entity1(Number)); });
+        await Fixture.RunInUnitOfWorkAsync(async _ => { await Repository.AddAsync(new App2Entity1(Number)); });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var result = await Repository.FindAsync(i => i.Number == Number);
 
@@ -54,9 +56,9 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
     {
         var id = GuidGenerator.Create();
 
-        await fixture.RunInUnitOfWorkAsync(async _ => { await Repository.AddAsync(new App2Entity1(Number, id)); });
+        await Fixture.RunInUnitOfWorkAsync(async _ => { await Repository.AddAsync(new App2Entity1(Number, id)); });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var result = await Repository.FindAsync(id);
 
@@ -68,7 +70,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
     [Fact]
     public async Task ShouldReturnNullWhenFindHasNoMatch()
     {
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var result = await Repository.FindAsync(e => e.Number == "DOES-NOT-EXIST");
 
@@ -81,7 +83,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
     {
         var id = GuidGenerator.Create();
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             await Repository.AddAsync(
                 new App2Entity1(Number, id)
@@ -96,7 +98,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
             );
         });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var result = await Repository.FindAsync(id, includeDetails: true);
 
@@ -105,7 +107,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
             result.SubEntities.Count.ShouldBe(3);
         });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var result = await Repository.FindAsync(id, includeDetails: false);
 
@@ -119,9 +121,9 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
     [Fact]
     public async Task ShouldGetByPredicate()
     {
-        await fixture.RunInUnitOfWorkAsync(async _ => { await Repository.AddAsync(new App2Entity1(Number)); });
+        await Fixture.RunInUnitOfWorkAsync(async _ => { await Repository.AddAsync(new App2Entity1(Number)); });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var result = await Repository.GetAsync(i => i.Number == Number);
 
@@ -135,9 +137,9 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
     {
         var id = GuidGenerator.Create();
 
-        await fixture.RunInUnitOfWorkAsync(async _ => { await Repository.AddAsync(new App2Entity1(Number, id)); });
+        await Fixture.RunInUnitOfWorkAsync(async _ => { await Repository.AddAsync(new App2Entity1(Number, id)); });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var result = await Repository.GetAsync(id);
 
@@ -149,7 +151,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
     [Fact]
     public async Task ShouldThrowEntityNotFoundExceptionWhenGetHasNoMatch()
     {
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var exception = await Should.ThrowAsync<EntityNotFoundException>(async () =>
             {
@@ -165,7 +167,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
     {
         var id = GuidGenerator.Create();
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             await Repository.AddAsync(
                 new App2Entity1(Number, id)
@@ -180,7 +182,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
             );
         });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var result = await Repository.GetAsync(id, includeDetails: true);
 
@@ -189,7 +191,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
             result.SubEntities.Count.ShouldBe(3);
         });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var result = await Repository.GetAsync(id, includeDetails: false);
 
@@ -205,14 +207,14 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
     {
         IReadOnlyList<App2Entity1> before = null!;
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             before = await Repository.GetListAsync();
 
             await Repository.AddRangeAsync([new App2Entity1(GetNewNumber), new App2Entity1(GetNewNumber)]);
         });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var after = await Repository.GetListAsync();
             after.Count.ShouldBe(before.Count + 2);
@@ -228,7 +230,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
             GetNewNumber
         };
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             await Repository.AddRangeAsync(
             [
@@ -238,7 +240,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
             ]);
         });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var results = await Repository.GetListAsync(e => list.Contains(e.Number));
 
@@ -258,7 +260,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
 
         var orderedList = list.OrderBy(e => e);
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             foreach (var item in list)
             {
@@ -266,7 +268,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
             }
         });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var results = await Repository.GetListAsync(
                 e => list.Contains(e.Number),
@@ -286,7 +288,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
             GetNewNumber,
         };
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             foreach (var item in list)
             {
@@ -302,7 +304,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
             }
         });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var result = await Repository.GetListAsync(e => list.Contains(e.Number), includeDetails: true);
             foreach (var item in result)
@@ -313,7 +315,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
             }
         });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var result = await Repository.GetListAsync(e => list.Contains(e.Number), includeDetails: false);
             foreach (var item in result)
@@ -329,7 +331,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
     [Fact]
     public async Task ShouldGetPagedList()
     {
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             for (var i = 0; i < 10; i++)
             {
@@ -337,7 +339,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
             }
         });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var result = await Repository.GetPagedListAsync(0, 5);
             result.Count.ShouldBe(5);
@@ -353,7 +355,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
             GetNewNumber
         };
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             await Repository.AddRangeAsync(
             [
@@ -363,7 +365,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
             ]);
         });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var results = await Repository.GetPagedListAsync(0, 10, e => list.Contains(e.Number));
 
@@ -383,7 +385,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
 
         var orderedList = list.OrderBy(e => e);
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             foreach (var item in list)
             {
@@ -391,7 +393,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
             }
         });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var results = await Repository.GetPagedListAsync(
                 0,
@@ -413,7 +415,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
             GetNewNumber,
         };
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             foreach (var item in list)
             {
@@ -429,7 +431,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
             }
         });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var result = await Repository.GetPagedListAsync(0, 10, e => list.Contains(e.Number), includeDetails: true);
             foreach (var item in result)
@@ -440,7 +442,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
             }
         });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var result = await Repository.GetPagedListAsync(0, 10, e => list.Contains(e.Number), includeDetails: false);
             foreach (var item in result)
@@ -458,14 +460,14 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
     {
         long before = 0;
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             before = await Repository.GetCountAsync();
 
             await Repository.AddRangeAsync([new App2Entity1(GetNewNumber), new App2Entity1(GetNewNumber)]);
         });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var after = await Repository.GetCountAsync();
 
@@ -482,7 +484,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
             GetNewNumber
         };
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             await Repository.AddRangeAsync(
             [
@@ -492,7 +494,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
             ]);
         });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var result = await Repository.GetCountAsync(e => list.Contains(e.Number));
 
@@ -514,7 +516,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
             }
         };
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             await Repository.AddAsync(entity);
 
@@ -523,7 +525,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
             result.ShouldBeNull();
         });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var result = await Repository.GetAsync(entity.Id);
 
@@ -545,7 +547,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
             }
         };
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             await Repository.AddAsync(entity, autoSave: true);
 
@@ -587,7 +589,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
             }
         };
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             await Repository.AddRangeAsync(entities);
 
@@ -596,7 +598,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
             result.ShouldBeEmpty();
         });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var result = await Repository.GetListAsync(e => entities.Contains(e), includeDetails: true);
 
@@ -638,7 +640,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
             }
         };
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             await Repository.AddRangeAsync(entities, autoSave: true);
 
@@ -655,9 +657,9 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
     [Fact]
     public async Task ShouldUpdate()
     {
-        await fixture.RunInUnitOfWorkAsync(async _ => { await Repository.AddAsync(new App2Entity1(Number)); });
+        await Fixture.RunInUnitOfWorkAsync(async _ => { await Repository.AddAsync(new App2Entity1(Number)); });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var entity = await Repository.GetAsync(e => e.Number == Number);
 
@@ -677,7 +679,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
             context.Database.CurrentTransaction.ShouldBeNull();
         });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var result = await Repository.GetAsync(e => e.Number == Number);
             result.SubEntities.Count.ShouldBe(2);
@@ -687,9 +689,9 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
     [Fact]
     public async Task ShouldUpdateWithAutoSave()
     {
-        await fixture.RunInUnitOfWorkAsync(async _ => { await Repository.AddAsync(new App2Entity1(Number)); });
+        await Fixture.RunInUnitOfWorkAsync(async _ => { await Repository.AddAsync(new App2Entity1(Number)); });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var entity = await Repository.GetAsync(e => e.Number == Number);
 
@@ -724,7 +726,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
             GetNewNumber
         };
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             foreach (var number in numbers)
             {
@@ -732,7 +734,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
             }
         });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var entities = await Repository.GetListAsync(e => numbers.Contains(e.Number), includeDetails: true);
 
@@ -755,7 +757,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
             context.Database.CurrentTransaction.ShouldBeNull();
         });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var entities = await Repository.GetListAsync(e => numbers.Contains(e.Number), includeDetails: true);
 
@@ -777,7 +779,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
             GetNewNumber
         };
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             foreach (var number in numbers)
             {
@@ -785,7 +787,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
             }
         });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var entities = await Repository.GetListAsync(e => numbers.Contains(e.Number), includeDetails: true);
 
@@ -821,7 +823,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
     [Fact]
     public async Task ShouldRemove()
     {
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             await Repository.AddAsync(new App2Entity1(Number)
             {
@@ -833,7 +835,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
             });
         });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var entity = await Repository.GetAsync(e => e.Number == Number);
             await Repository.RemoveAsync(entity);
@@ -843,7 +845,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
             result.ShouldNotBeNull();
         });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var entity = await Repository.FindAsync(e => e.Number == Number);
             entity.ShouldBeNull();
@@ -853,7 +855,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
     [Fact]
     public async Task ShouldRemoveWithAutoSave()
     {
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             await Repository.AddAsync(new App2Entity1(Number)
             {
@@ -865,7 +867,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
             });
         });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var entity = await Repository.GetAsync(e => e.Number == Number);
             await Repository.RemoveAsync(entity, autoSave: true);
@@ -885,7 +887,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
             GetNewNumber
         };
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             foreach (var number in numbers)
             {
@@ -893,7 +895,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
             }
         });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var entities = await Repository.GetListAsync(e => numbers.Contains(e.Number), includeDetails: true);
 
@@ -904,7 +906,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
             result.ShouldNotBeEmpty();
         });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var result = await Repository.GetListAsync(e => numbers.Contains(e.Number));
             result.ShouldBeEmpty();
@@ -921,7 +923,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
             GetNewNumber
         };
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             foreach (var number in numbers)
             {
@@ -929,7 +931,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
             }
         });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var entities = await Repository.GetListAsync(e => numbers.Contains(e.Number), includeDetails: true);
 
@@ -945,7 +947,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
     {
         var id = GuidGenerator.Create();
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             await Repository.AddAsync(new App2Entity1(GetNewNumber, id)
             {
@@ -957,9 +959,9 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
             });
         });
 
-        await fixture.RunInUnitOfWorkAsync(async _ => { await Repository.RemoveAsync(id); });
+        await Fixture.RunInUnitOfWorkAsync(async _ => { await Repository.RemoveAsync(id); });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var entity = await Repository.FindAsync(id);
             entity.ShouldBeNull();
@@ -976,7 +978,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
             GuidGenerator.Create(),
         };
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             foreach (var id in ids)
             {
@@ -984,9 +986,9 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
             }
         });
 
-        await fixture.RunInUnitOfWorkAsync(async _ => { await Repository.RemoveRangeAsync(ids); });
+        await Fixture.RunInUnitOfWorkAsync(async _ => { await Repository.RemoveRangeAsync(ids); });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var result = await Repository.GetListAsync(e => ids.Contains(e.Id));
             result.ShouldBeEmpty();
@@ -996,7 +998,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
     [Fact]
     public async Task ShouldHardRemove()
     {
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             await Repository.AddAsync(new App2Entity1(Number)
             {
@@ -1008,7 +1010,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
             });
         });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var entity = await Repository.GetAsync(e => e.Number == Number);
             await Repository.HardRemoveAsync(entity, autoSave: true);
@@ -1034,7 +1036,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
             GetNewNumber
         };
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             foreach (var number in numbers)
             {
@@ -1042,7 +1044,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
             }
         });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var entities = await Repository.GetListAsync(e => numbers.Contains(e.Number), includeDetails: true);
 
@@ -1064,7 +1066,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
     [Fact]
     public async Task ShouldUseHostConnectionStringForTenantAgnosticEntityWhenCurrentTenantExists()
     {
-        var provider = await fixture.CreateServiceProviderAsync(b =>
+        var provider = await Fixture.CreateServiceProviderAsync(b =>
         {
             b.Services.AddAxiomDbContext<App2DbContext>();
 
@@ -1083,7 +1085,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
         var tenantContextAccessor = provider.GetRequiredService<ITenantContextAccessor>();
 
         // Host side
-        await fixture.RunInUnitOfWorkAsync(async uow =>
+        await Fixture.RunInUnitOfWorkAsync(async uow =>
             {
                 var context = await repository.GetAppDbContextAsync();
                 context.Database.GetConnectionString().ShouldBe("app2");
@@ -1096,7 +1098,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
             provider);
         
         // Tenant side
-        await fixture.RunInUnitOfWorkAsync(async uow =>
+        await Fixture.RunInUnitOfWorkAsync(async uow =>
             {
                 tenantContextAccessor.Set(tenant1);
 
@@ -1121,25 +1123,25 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
         var t1EntityId = GuidGenerator.Create();
         var t2EntityId = GuidGenerator.Create();
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             using (TenantContextAccessor.Change(current: null))
             {
                 await Repository.AddAsync(new App2Entity1(Number, hostSideEntityId));
             }
 
-            using (TenantContextAccessor.Change(fixture.Tenant1))
+            using (TenantContextAccessor.Change(Fixture.Tenant1))
             {
                 await Repository.AddAsync(new App2Entity1(Number, t1EntityId));
             }
 
-            using (TenantContextAccessor.Change(fixture.Tenant2))
+            using (TenantContextAccessor.Change(Fixture.Tenant2))
             {
                 await Repository.AddAsync(new App2Entity1(Number, t2EntityId));
             }
         });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             using (TenantContextAccessor.Change(current: null))
             {
@@ -1152,7 +1154,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
                 t2.ShouldBeNull();
             }
 
-            using (TenantContextAccessor.Change(fixture.Tenant1))
+            using (TenantContextAccessor.Change(Fixture.Tenant1))
             {
                 var h = await Repository.FindAsync(hostSideEntityId);
                 var t1 = await Repository.FindAsync(t1EntityId);
@@ -1163,7 +1165,7 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
                 t2.ShouldBeNull();
             }
 
-            using (TenantContextAccessor.Change(fixture.Tenant2))
+            using (TenantContextAccessor.Change(Fixture.Tenant2))
             {
                 var h = await Repository.FindAsync(hostSideEntityId);
                 var t1 = await Repository.FindAsync(t1EntityId);
@@ -1190,9 +1192,9 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
     [Fact]
     public async Task ShouldApplySoftDeleteFilter()
     {
-        await fixture.RunInUnitOfWorkAsync(async _ => { await Repository.AddAsync(new App2Entity1(Number)); });
+        await Fixture.RunInUnitOfWorkAsync(async _ => { await Repository.AddAsync(new App2Entity1(Number)); });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var entity = await Repository.GetAsync(e => e.Number == Number);
             await Repository.RemoveAsync(entity, autoSave: true);
@@ -1211,9 +1213,9 @@ public class EfCoreRepositoryTests(EfCoreRepositoryFixture fixture) : IClassFixt
     [Fact]
     public async Task ShouldGetEntityAsNoTrackingWhenUnitOfWorkIsSuppressed()
     {
-        await fixture.RunInUnitOfWorkAsync(async _ => { await Repository.AddAsync(new App2Entity1(Number)); });
+        await Fixture.RunInUnitOfWorkAsync(async _ => { await Repository.AddAsync(new App2Entity1(Number)); });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
             {
                 var entity = await Repository.GetAsync(e => e.Number == Number);
                 var dbContext = await DbContextProvider.GetAsync();

@@ -18,7 +18,7 @@ public class UnitOfWorkIntegrationTest<T> :
         UnitOfWorkOptions? options = null) : base(fixture)
     {
         UnitOfWorkManager = fixture.Service<IUnitOfWorkManager>();
-        UnitOfWork = UnitOfWorkManager.Begin(options);
+        UnitOfWork = UnitOfWorkManager.Begin(options, cancellationToken: TestContext.Current.CancellationToken);
     }
 
     protected IUnitOfWorkManager UnitOfWorkManager { get; }
@@ -28,7 +28,11 @@ public class UnitOfWorkIntegrationTest<T> :
 
     public virtual async ValueTask DisposeAsync()
     {
-        await UnitOfWork.TryCompleteAsync();
+        if (UnitOfWork.State == UnitOfWorkState.Started)
+        {
+            await UnitOfWork.TryCompleteAsync();
+        }
+
         await UnitOfWork.DisposeAsync();
     }
 }

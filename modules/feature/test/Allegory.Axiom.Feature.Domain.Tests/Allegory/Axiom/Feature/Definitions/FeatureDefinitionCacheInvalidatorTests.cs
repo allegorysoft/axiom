@@ -8,16 +8,16 @@ namespace Allegory.Axiom.Feature;
 
 public class FeatureDefinitionCacheInvalidatorTests(
     IntegrationTestFixture fixture) :
-    IClassFixture<IntegrationTestFixture>
+    SharedIntegrationTest(fixture)
 {
-    protected HybridCache HybridCache { get; } = fixture.Service<HybridCache>();
-    protected IFeatureDefinitionStore Store { get; } = fixture.Service<IFeatureDefinitionStore>();
+    protected HybridCache HybridCache => Fixture.Service<HybridCache>();
+    protected IFeatureDefinitionStore Store => Fixture.Service<IFeatureDefinitionStore>();
 
-    protected FeatureDefinitionCacheKeyNormalizer CacheKeyNormalizer { get; } =
-        fixture.Service<FeatureDefinitionCacheKeyNormalizer>();
+    protected FeatureDefinitionCacheKeyNormalizer CacheKeyNormalizer =>
+        Fixture.Service<FeatureDefinitionCacheKeyNormalizer>();
 
-    protected IFeatureDefinitionRecordRepository Repository { get; } =
-        fixture.Service<IFeatureDefinitionRecordRepository>();
+    protected IFeatureDefinitionRecordRepository Repository =>
+        Fixture.Service<IFeatureDefinitionRecordRepository>();
 
     [Fact]
     public async Task ShouldInvalidateCache()
@@ -31,7 +31,7 @@ public class FeatureDefinitionCacheInvalidatorTests(
             cancellationToken: CancellationToken.None);
         result.ShouldNotBeNull();
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             await Repository.AddAsync(new FeatureDefinitionRecord("NewFeature"));
         });

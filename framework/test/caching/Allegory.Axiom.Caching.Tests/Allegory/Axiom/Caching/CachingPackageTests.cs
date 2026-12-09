@@ -8,14 +8,16 @@ using Xunit;
 
 namespace Allegory.Axiom.Caching;
 
-public class CachingPackageTests(IntegrationTestFixture fixture) : IClassFixture<IntegrationTestFixture>
+public class CachingPackageTests : IntegrationTest
 {
+    public override ValueTask InitializeAsync() => ValueTask.CompletedTask;
+
     [Fact]
     public async Task ShouldApplyHybridDelegateToHybridCacheOptions()
     {
         var expiration = TimeSpan.FromMinutes(11);
 
-        var services = await fixture.CreateServiceProviderAsync(builder =>
+        var services = await CreateServiceProviderAsync(builder =>
         {
             builder.Services.Configure<CacheOptions>(o =>
                 o.ConfigureHybrid = h => h.DefaultEntryOptions = new HybridCacheEntryOptions {Expiration = expiration});
@@ -28,7 +30,7 @@ public class CachingPackageTests(IntegrationTestFixture fixture) : IClassFixture
     [Fact]
     public async Task ShouldAppendSeparatorToKeyPrefix()
     {
-        var services = await fixture.CreateServiceProviderAsync(builder =>
+        var services = await CreateServiceProviderAsync(builder =>
         {
             builder.Services.Configure<CacheOptions>(o => o.KeyPrefix = "  app  ");
         });
@@ -39,7 +41,7 @@ public class CachingPackageTests(IntegrationTestFixture fixture) : IClassFixture
     [Fact]
     public async Task ShouldLeaveKeyPrefixWithTrailingSeparatorUnchanged()
     {
-        var services = await fixture.CreateServiceProviderAsync(builder =>
+        var services = await CreateServiceProviderAsync(builder =>
         {
             builder.Services.Configure<CacheOptions>(o => o.KeyPrefix = "app:");
         });

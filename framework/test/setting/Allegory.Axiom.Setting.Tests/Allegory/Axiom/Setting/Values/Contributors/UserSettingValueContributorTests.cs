@@ -8,7 +8,7 @@ using Xunit;
 
 namespace Allegory.Axiom.Setting.Values.Contributors;
 
-public class UserSettingValueContributorTests : IClassFixture<IntegrationTestFixture>
+public class UserSettingValueContributorTests : SharedIntegrationTest
 {
     private static readonly ClaimsPrincipal User1 = new(new ClaimsIdentity(
     [
@@ -22,7 +22,7 @@ public class UserSettingValueContributorTests : IClassFixture<IntegrationTestFix
         new Claim(ClaimTypes.Name, "Another User")
     ]));
 
-    public UserSettingValueContributorTests(IntegrationTestFixture fixture)
+    public UserSettingValueContributorTests(IntegrationTestFixture fixture) : base(fixture)
     {
         Store = fixture.Service<ISettingValueStore>();
         ((MockSettingValueStore) Store).Store.Clear();

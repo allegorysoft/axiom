@@ -6,9 +6,11 @@ using Xunit;
 
 namespace Allegory.Axiom.Security.Principal;
 
-public class ClaimsPrincipalAccessorTests(IntegrationTestFixture fixture) : IClassFixture<IntegrationTestFixture>
+public class ClaimsPrincipalAccessorTests(
+    IntegrationTestFixture fixture) : 
+    SharedIntegrationTest(fixture)
 {
-    protected IPrincipalAccessor Accessor { get; } = fixture.Service<IPrincipalAccessor>();
+    protected IPrincipalAccessor Accessor => Fixture.Service<IPrincipalAccessor>();
 
     [Fact]
     public void ShouldReturnCurrentClaimsPrincipal()

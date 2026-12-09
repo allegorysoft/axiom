@@ -6,9 +6,9 @@ using Xunit;
 
 namespace Allegory.Axiom.Data.Filtering;
 
-public class FilterSwitchTests(IntegrationTestFixture fixture) : IClassFixture<IntegrationTestFixture>
+public class FilterSwitchTests(IntegrationTestFixture fixture) : SharedIntegrationTest(fixture)
 {
-    protected IFilterSwitch Switch => fixture.Service<IFilterSwitch>();
+    protected IFilterSwitch Switch => Fixture.Service<IFilterSwitch>();
 
     [Fact]
     public void ShouldBeEnabledByDefault()
@@ -19,7 +19,7 @@ public class FilterSwitchTests(IntegrationTestFixture fixture) : IClassFixture<I
     [Fact]
     public async Task ShouldUseConfiguredDefault()
     {
-        var provider = await fixture.CreateServiceProviderAsync(b =>
+        var provider = await Fixture.CreateServiceProviderAsync(b =>
         {
             b.Services.Configure<FilterSwitchOptions>(o => { o.Defaults[typeof(TestFilter)] = false; });
         });

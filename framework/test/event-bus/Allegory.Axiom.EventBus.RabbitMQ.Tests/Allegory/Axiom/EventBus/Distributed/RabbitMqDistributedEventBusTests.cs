@@ -12,9 +12,9 @@ using Xunit;
 
 namespace Allegory.Axiom.EventBus.Distributed;
 
-public class RabbitMqDistributedEventBusTests(IntegrationTestFixture fixture) : IClassFixture<IntegrationTestFixture>
+public class RabbitMqDistributedEventBusTests(IntegrationTestFixture fixture) : SharedIntegrationTest(fixture)
 {
-    protected IDistributedEventBus EventBus => fixture.Service<IDistributedEventBus>();
+    protected IDistributedEventBus EventBus => Fixture.Service<IDistributedEventBus>();
     protected int Number { get; } = Random.Shared.Next();
 
     private static async Task WaitUntilAsync(Func<bool> condition, TimeSpan? timeout = null)
@@ -36,7 +36,7 @@ public class RabbitMqDistributedEventBusTests(IntegrationTestFixture fixture) : 
     [Fact]
     public async Task ShouldPublishAndConsumeEventThroughBroker()
     {
-        var handler = fixture.Service<RabbitTestEventHandler>();
+        var handler = Fixture.Service<RabbitTestEventHandler>();
 
         await EventBus.PublishAsync(new RabbitTestEvent(Number));
 
@@ -48,8 +48,8 @@ public class RabbitMqDistributedEventBusTests(IntegrationTestFixture fixture) : 
     [Fact]
     public async Task ShouldDeliverEventToAllRegisteredHandlers()
     {
-        var handler1 = fixture.Service<RabbitMultiTestEventHandler1>();
-        var handler2 = fixture.Service<RabbitMultiTestEventHandler2>();
+        var handler1 = Fixture.Service<RabbitMultiTestEventHandler1>();
+        var handler2 = Fixture.Service<RabbitMultiTestEventHandler2>();
 
         await EventBus.PublishAsync(new RabbitMultiTestEvent(Number));
 
@@ -64,7 +64,7 @@ public class RabbitMqDistributedEventBusTests(IntegrationTestFixture fixture) : 
     [Fact]
     public async Task ShouldPublishValueTypeEventThroughBroker()
     {
-        var handler = fixture.Service<RabbitValueTestEventHandler>();
+        var handler = Fixture.Service<RabbitValueTestEventHandler>();
 
         await EventBus.PublishAsync(new RabbitValueTestEvent(Number));
 
@@ -76,8 +76,8 @@ public class RabbitMqDistributedEventBusTests(IntegrationTestFixture fixture) : 
     [Fact]
     public async Task ShouldShareScopedServiceAcrossHandlersForSameEvent()
     {
-        var handler1 = fixture.Service<RabbitScopedTestEventHandler1>();
-        var handler2 = fixture.Service<RabbitScopedTestEventHandler2>();
+        var handler1 = Fixture.Service<RabbitScopedTestEventHandler1>();
+        var handler2 = Fixture.Service<RabbitScopedTestEventHandler2>();
 
         await EventBus.PublishAsync(new RabbitScopedTestEvent());
 
@@ -92,7 +92,7 @@ public class RabbitMqDistributedEventBusTests(IntegrationTestFixture fixture) : 
     [Fact]
     public async Task ShouldInvokeHandlersInOrderSpecifiedByEventOrderAttribute()
     {
-        var handler3 = fixture.Service<RabbitOrderedTestEventHandler3>();
+        var handler3 = Fixture.Service<RabbitOrderedTestEventHandler3>();
 
         await EventBus.PublishAsync(new RabbitOrderedTestEvent());
 

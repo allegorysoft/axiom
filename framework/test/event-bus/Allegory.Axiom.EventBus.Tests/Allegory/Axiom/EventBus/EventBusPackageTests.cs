@@ -9,10 +9,12 @@ using Xunit;
 
 namespace Allegory.Axiom.EventBus;
 
-public class EventBusPackageTests(IntegrationTestFixture fixture) : IClassFixture<IntegrationTestFixture>
+public class EventBusPackageTests(
+    IntegrationTestFixture fixture) : 
+    SharedIntegrationTest(fixture)
 {
-    protected LocalEventBusOptions LocalOptions => fixture.Service<IOptions<LocalEventBusOptions>>().Value;
-    protected DistributedEventBusOptions DistributedOptions => fixture.Service<IOptions<DistributedEventBusOptions>>().Value;
+    protected LocalEventBusOptions LocalOptions => Fixture.Service<IOptions<LocalEventBusOptions>>().Value;
+    protected DistributedEventBusOptions DistributedOptions => Fixture.Service<IOptions<DistributedEventBusOptions>>().Value;
 
     [Fact]
     public void ShouldRegisterLocalEvents()
@@ -20,7 +22,7 @@ public class EventBusPackageTests(IntegrationTestFixture fixture) : IClassFixtur
         var eventEntry = LocalOptions.Events.Single(x => x.Key == typeof(LocalTestEvent));
         eventEntry.Value.ShouldBe([typeof(LocalTestEventHandler)]);
 
-        var handler = fixture.Service<LocalTestEventHandler>();
+        var handler = Fixture.Service<LocalTestEventHandler>();
         handler.ShouldNotBeNull();
     }
 
@@ -32,7 +34,7 @@ public class EventBusPackageTests(IntegrationTestFixture fixture) : IClassFixtur
         eventEntry.Topic.ShouldBe("test.distributed-event-1");
         eventEntry.Handlers.ShouldBe([typeof(DistributedTestEventHandler)]);
 
-        var handler = fixture.Service<DistributedTestEventHandler>();
+        var handler = Fixture.Service<DistributedTestEventHandler>();
         handler.ShouldNotBeNull();
     }
 

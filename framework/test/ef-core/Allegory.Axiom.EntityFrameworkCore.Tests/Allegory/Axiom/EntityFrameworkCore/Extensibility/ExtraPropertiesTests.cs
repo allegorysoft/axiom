@@ -11,15 +11,17 @@ using Xunit;
 
 namespace Allegory.Axiom.EntityFrameworkCore;
 
-public class ExtraPropertiesTests(ExtraPropertiesFixture fixture) : IClassFixture<ExtraPropertiesFixture>
+public class ExtraPropertiesTests(
+    ExtraPropertiesFixture fixture) : 
+    SharedIntegrationTest<ExtraPropertiesFixture>(fixture)
 {
-    protected IRepository<App2Entity1, Guid> Repository => fixture.Service<IRepository<App2Entity1, Guid>>();
+    protected IRepository<App2Entity1, Guid> Repository => Fixture.Service<IRepository<App2Entity1, Guid>>();
     protected string Number { get; } = Random.Shared.Next().ToString();
 
     [Fact]
     public async Task ShouldPersistExtraProperties()
     {
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var entity = new App2Entity1(Number);
             entity.SetProperty("string", "value");
@@ -30,7 +32,7 @@ public class ExtraPropertiesTests(ExtraPropertiesFixture fixture) : IClassFixtur
             await Repository.AddAsync(entity);
         });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var entity = await Repository.GetAsync(e => e.Number == Number);
 
@@ -45,14 +47,14 @@ public class ExtraPropertiesTests(ExtraPropertiesFixture fixture) : IClassFixtur
     [Fact]
     public async Task ShouldHandleNullAndEmptyExtraProperties()
     {
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             // ExtraProperties is initialized as an empty dictionary
             var entity = new App2Entity1(Number);
             await Repository.AddAsync(entity);
         });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var entity = await Repository.GetAsync(e => e.Number == Number);
 
@@ -64,7 +66,7 @@ public class ExtraPropertiesTests(ExtraPropertiesFixture fixture) : IClassFixtur
     [Fact]
     public async Task ShouldUpdateChangesWhenExtraPropertiesAreModified()
     {
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var entity = new App2Entity1(Number);
             entity.SetProperty("key", "initial");
@@ -72,7 +74,7 @@ public class ExtraPropertiesTests(ExtraPropertiesFixture fixture) : IClassFixtur
             await Repository.AddAsync(entity);
         });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var entity = await Repository.GetAsync(e => e.Number == Number);
 
@@ -84,7 +86,7 @@ public class ExtraPropertiesTests(ExtraPropertiesFixture fixture) : IClassFixtur
             await Repository.UpdateAsync(entity);
         });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var entity = await Repository.GetAsync(e => e.Number == Number);
 
@@ -96,7 +98,7 @@ public class ExtraPropertiesTests(ExtraPropertiesFixture fixture) : IClassFixtur
     [Fact]
     public async Task ShouldRemoveExtraPropertyWhenSetToNull()
     {
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var entity = new App2Entity1(Number);
             entity.SetProperty("key", "initial");
@@ -104,7 +106,7 @@ public class ExtraPropertiesTests(ExtraPropertiesFixture fixture) : IClassFixtur
             await Repository.AddAsync(entity);
         });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var entity = await Repository.GetAsync(e => e.Number == Number);
 
@@ -115,7 +117,7 @@ public class ExtraPropertiesTests(ExtraPropertiesFixture fixture) : IClassFixtur
             await Repository.UpdateAsync(entity);
         });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var entity = await Repository.GetAsync(e => e.Number == Number);
 
@@ -136,7 +138,7 @@ public class ExtraPropertiesTests(ExtraPropertiesFixture fixture) : IClassFixtur
         //
         // Always call Repository.Update when modifying ExtraProperties.
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var entity = new App2Entity1(Number);
             entity.SetProperty("key", "initial");
@@ -144,7 +146,7 @@ public class ExtraPropertiesTests(ExtraPropertiesFixture fixture) : IClassFixtur
             await Repository.AddAsync(entity);
         });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var entity = await Repository.GetAsync(e => e.Number == Number);
 
@@ -153,7 +155,7 @@ public class ExtraPropertiesTests(ExtraPropertiesFixture fixture) : IClassFixtur
 
             // Intentionally DO NOT call Repository.Update or set the state to Modified
 
-            var provider = fixture.Service<IDbContextProvider<App2DbContext>>();
+            var provider = Fixture.Service<IDbContextProvider<App2DbContext>>();
             var dbContext = await provider.GetAsync();
 
             // Because the state was never explicitly set to Modified, EF change detection

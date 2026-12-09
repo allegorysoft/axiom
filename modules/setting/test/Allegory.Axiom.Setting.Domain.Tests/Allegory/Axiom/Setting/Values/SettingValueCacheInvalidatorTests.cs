@@ -8,16 +8,16 @@ namespace Allegory.Axiom.Setting;
 
 public class SettingValueCacheInvalidatorTests(
     IntegrationTestFixture fixture) :
-    IClassFixture<IntegrationTestFixture>
+    SharedIntegrationTest(fixture)
 {
-    protected HybridCache HybridCache { get; } = fixture.Service<HybridCache>();
-    protected ISettingValueStore Store { get; } = fixture.Service<ISettingValueStore>();
+    protected HybridCache HybridCache => Fixture.Service<HybridCache>();
+    protected ISettingValueStore Store => Fixture.Service<ISettingValueStore>();
 
-    protected SettingValueCacheKeyNormalizer CacheKeyNormalizer { get; } =
-        fixture.Service<SettingValueCacheKeyNormalizer>();
+    protected SettingValueCacheKeyNormalizer CacheKeyNormalizer =>
+        Fixture.Service<SettingValueCacheKeyNormalizer>();
 
-    protected ISettingValueRecordRepository Repository { get; } =
-        fixture.Service<ISettingValueRecordRepository>();
+    protected ISettingValueRecordRepository Repository =>
+        Fixture.Service<ISettingValueRecordRepository>();
 
     [Fact]
     public async Task ShouldInvalidateCache()
@@ -35,7 +35,7 @@ public class SettingValueCacheInvalidatorTests(
             cancellationToken: CancellationToken.None);
         result.ShouldNotBeNull();
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             await Repository.AddAsync(new SettingValueRecord(name, identifier, "value"));
         });

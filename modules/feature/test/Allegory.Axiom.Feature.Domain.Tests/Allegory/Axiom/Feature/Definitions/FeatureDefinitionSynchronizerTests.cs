@@ -8,24 +8,24 @@ namespace Allegory.Axiom.Feature;
 
 public class FeatureDefinitionSynchronizerTests(
     IntegrationTestFixture fixture) :
-    IClassFixture<IntegrationTestFixture>
+    SharedIntegrationTest(fixture)
 {
-    protected FeatureDefinitionSynchronizer Synchronizer => fixture.Service<FeatureDefinitionSynchronizer>();
+    protected FeatureDefinitionSynchronizer Synchronizer => Fixture.Service<FeatureDefinitionSynchronizer>();
 
-    protected IFeatureDefinitionRecordRepository Repository { get; } =
-        fixture.Service<IFeatureDefinitionRecordRepository>();
+    protected IFeatureDefinitionRecordRepository Repository =>
+        Fixture.Service<IFeatureDefinitionRecordRepository>();
 
     [Fact]
     public async Task ShouldSynchronize()
     {
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             // Clean up existing definitions created by other tests.
             var definitions = await Repository.GetListAsync();
             await Repository.RemoveRangeAsync(definitions);
         });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var definitions = await Repository.GetListAsync();
             definitions.ShouldBeEmpty();
@@ -34,7 +34,7 @@ public class FeatureDefinitionSynchronizerTests(
         // Definitions are provided by TestFeatureDefinitionContributor
         await Synchronizer.SynchronizeAsync(TestContext.Current.CancellationToken);
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var result = await Repository.GetListAsync();
             var definitions = result.Select(d => d.Name).ToList();
@@ -48,7 +48,7 @@ public class FeatureDefinitionSynchronizerTests(
     [Fact]
     public async Task ShouldReSynchronize()
     {
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var result = await Repository.GetListAsync();
             var definitions = result.Select(d => d.Name).ToList();
@@ -57,7 +57,7 @@ public class FeatureDefinitionSynchronizerTests(
             result.Single(d => d.Name == TestFeatureDefinitionContributor.Feature2).IsPublic.ShouldBeFalse();
         });
 
-        var provider = await fixture.CreateServiceProviderAsync(b =>
+        var provider = await Fixture.CreateServiceProviderAsync(b =>
         {
             b.Services.AddSingleton<IFeatureDefinitionContributor, FeatureDefinitionContributor>();
         });
@@ -65,7 +65,7 @@ public class FeatureDefinitionSynchronizerTests(
         var synchronizer = provider.GetRequiredService<FeatureDefinitionSynchronizer>();
         await synchronizer.SynchronizeAsync(TestContext.Current.CancellationToken);
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var result = await repository.GetListAsync();
             var definitions = result.Select(d => d.Name).ToList();

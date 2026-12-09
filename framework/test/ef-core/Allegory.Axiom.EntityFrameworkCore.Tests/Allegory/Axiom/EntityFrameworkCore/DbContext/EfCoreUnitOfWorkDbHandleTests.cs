@@ -15,108 +15,93 @@ namespace Allegory.Axiom.EntityFrameworkCore;
 
 public class EfCoreUnitOfWorkDbHandleTests(
     EfCoreUnitOfWorkDbHandleFixture fixture) :
-    IClassFixture<EfCoreUnitOfWorkDbHandleFixture>
+    UnitOfWorkIntegrationTest<EfCoreUnitOfWorkDbHandleFixture>(fixture)
 {
-    protected IDbContextProvider<App1DbContext> Provider => fixture.Service<IDbContextProvider<App1DbContext>>();
+    protected IDbContextProvider<App1DbContext> Provider => Fixture.Service<IDbContextProvider<App1DbContext>>();
 
     [Fact]
     public async Task ShouldSaveChangesAndBeginTransactionWhenLazyTransactional()
     {
-        await fixture.RunInUnitOfWorkAsync(async uow =>
-        {
-            var context = await Provider.GetAsync();
-            var handle = (EfCoreUnitOfWorkDbHandle<App1DbContext>) uow.DbHandles.Single().Value;
+        var context = await Provider.GetAsync(CancellationToken.None);
+        var handle = (EfCoreUnitOfWorkDbHandle<App1DbContext>) UnitOfWork.DbHandles.Single().Value;
 
-            handle.IsLazyTransactional.ShouldBeTrue();
-            context.Database.CurrentTransaction.ShouldBeNull();
+        handle.IsLazyTransactional.ShouldBeTrue();
+        context.Database.CurrentTransaction.ShouldBeNull();
 
-            await uow.SaveChangesAsync(CancellationToken.None);
+        await UnitOfWork.SaveChangesAsync(CancellationToken.None);
 
-            handle.IsLazyTransactional.ShouldBeTrue();
-            context.Database.CurrentTransaction.ShouldNotBeNull();
-        });
+        handle.IsLazyTransactional.ShouldBeTrue();
+        context.Database.CurrentTransaction.ShouldNotBeNull();
     }
 
     [Fact]
     public async Task ShouldNotReBeginTransactionOnSubsequentSaveChanges()
     {
-        await fixture.RunInUnitOfWorkAsync(async uow =>
-        {
-            var context = await Provider.GetAsync();
+        var context = await Provider.GetAsync(CancellationToken.None);
 
-            await uow.SaveChangesAsync(CancellationToken.None);
+        await UnitOfWork.SaveChangesAsync(CancellationToken.None);
 
-            var firstTransaction = context.Database.CurrentTransaction;
-            firstTransaction.ShouldNotBeNull();
+        var firstTransaction = context.Database.CurrentTransaction;
+        firstTransaction.ShouldNotBeNull();
 
-            await uow.SaveChangesAsync(CancellationToken.None);
+        await UnitOfWork.SaveChangesAsync(CancellationToken.None);
 
-            // Should reuse the same transaction
-            context.Database.CurrentTransaction.ShouldBeSameAs(firstTransaction);
+        // Should reuse the same transaction
+        context.Database.CurrentTransaction.ShouldBeSameAs(firstTransaction);
 
-            await uow.SaveChangesAsync(CancellationToken.None);
+        await UnitOfWork.SaveChangesAsync(CancellationToken.None);
 
-            context.Database.CurrentTransaction.ShouldBeSameAs(firstTransaction);
-        });
+        context.Database.CurrentTransaction.ShouldBeSameAs(firstTransaction);
     }
 
     [Fact]
     public async Task ShouldCommitTransaction()
     {
-        await fixture.RunInUnitOfWorkAsync(async uow =>
-        {
-            var context = await Provider.GetAsync();
-            var handle = (EfCoreUnitOfWorkDbHandle<App1DbContext>) uow.DbHandles.Single().Value;
+        var context = await Provider.GetAsync(CancellationToken.None);
+        var handle = (EfCoreUnitOfWorkDbHandle<App1DbContext>) UnitOfWork.DbHandles.Single().Value;
 
-            await uow.SaveChangesAsync(CancellationToken.None);
-            context.Database.CurrentTransaction.ShouldNotBeNull();
-            handle.Transaction.ShouldNotBeNull();
+        await UnitOfWork.SaveChangesAsync(CancellationToken.None);
+        context.Database.CurrentTransaction.ShouldNotBeNull();
+        handle.Transaction.ShouldNotBeNull();
 
-            await uow.TryCompleteAsync();
+        await UnitOfWork.TryCompleteAsync(CancellationToken.None);
 
-            context.Database.CurrentTransaction.ShouldBeNull(); // After commit, the transaction should be null
-            handle.Transaction.ShouldNotBeNull(); // Handle transaction stay for disposing
-        });
+        context.Database.CurrentTransaction.ShouldBeNull(); // After commit, the transaction should be null
+        handle.Transaction.ShouldNotBeNull(); // Handle transaction stay for disposing
     }
 
     [Fact]
     public async Task ShouldRollbackTransaction()
     {
-        await fixture.RunInUnitOfWorkAsync(async uow =>
-        {
-            var context = await Provider.GetAsync();
-            var handle = (EfCoreUnitOfWorkDbHandle<App1DbContext>) uow.DbHandles.Single().Value;
+        var context = await Provider.GetAsync(CancellationToken.None);
+        var handle = (EfCoreUnitOfWorkDbHandle<App1DbContext>) UnitOfWork.DbHandles.Single().Value;
 
-            await uow.SaveChangesAsync(CancellationToken.None);
-            context.Database.CurrentTransaction.ShouldNotBeNull();
-            handle.Transaction.ShouldNotBeNull();
+        await UnitOfWork.SaveChangesAsync(CancellationToken.None);
+        context.Database.CurrentTransaction.ShouldNotBeNull();
+        handle.Transaction.ShouldNotBeNull();
 
-            await uow.RollbackAsync(CancellationToken.None);
+        await UnitOfWork.RollbackAsync(CancellationToken.None);
 
-            context.Database.CurrentTransaction.ShouldBeNull(); // After rollback, the transaction should be null
-            handle.Transaction.ShouldNotBeNull(); // Handle transaction stay for disposing
-        });
+        context.Database.CurrentTransaction.ShouldBeNull(); // After rollback, the transaction should be null
+        handle.Transaction.ShouldNotBeNull(); // Handle transaction stay for disposing
     }
 
     [Fact]
     public async Task ShouldNotThrowWhenCommitOrRollbackWithoutActiveTransaction()
     {
-        await fixture.RunInUnitOfWorkAsync(async uow =>
-        {
-            var context = await Provider.GetAsync();
-            var handle = (EfCoreUnitOfWorkDbHandle<App1DbContext>) uow.DbHandles.Single().Value;
+        var context = await Provider.GetAsync(CancellationToken.None);
+        var handle = (EfCoreUnitOfWorkDbHandle<App1DbContext>) UnitOfWork.DbHandles.Single().Value;
 
-            // No SaveChanges called, so no transaction started
-            // This should not throw - it returns Task.CompletedTask
-            await handle.CommitAsync(CancellationToken.None);
-            await handle.RollbackAsync(CancellationToken.None);
-        });
+        // No SaveChanges called, so no transaction started
+        // This should not throw - it returns Task.CompletedTask
+        await handle.CommitAsync(CancellationToken.None);
+        await handle.RollbackAsync(CancellationToken.None);
     }
 
     [Fact]
     public async Task ShouldHandleExceptionWhenBeginTransactionThrowsNotSupportedException()
     {
-        var serviceProvider = await fixture.CreateServiceProviderAsync(builder =>
+        var serviceProvider = await Fixture.CreateServiceProviderAsync(builder =>
         {
             builder.Services.AddAxiomDbContext<App1DbContext>(o =>
             {
@@ -126,7 +111,7 @@ public class EfCoreUnitOfWorkDbHandleTests(
             });
         });
 
-        await fixture.RunInUnitOfWorkAsync(
+        await Fixture.RunInUnitOfWorkAsync(
             async uow =>
             {
                 var provider = serviceProvider.GetRequiredService<IDbContextProvider<App1DbContext>>();
@@ -141,7 +126,7 @@ public class EfCoreUnitOfWorkDbHandleTests(
                 handle.IsLazyTransactional.ShouldBeFalse();
                 context.Database.CurrentTransaction.ShouldBeNull();
             },
-            options: UnitOfWorkOptions.Required);
+            options: UnitOfWorkOptions.RequiresNew);
     }
 
     [Fact]
@@ -150,13 +135,14 @@ public class EfCoreUnitOfWorkDbHandleTests(
         App1DbContext context = null!;
         IDbContextTransaction transaction = null!;
 
-        await fixture.RunInUnitOfWorkAsync(async uow =>
+        await Fixture.RunInUnitOfWorkAsync(async uow =>
         {
             context = await Provider.GetAsync();
             var handle = (EfCoreUnitOfWorkDbHandle<App1DbContext>) uow.DbHandles.Single().Value;
             await handle.SaveChangesAsync();
             transaction = context.Database.CurrentTransaction!;
-        });
+        },
+        options: UnitOfWorkOptions.RequiresNew);
 
         Should.Throw<ObjectDisposedException>(() => context.ChangeTracker);
 

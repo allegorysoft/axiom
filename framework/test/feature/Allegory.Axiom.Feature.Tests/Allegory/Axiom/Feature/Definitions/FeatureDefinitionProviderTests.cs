@@ -6,9 +6,11 @@ using Xunit;
 
 namespace Allegory.Axiom.Feature;
 
-public class FeatureDefinitionProviderTests(IntegrationTestFixture fixture) : IClassFixture<IntegrationTestFixture>
+public class FeatureDefinitionProviderTests(
+    IntegrationTestFixture fixture) :
+    SharedIntegrationTest(fixture)
 {
-    protected IFeatureDefinitionProvider Provider => fixture.Service<IFeatureDefinitionProvider>();
+    protected IFeatureDefinitionProvider Provider => Fixture.Service<IFeatureDefinitionProvider>();
 
     [Fact]
     public void ShouldGetDefinitions()
@@ -28,7 +30,7 @@ public class FeatureDefinitionProviderTests(IntegrationTestFixture fixture) : IC
     [Fact]
     public async Task ShouldCallContributeThenPostContribute()
     {
-        var service = await fixture.CreateServiceProviderAsync(c =>
+        var service = await Fixture.CreateServiceProviderAsync(c =>
         {
             c.Services.AddSingleton<IFeatureDefinitionContributor, OverrideContributor>();
         });

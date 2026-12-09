@@ -7,13 +7,13 @@ using Xunit;
 
 namespace Allegory.Axiom.Caching;
 
-public class CacheKeyNormalizerTests(IntegrationTestFixture fixture) : IClassFixture<IntegrationTestFixture>
+public class CacheKeyNormalizerTests(IntegrationTestFixture fixture) : SharedIntegrationTest(fixture)
 {
     protected static readonly TenantContext Tenant =
         new(Guid.Parse("11111111-2222-3333-4444-555555555555"), "acme", "ACME");
 
-    protected ICacheKeyNormalizer Normalizer => fixture.Service<ICacheKeyNormalizer>();
-    protected ITenantContextAccessor TenantContextAccessor { get; } = fixture.Service<ITenantContextAccessor>();
+    protected ICacheKeyNormalizer Normalizer => Fixture.Service<ICacheKeyNormalizer>();
+    protected ITenantContextAccessor TenantContextAccessor => Fixture.Service<ITenantContextAccessor>();
 
     // Descriptor
 
@@ -55,7 +55,7 @@ public class CacheKeyNormalizerTests(IntegrationTestFixture fixture) : IClassFix
                     }
                 }
             }),
-            fixture.Service<ITenantContextAccessor>());
+            Fixture.Service<ITenantContextAccessor>());
 
         var descriptor = normalizer.GetDescriptor<SomeCacheItem>();
         descriptor.Name.ShouldBe("custom-name");
@@ -72,7 +72,7 @@ public class CacheKeyNormalizerTests(IntegrationTestFixture fixture) : IClassFix
 
         var normalizer = new CacheKeyNormalizer(
             Options.Create(new CacheOptions {KeyPrefix = prefix}),
-            fixture.Service<ITenantContextAccessor>());
+            Fixture.Service<ITenantContextAccessor>());
 
         normalizer.Normalize("abc").ShouldBe("app:abc");
     }

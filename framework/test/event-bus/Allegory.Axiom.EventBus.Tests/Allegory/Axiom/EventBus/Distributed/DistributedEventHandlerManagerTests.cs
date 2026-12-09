@@ -8,12 +8,14 @@ using Xunit;
 
 namespace Allegory.Axiom.EventBus.Distributed;
 
-public class DistributedEventHandlerManagerTests(IntegrationTestFixture fixture) : IClassFixture<IntegrationTestFixture>
+public class DistributedEventHandlerManagerTests(
+    IntegrationTestFixture fixture) : 
+    SharedIntegrationTest(fixture)
 {
     [Fact]
     public void ShouldBuildSingleQueueByDefault()
     {
-        var manager = fixture.Service<DistributedEventHandlerManager>();
+        var manager = Fixture.Service<DistributedEventHandlerManager>();
 
         var queue = manager.Queues.Values.Single();
 
@@ -29,7 +31,7 @@ public class DistributedEventHandlerManagerTests(IntegrationTestFixture fixture)
     [Fact]
     public async Task ShouldBuildQueuePerEventTypeWhenTopologyIsPerEventType()
     {
-        var provider = await fixture.CreateServiceProviderAsync(c =>
+        var provider = await Fixture.CreateServiceProviderAsync(c =>
         {
             c.Services.Configure<DistributedEventBusOptions>(options =>
             {
@@ -59,7 +61,7 @@ public class DistributedEventHandlerManagerTests(IntegrationTestFixture fixture)
     [Fact]
     public async Task ShouldBuildQueuePerHandlerWhenTopologyIsPerHandler()
     {
-        var provider = await fixture.CreateServiceProviderAsync(c =>
+        var provider = await Fixture.CreateServiceProviderAsync(c =>
         {
             c.Services.Configure<DistributedEventBusOptions>(options =>
             {
@@ -89,7 +91,7 @@ public class DistributedEventHandlerManagerTests(IntegrationTestFixture fixture)
     [Fact]
     public async Task ShouldBuildQueuePerAssemblyWhenTopologyIsPerAssembly()
     {
-        var provider = await fixture.CreateServiceProviderAsync(c =>
+        var provider = await Fixture.CreateServiceProviderAsync(c =>
         {
             c.Services.Configure<DistributedEventBusOptions>(options =>
             {

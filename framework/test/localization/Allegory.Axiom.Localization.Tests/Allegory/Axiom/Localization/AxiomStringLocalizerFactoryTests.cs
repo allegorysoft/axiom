@@ -5,7 +5,9 @@ using Xunit;
 
 namespace Allegory.Axiom.Localization;
 
-public class AxiomStringLocalizerFactoryTests(IntegrationTestFixture fixture) : IClassFixture<IntegrationTestFixture>
+public class AxiomStringLocalizerFactoryTests(
+    IntegrationTestFixture fixture) : 
+    SharedIntegrationTest(fixture)
 {
     protected IStringLocalizerFactory LocalizerFactory { get; } = fixture.Service<IStringLocalizerFactory>();
 

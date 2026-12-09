@@ -9,10 +9,12 @@ using Xunit;
 
 namespace Allegory.Axiom.MultiTenancy;
 
-public class CurrentTenantCheckerTests(IntegrationTestFixture fixture) : IClassFixture<IntegrationTestFixture>
+public class CurrentTenantCheckerTests(
+    IntegrationTestFixture fixture) : 
+    SharedIntegrationTest(fixture)
 {
-    protected ICurrentTenantChecker Checker { get; } = fixture.Service<ICurrentTenantChecker>();
-    protected ITenantStore TenantStore { get; } = fixture.Service<ITenantStore>();
+    protected ICurrentTenantChecker Checker => Fixture.Service<ICurrentTenantChecker>();
+    protected ITenantStore TenantStore => Fixture.Service<ITenantStore>();
 
     [Fact]
     public async Task ShouldPassWhenPrincipalIsNull()

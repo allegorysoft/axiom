@@ -8,13 +8,15 @@ using Xunit;
 
 namespace Allegory.Axiom.Setting;
 
-public class SettingDefinitionStoreTests(IntegrationTestFixture fixture) : IClassFixture<IntegrationTestFixture>
+public class SettingDefinitionStoreTests(
+    IntegrationTestFixture fixture) :
+    SharedIntegrationTest(fixture)
 {
-    protected HybridCache HybridCache { get; } = fixture.Service<HybridCache>();
-    protected ISettingDefinitionStore Store { get; } = fixture.Service<ISettingDefinitionStore>();
+    protected HybridCache HybridCache => Fixture.Service<HybridCache>();
+    protected ISettingDefinitionStore Store => Fixture.Service<ISettingDefinitionStore>();
 
-    protected SettingDefinitionCacheKeyNormalizer CacheKeyNormalizer { get; } =
-        fixture.Service<SettingDefinitionCacheKeyNormalizer>();
+    protected SettingDefinitionCacheKeyNormalizer CacheKeyNormalizer =>
+        Fixture.Service<SettingDefinitionCacheKeyNormalizer>();
 
     [Fact]
     public async Task ShouldListDefinitions()

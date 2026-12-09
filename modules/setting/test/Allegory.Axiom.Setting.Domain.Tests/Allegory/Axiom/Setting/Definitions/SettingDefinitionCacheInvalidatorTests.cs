@@ -8,16 +8,16 @@ namespace Allegory.Axiom.Setting;
 
 public class SettingDefinitionCacheInvalidatorTests(
     IntegrationTestFixture fixture) :
-    IClassFixture<IntegrationTestFixture>
+    SharedIntegrationTest(fixture)
 {
-    protected HybridCache HybridCache { get; } = fixture.Service<HybridCache>();
-    protected ISettingDefinitionStore Store { get; } = fixture.Service<ISettingDefinitionStore>();
+    protected HybridCache HybridCache => Fixture.Service<HybridCache>();
+    protected ISettingDefinitionStore Store => Fixture.Service<ISettingDefinitionStore>();
 
-    protected SettingDefinitionCacheKeyNormalizer CacheKeyNormalizer { get; } =
-        fixture.Service<SettingDefinitionCacheKeyNormalizer>();
+    protected SettingDefinitionCacheKeyNormalizer CacheKeyNormalizer =>
+        Fixture.Service<SettingDefinitionCacheKeyNormalizer>();
 
-    protected ISettingDefinitionRecordRepository Repository { get; } =
-        fixture.Service<ISettingDefinitionRecordRepository>();
+    protected ISettingDefinitionRecordRepository Repository =>
+        Fixture.Service<ISettingDefinitionRecordRepository>();
 
     [Fact]
     public async Task ShouldInvalidateCache()
@@ -31,7 +31,7 @@ public class SettingDefinitionCacheInvalidatorTests(
             cancellationToken: CancellationToken.None);
         result.ShouldNotBeNull();
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             await Repository.AddAsync(new SettingDefinitionRecord("NewSetting"));
         });

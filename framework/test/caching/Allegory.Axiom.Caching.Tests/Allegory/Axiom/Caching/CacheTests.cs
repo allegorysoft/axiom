@@ -10,14 +10,14 @@ using Xunit;
 
 namespace Allegory.Axiom.Caching;
 
-public class CacheTests(IntegrationTestFixture fixture) : IClassFixture<IntegrationTestFixture>
+public class CacheTests(IntegrationTestFixture fixture) : SharedIntegrationTest(fixture)
 {
     protected static readonly TenantContext Tenant =
         new(Guid.Parse("11111111-2222-3333-4444-555555555555"), "acme", "ACME");
 
-    protected MockCache Cache { get; } = fixture.Service<MockCache>();
-    protected ITenantContextAccessor TenantContextAccessor { get; } = fixture.Service<ITenantContextAccessor>();
-    protected IUnitOfWorkManager UnitOfWorkManager { get; } = fixture.Service<IUnitOfWorkManager>();
+    protected MockCache Cache => Fixture.Service<MockCache>();
+    protected ITenantContextAccessor TenantContextAccessor => Fixture.Service<ITenantContextAccessor>();
+    protected IUnitOfWorkManager UnitOfWorkManager => Fixture.Service<IUnitOfWorkManager>();
 
     // Set
 

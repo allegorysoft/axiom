@@ -10,15 +10,17 @@ using Xunit;
 
 namespace Allegory.Axiom.EventBus.Distributed;
 
-public class InProcessDistributedEventBusTests(IntegrationTestFixture fixture) : IClassFixture<IntegrationTestFixture>
+public class InProcessDistributedEventBusTests(
+    IntegrationTestFixture fixture) :
+    SharedIntegrationTest(fixture)
 {
-    protected IDistributedEventBus EventBus => fixture.Service<IDistributedEventBus>();
+    protected IDistributedEventBus EventBus => Fixture.Service<IDistributedEventBus>();
     protected int Number { get; } = Random.Shared.Next();
 
     [Fact]
     public async Task ShouldPublishEventToHandler()
     {
-        var handler = fixture.Service<TestEventHandler>();
+        var handler = Fixture.Service<TestEventHandler>();
 
         handler.Received.ShouldNotContain(e => e.Value == Number);
 
@@ -30,7 +32,7 @@ public class InProcessDistributedEventBusTests(IntegrationTestFixture fixture) :
     [Fact]
     public async Task ShouldPublishValueTypeEventToHandler()
     {
-        var handler = fixture.Service<ValueTestEventHandler>();
+        var handler = Fixture.Service<ValueTestEventHandler>();
 
         handler.Received.ShouldNotContain(e => e.Value == Number);
 
@@ -42,8 +44,8 @@ public class InProcessDistributedEventBusTests(IntegrationTestFixture fixture) :
     [Fact]
     public async Task ShouldPublishEventToAllHandlers()
     {
-        var handler1 = fixture.Service<TestEventHandler>();
-        var handler2 = fixture.Service<TestEventHandler2>();
+        var handler1 = Fixture.Service<TestEventHandler>();
+        var handler2 = Fixture.Service<TestEventHandler2>();
 
         handler1.Received.ShouldNotContain(e => e.Value == Number);
         handler2.Received.ShouldNotContain(e => e.Value == Number);
@@ -71,8 +73,8 @@ public class InProcessDistributedEventBusTests(IntegrationTestFixture fixture) :
     [Fact]
     public async Task ShouldInvokeHandlerImmediatelyWhenPublishModeIsImmediate()
     {
-        var handler = fixture.Service<TestEventHandler>();
-        var uowManager = fixture.Service<IUnitOfWorkManager>();
+        var handler = Fixture.Service<TestEventHandler>();
+        var uowManager = Fixture.Service<IUnitOfWorkManager>();
 
         await using var uow = uowManager.Begin(cancellationToken: TestContext.Current.CancellationToken);
         await EventBus.PublishAsync(new TestEvent(Number), publishMode: DistributedEventPublishMode.Immediate);
@@ -85,7 +87,7 @@ public class InProcessDistributedEventBusTests(IntegrationTestFixture fixture) :
     [Fact]
     public async Task ShouldInvokeHandlerImmediatelyWhenNoActiveUnitOfWork()
     {
-        var handler = fixture.Service<TestEventHandler>();
+        var handler = Fixture.Service<TestEventHandler>();
         var event1 = Random.Shared.Next();
         var event2 = Random.Shared.Next();
         var event3 = Random.Shared.Next();
@@ -114,8 +116,8 @@ public class InProcessDistributedEventBusTests(IntegrationTestFixture fixture) :
         // Outbox               -> BeforeComplete
         // Auto                 -> BeforeComplete
 
-        var handler = fixture.Service<TestEventHandler>();
-        var uowManager = fixture.Service<IUnitOfWorkManager>();
+        var handler = Fixture.Service<TestEventHandler>();
+        var uowManager = Fixture.Service<IUnitOfWorkManager>();
         var event1 = Random.Shared.Next();
         var event2 = Random.Shared.Next();
         var event3 = Random.Shared.Next();
@@ -150,10 +152,10 @@ public class InProcessDistributedEventBusTests(IntegrationTestFixture fixture) :
     [Fact]
     public async Task ShouldShareScopedServiceAcrossHandlersForAnEvent()
     {
-        var uowManager = fixture.Service<IUnitOfWorkManager>();
+        var uowManager = Fixture.Service<IUnitOfWorkManager>();
 
-        var handler1 = fixture.Service<ScopedEventHandler1>();
-        var handler2 = fixture.Service<ScopedEventHandler2>();
+        var handler1 = Fixture.Service<ScopedEventHandler1>();
+        var handler2 = Fixture.Service<ScopedEventHandler2>();
 
         handler1.Received.ShouldBeNull();
         handler2.Received.ShouldBeNull();

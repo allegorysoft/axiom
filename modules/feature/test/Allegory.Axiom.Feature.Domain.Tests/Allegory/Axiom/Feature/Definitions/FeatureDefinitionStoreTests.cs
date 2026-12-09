@@ -8,13 +8,15 @@ using Xunit;
 
 namespace Allegory.Axiom.Feature;
 
-public class FeatureDefinitionStoreTests(IntegrationTestFixture fixture) : IClassFixture<IntegrationTestFixture>
+public class FeatureDefinitionStoreTests(
+    IntegrationTestFixture fixture) :
+    SharedIntegrationTest(fixture)
 {
-    protected HybridCache HybridCache { get; } = fixture.Service<HybridCache>();
-    protected IFeatureDefinitionStore Store { get; } = fixture.Service<IFeatureDefinitionStore>();
+    protected HybridCache HybridCache => Fixture.Service<HybridCache>();
+    protected IFeatureDefinitionStore Store => Fixture.Service<IFeatureDefinitionStore>();
 
-    protected FeatureDefinitionCacheKeyNormalizer CacheKeyNormalizer { get; } =
-        fixture.Service<FeatureDefinitionCacheKeyNormalizer>();
+    protected FeatureDefinitionCacheKeyNormalizer CacheKeyNormalizer =>
+        Fixture.Service<FeatureDefinitionCacheKeyNormalizer>();
 
     [Fact]
     public async Task ShouldListDefinitions()

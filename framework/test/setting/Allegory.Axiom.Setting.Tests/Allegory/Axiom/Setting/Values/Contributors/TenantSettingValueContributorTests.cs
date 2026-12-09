@@ -6,9 +6,9 @@ using Xunit;
 
 namespace Allegory.Axiom.Setting;
 
-public class TenantSettingValueContributorTests : IClassFixture<IntegrationTestFixture>
+public class TenantSettingValueContributorTests : SharedIntegrationTest
 {
-    public TenantSettingValueContributorTests(IntegrationTestFixture fixture)
+    public TenantSettingValueContributorTests(IntegrationTestFixture fixture) : base(fixture)
     {
         TenantContextAccessor = fixture.Service<ITenantContextAccessor>();
         Store = fixture.Service<ISettingValueStore>();

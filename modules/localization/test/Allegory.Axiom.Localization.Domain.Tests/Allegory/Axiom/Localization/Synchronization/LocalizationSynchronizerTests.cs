@@ -12,11 +12,11 @@ namespace Allegory.Axiom.Localization;
 
 public class LocalizationSynchronizerTests(
     IntegrationTestFixture fixture) :
-    IClassFixture<IntegrationTestFixture>
+    SharedIntegrationTest(fixture)
 {
-    protected ILocalizationRecordRepository Repository => fixture.Service<ILocalizationRecordRepository>();
-    protected LocalizationSynchronizer Synchronizer => fixture.Service<LocalizationSynchronizer>();
-    protected ILocalizationProvider Provider => fixture.Service<ILocalizationProvider>();
+    protected ILocalizationRecordRepository Repository => Fixture.Service<ILocalizationRecordRepository>();
+    protected LocalizationSynchronizer Synchronizer => Fixture.Service<LocalizationSynchronizer>();
+    protected ILocalizationProvider Provider => Fixture.Service<ILocalizationProvider>();
 
     // Each test method gets new resource name
     protected string Resource { get; } = Random.Shared.Next().ToString();
@@ -24,14 +24,14 @@ public class LocalizationSynchronizerTests(
     [Fact]
     public async Task ShouldSynchronize()
     {
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             // Clean up existing resources that may have been created by other tests.
             var resourcesBefore = await Repository.GetListAsync();
             await Repository.RemoveRangeAsync(resourcesBefore);
         });
         
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var resourcesBefore = await Repository.GetResourceListAsync();
             resourcesBefore.ShouldBeEmpty();
@@ -58,7 +58,7 @@ public class LocalizationSynchronizerTests(
 
         await Synchronizer.SynchronizeAsync(TestContext.Current.CancellationToken);
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var resourcesAfter = await Repository.GetResourceListAsync(CancellationToken.None);
 
@@ -89,7 +89,7 @@ public class LocalizationSynchronizerTests(
         }.ToFrozenDictionary();
         await Synchronizer.SynchronizeAsync(TestContext.Current.CancellationToken);
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var record = await Repository.FindAsync(r => r.Name == Resource && r.Culture == "en");
             record.ShouldNotBeNull();

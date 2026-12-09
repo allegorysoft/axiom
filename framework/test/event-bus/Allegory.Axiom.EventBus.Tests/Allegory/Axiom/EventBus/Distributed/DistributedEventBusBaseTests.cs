@@ -18,18 +18,18 @@ using Xunit;
 namespace Allegory.Axiom.EventBus.Distributed;
 
 public class DistributedEventBusBaseTests(
-    DistributedEventBusBaseFixture fixture)
-    : IClassFixture<DistributedEventBusBaseFixture>
+    DistributedEventBusBaseFixture fixture) : 
+    SharedIntegrationTest<DistributedEventBusBaseFixture>(fixture)
 {
     // Test DistributedEventBusBase logic (publish modes, hooks, outbox routing) here.
 
-    public IDistributedEventBus EventBus => fixture.Service<IDistributedEventBus>();
+    public IDistributedEventBus EventBus => Fixture.Service<IDistributedEventBus>();
     protected int Number { get; } = Random.Shared.Next(); // Each test method gets new number
 
     [Fact]
     public async Task ShouldPublishEventToHandlerWhenPayloadTypeIsObject()
     {
-        var handler = fixture.Service<TestEventHandler>();
+        var handler = Fixture.Service<TestEventHandler>();
 
         handler.Received.ShouldNotContain(e => e.Value == Number);
 
@@ -42,8 +42,8 @@ public class DistributedEventBusBaseTests(
     [Fact]
     public async Task ShouldPublishImmediatelyWhenPublishModeIsImmediate()
     {
-        var handler = fixture.Service<TestEventHandler>();
-        var uowManager = fixture.Service<IUnitOfWorkManager>();
+        var handler = Fixture.Service<TestEventHandler>();
+        var uowManager = Fixture.Service<IUnitOfWorkManager>();
 
         await using var uow = uowManager.Begin(cancellationToken: TestContext.Current.CancellationToken);
         await EventBus.PublishAsync(new TestEvent(Number), publishMode: DistributedEventPublishMode.Immediate);
@@ -57,7 +57,7 @@ public class DistributedEventBusBaseTests(
     [Fact]
     public async Task ShouldPublishImmediatelyWhenNoActiveUnitOfWork()
     {
-        var handler = fixture.Service<TestEventHandler>();
+        var handler = Fixture.Service<TestEventHandler>();
         var number1 = Random.Shared.Next();
         var number2 = Random.Shared.Next();
         var number3 = Random.Shared.Next();
@@ -82,8 +82,8 @@ public class DistributedEventBusBaseTests(
     {
         // OnUnitOfWorkComplete → AfterComplete (publish to broker after tx commits)
 
-        var handler = fixture.Service<TestEventHandler>();
-        var uowManager = fixture.Service<IUnitOfWorkManager>();
+        var handler = Fixture.Service<TestEventHandler>();
+        var uowManager = Fixture.Service<IUnitOfWorkManager>();
 
         await using var uow = uowManager.Begin(cancellationToken: TestContext.Current.CancellationToken);
 
@@ -113,8 +113,8 @@ public class DistributedEventBusBaseTests(
     {
         // Outbox mode  → BeforeComplete (persist to store before tx commits)
 
-        var handler = fixture.Service<TestEventHandler>();
-        var uowManager = fixture.Service<IUnitOfWorkManager>();
+        var handler = Fixture.Service<TestEventHandler>();
+        var uowManager = Fixture.Service<IUnitOfWorkManager>();
 
         await using var uow = uowManager.Begin(cancellationToken: TestContext.Current.CancellationToken);
 
@@ -137,8 +137,8 @@ public class DistributedEventBusBaseTests(
     public async Task ShouldPublishOnUnitOfWorkHookBeforeCompleteWhenPublishModeIsAutoAndOutboxEnabled()
     {
         // Outbox.UseFor matches all types and IsOutboxEnabled is true (see ConfigureAsync)
-        var handler = fixture.Service<TestEventHandler>();
-        var uowManager = fixture.Service<IUnitOfWorkManager>();
+        var handler = Fixture.Service<TestEventHandler>();
+        var uowManager = Fixture.Service<IUnitOfWorkManager>();
 
         await using var uow = uowManager.Begin(cancellationToken: TestContext.Current.CancellationToken);
         await EventBus.PublishAsync(new TestEvent(Number), publishMode: DistributedEventPublishMode.Auto);
@@ -158,9 +158,9 @@ public class DistributedEventBusBaseTests(
     [Fact]
     public async Task ShouldPublishOnUnitOfWorkHookAfterCompleteWhenPublishModeIsAutoAndOutboxDisabled()
     {
-        var provider = await fixture.CreateServiceProviderAsync(async builder =>
+        var provider = await Fixture.CreateServiceProviderAsync(async builder =>
         {
-            await fixture.Configure(builder);
+            await Fixture.Configure(builder);
             builder.Services.Configure<DistributedEventBusOptions>(o =>
             {
                 // DistributedEventBusBase.IsOutboxEnabled is false
@@ -197,7 +197,7 @@ public class DistributedEventBusBaseTests(
     [Fact]
     public async Task ShouldCaptureTenantIdFromContextAccessorOnPublish()
     {
-        var tenantContextAccessor = fixture.Service<ITenantContextAccessor>();
+        var tenantContextAccessor = Fixture.Service<ITenantContextAccessor>();
         var tenantId = Guid.NewGuid();
         tenantContextAccessor.Set(new TenantContext(tenantId, "t-1", "T-1"));
 
@@ -209,7 +209,7 @@ public class DistributedEventBusBaseTests(
     [Fact]
     public async Task ShouldCaptureNullTenantIdWhenNoTenantContext()
     {
-        var tenantContextAccessor = fixture.Service<ITenantContextAccessor>();
+        var tenantContextAccessor = Fixture.Service<ITenantContextAccessor>();
         tenantContextAccessor.Set(current: null);
 
         await EventBus.PublishAsync(new TestEvent(Number), publishMode: DistributedEventPublishMode.Immediate);

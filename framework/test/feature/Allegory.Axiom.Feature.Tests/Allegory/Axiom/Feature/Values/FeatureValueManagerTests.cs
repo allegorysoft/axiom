@@ -9,15 +9,15 @@ namespace Allegory.Axiom.Feature;
 
 public class FeatureValueManagerTests(
     IntegrationTestFixture fixture) :
-    IClassFixture<IntegrationTestFixture>,
+    SharedIntegrationTest(fixture),
     IDisposable
 {
     private static readonly TenantContext Tenant = new(
         Guid.Parse("11111111-2222-3333-4444-555555555555"), "acme", "ACME");
 
-    protected IFeatureValueManager Manager => fixture.Service<IFeatureValueManager>();
-    protected IFeatureValueStore Store => fixture.Service<IFeatureValueStore>();
-    protected ITenantContextAccessor TenantContextAccessor => fixture.Service<ITenantContextAccessor>();
+    protected IFeatureValueManager Manager => Fixture.Service<IFeatureValueManager>();
+    protected IFeatureValueStore Store => Fixture.Service<IFeatureValueStore>();
+    protected ITenantContextAccessor TenantContextAccessor => Fixture.Service<ITenantContextAccessor>();
 
     public void Dispose() => ((MockFeatureValueStore) Store).Store.Clear();
 
