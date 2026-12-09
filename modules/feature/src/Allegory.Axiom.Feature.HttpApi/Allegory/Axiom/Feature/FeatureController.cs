@@ -3,11 +3,10 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Allegory.Axiom.Feature;
 
-[ApiController]
-[Route("api/axiom/features")]
-public sealed class FeatureController : ControllerBase
+[Route("api/feature-management/features")]
+public sealed class FeatureController : FeatureControllerBase
 {
-    [HttpPut]
+    [HttpPatch]
     public Task SetAsync(FeatureInputDto input)
     {
         // Upsert feature values
