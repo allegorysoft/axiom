@@ -1,4 +1,3 @@
-using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Caching.Hybrid;
@@ -25,7 +24,7 @@ public class SettingValueCacheInvalidatorTests(
     {
         const string name = "SettingValueCacheInvalidatorTest.Setting";
         var identifier = SettingValueIdentifier.Global;
-        SettingValue.Create(1);
+
         // populates cache
         await Store.FindAsync(name, identifier);
 
