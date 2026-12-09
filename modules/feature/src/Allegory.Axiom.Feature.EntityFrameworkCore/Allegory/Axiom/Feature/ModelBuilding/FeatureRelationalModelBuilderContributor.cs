@@ -18,5 +18,10 @@ public class FeatureRelationalModelBuilderContributor : FeatureModelBuilderContr
                 e.ToTable(FeatureDefaults.TablePrefix + "FeatureDefinitions", FeatureDefaults.Schema);
             });
         }
+        
+        builder.Entity<FeatureValueRecord>(e =>
+        {
+            e.ToTable(FeatureDefaults.TablePrefix + "FeatureValues", FeatureDefaults.Schema);
+        });
     }
 }

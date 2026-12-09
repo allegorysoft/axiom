@@ -6,10 +6,12 @@ using Xunit;
 
 namespace Allegory.Axiom.RabbitMQ;
 
-public class RabbitMqConnectionTests(IntegrationTestFixture fixture) : IClassFixture<IntegrationTestFixture>
+public class RabbitMqConnectionTests(
+    IntegrationTestFixture fixture) : 
+    SharedIntegrationTest(fixture)
 {
     protected async Task<RabbitMqConnection> GetConnectionAsync()
-        => await fixture.Service<RabbitMqConnectionFactory>()
+        => await Fixture.Service<RabbitMqConnectionFactory>()
             .GetAsync(RabbitMqOptions.DefaultConnectionName);
 
     [Fact]

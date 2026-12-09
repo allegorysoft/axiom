@@ -12,9 +12,9 @@ using Xunit;
 
 namespace Allegory.Axiom.DistributedLocking;
 
-public class DistributedLockBaseTests(DistributedLockBaseFixture fixture) : IClassFixture<DistributedLockBaseFixture>
+public class DistributedLockBaseTests(DistributedLockBaseFixture fixture) : SharedIntegrationTest<DistributedLockBaseFixture>(fixture)
 {
-    public DistributedLockImp DistributedLock => (DistributedLockImp)fixture.Service<IDistributedLock>();
+    public DistributedLockImp DistributedLock => (DistributedLockImp)Fixture.Service<IDistributedLock>();
 
     [Fact]
     public async Task ShouldPassKeyToCore()
@@ -27,9 +27,9 @@ public class DistributedLockBaseTests(DistributedLockBaseFixture fixture) : ICla
     [Fact]
     public async Task ShouldAddKeyPrefixWhenSpecified()
     {
-        var provider = await fixture.CreateServiceProviderAsync(async builder =>
+        var provider = await Fixture.CreateServiceProviderAsync(async builder =>
         {
-            await fixture.Configure(builder);
+            await Fixture.Configure(builder);
 
             builder.Services.Configure<DistributedLockOptions>(options =>
             {
@@ -69,7 +69,7 @@ public class DistributedLockBaseTests(DistributedLockBaseFixture fixture) : ICla
     [Fact]
     public async Task ShouldUseUnitOfWorkCancellationTokenWhenCancellationTokenNotSpecified()
     {
-        var uowManager = fixture.Service<IUnitOfWorkManager>();
+        var uowManager = Fixture.Service<IUnitOfWorkManager>();
 
         await using var uow = uowManager.Begin(cancellationToken: TestContext.Current.CancellationToken);
 

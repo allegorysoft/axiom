@@ -9,9 +9,9 @@ namespace Allegory.Axiom.Security.Encryption;
 
 public class StringEncryptionServiceTests(
     IntegrationTestFixture fixture) :
-    IClassFixture<IntegrationTestFixture>
+    SharedIntegrationTest(fixture)
 {
-    protected IStringEncryptionService Service => fixture.Service<IStringEncryptionService>();
+    protected IStringEncryptionService Service => Fixture.Service<IStringEncryptionService>();
 
     [Fact]
     public void ShouldEncryptAndDecrypt()
@@ -81,7 +81,7 @@ public class StringEncryptionServiceTests(
         const string plainText = "Secret message";
         var encrypted = Service.Encrypt(plainText);
 
-        var services = await fixture.CreateServiceProviderAsync(builder =>
+        var services = await Fixture.CreateServiceProviderAsync(builder =>
         {
             builder.Services.Configure<StringEncryptionOptions>(o => o.PassPhrase = "DifferentPassphrase");
         });
@@ -130,7 +130,7 @@ public class StringEncryptionServiceTests(
     {
         const string plainText = "Custom iterations test";
 
-        var services = await fixture.CreateServiceProviderAsync(builder =>
+        var services = await Fixture.CreateServiceProviderAsync(builder =>
         {
             builder.Services.Configure<StringEncryptionOptions>(o =>
             {
@@ -160,12 +160,12 @@ public class StringEncryptionServiceTests(
     {
         const string plainText = "Cross-service test";
 
-        var services1 = await fixture.CreateServiceProviderAsync(builder =>
+        var services1 = await Fixture.CreateServiceProviderAsync(builder =>
         {
             builder.Services.Configure<StringEncryptionOptions>(o => o.PassPhrase = "SharedSecret");
         });
 
-        var services2 = await fixture.CreateServiceProviderAsync(builder =>
+        var services2 = await Fixture.CreateServiceProviderAsync(builder =>
         {
             builder.Services.Configure<StringEncryptionOptions>(o => o.PassPhrase = "SharedSecret");
         });

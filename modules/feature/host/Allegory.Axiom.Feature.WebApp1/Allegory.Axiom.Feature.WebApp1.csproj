@@ -21,6 +21,7 @@
 
     <ItemGroup>
         <ProjectReference Include="..\..\src\Allegory.Axiom.Feature.EntityFrameworkCore\Allegory.Axiom.Feature.EntityFrameworkCore.csproj"/>
+        <ProjectReference Include="..\..\src\Allegory.Axiom.Feature.HttpApi\Allegory.Axiom.Feature.HttpApi.csproj"/>
     </ItemGroup>
 
 </Project>

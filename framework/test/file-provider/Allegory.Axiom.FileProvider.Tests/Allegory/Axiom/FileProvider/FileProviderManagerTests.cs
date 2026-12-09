@@ -10,15 +10,16 @@ using Xunit;
 
 namespace Allegory.Axiom.FileProvider;
 
-public class FileProviderManagerTests(FileProviderManagerFixture fixture)
-    : IClassFixture<FileProviderManagerFixture>
+public class FileProviderManagerTests(
+    FileProviderManagerFixture fixture) : 
+    SharedIntegrationTest<FileProviderManagerFixture>(fixture)
 {
-    protected IFileProviderManager Manager { get; } = fixture.Service<IFileProviderManager>();
+    protected IFileProviderManager Manager => Fixture.Service<IFileProviderManager>();
 
     [Fact]
     public async Task ShouldReverseProvidersOrder()
     {
-        var service = await fixture.CreateServiceProviderAsync(postConfigure: builder =>
+        var service = await Fixture.CreateServiceProviderAsync(postConfigure: builder =>
         {
             builder.Services.Configure<FileProviderOptions>(o =>
             {

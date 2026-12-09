@@ -5,13 +5,13 @@ using Xunit;
 
 namespace Allegory.Axiom.Data.ConnectionStrings;
 
-public class ConnectionStringProviderTests(IntegrationTestFixture fixture) : IClassFixture<IntegrationTestFixture>
+public class ConnectionStringProviderTests(IntegrationTestFixture fixture) : SharedIntegrationTest(fixture)
 {
     private const string Tenant1 = "T-1", Tenant2 = "T-2";
 
-    protected IConnectionStringProvider Provider => fixture.Service<IConnectionStringProvider>();
-    protected ITenantStore TenantStore => fixture.Service<ITenantStore>();
-    protected ITenantContextAccessor TenantContextAccessor => fixture.Service<ITenantContextAccessor>();
+    protected IConnectionStringProvider Provider => Fixture.Service<IConnectionStringProvider>();
+    protected ITenantStore TenantStore => Fixture.Service<ITenantStore>();
+    protected ITenantContextAccessor TenantContextAccessor => Fixture.Service<ITenantContextAccessor>();
 
     // Host
 

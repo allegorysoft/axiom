@@ -9,9 +9,11 @@ using Xunit;
 
 namespace Allegory.Axiom.Localization;
 
-public class AxiomStringLocalizerTests(IntegrationTestFixture fixture) : IClassFixture<IntegrationTestFixture>
+public class AxiomStringLocalizerTests(
+    IntegrationTestFixture fixture) : 
+    SharedIntegrationTest(fixture)
 {
-    protected IStringLocalizer<LocalizationResource> Localizer { get; } = fixture.Service<IStringLocalizer<LocalizationResource>>();
+    protected IStringLocalizer<LocalizationResource> Localizer => Fixture.Service<IStringLocalizer<LocalizationResource>>();
 
     [Fact]
     public void ShouldReturnTranslationForCurrentCulture()
@@ -142,7 +144,7 @@ public class AxiomStringLocalizerTests(IntegrationTestFixture fixture) : IClassF
     [Fact]
     public async Task ShouldReflectLocalizationContextChanges()
     {
-        var provider = await fixture.CreateServiceProviderAsync(null);
+        var provider = await Fixture.CreateServiceProviderAsync(null);
         var localizer = provider.GetRequiredService<IStringLocalizer<LocalizationResource>>();
 
         var strings = localizer.GetAllStrings(includeParentCultures: true);

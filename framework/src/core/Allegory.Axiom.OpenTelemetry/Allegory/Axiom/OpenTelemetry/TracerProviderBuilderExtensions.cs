@@ -1,4 +1,7 @@
 ﻿using Allegory.Axiom.EventBus;
+using Allegory.Axiom.Feature;
+using Allegory.Axiom.Localization;
+using Allegory.Axiom.Setting;
 using Allegory.Axiom.UnitOfWork;
 using OpenTelemetry.Trace;
 
@@ -12,12 +15,30 @@ public static class TracerProviderBuilderExtensions
         {
             return builder
                 .AddEventBusInstrumentation()
+                .AddFeatureInstrumentation()
+                .AddLocalizationInstrumentation()
+                .AddSettingInstrumentation()
                 .AddUnitOfWorkInstrumentation();
         }
 
         public TracerProviderBuilder AddEventBusInstrumentation()
         {
             return builder.AddSource(EventBusActivity.Name);
+        }
+
+        public TracerProviderBuilder AddFeatureInstrumentation()
+        {
+            return builder.AddSource(FeatureActivity.Name);
+        }
+
+        public TracerProviderBuilder AddLocalizationInstrumentation()
+        {
+            return builder.AddSource(LocalizationActivity.Name);
+        }
+
+        public TracerProviderBuilder AddSettingInstrumentation()
+        {
+            return builder.AddSource(SettingActivity.Name);
         }
 
         public TracerProviderBuilder AddUnitOfWorkInstrumentation()

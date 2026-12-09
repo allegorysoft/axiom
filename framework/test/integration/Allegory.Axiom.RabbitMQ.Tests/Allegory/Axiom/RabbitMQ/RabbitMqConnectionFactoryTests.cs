@@ -5,9 +5,11 @@ using Xunit;
 
 namespace Allegory.Axiom.RabbitMQ;
 
-public class RabbitMqConnectionFactoryTests(IntegrationTestFixture fixture) : IClassFixture<IntegrationTestFixture>
+public class RabbitMqConnectionFactoryTests(
+    IntegrationTestFixture fixture) : 
+    SharedIntegrationTest(fixture)
 {
-    protected RabbitMqConnectionFactory Factory => fixture.Service<RabbitMqConnectionFactory>();
+    protected RabbitMqConnectionFactory Factory => Fixture.Service<RabbitMqConnectionFactory>();
 
     [Fact]
     public async Task ShouldGetConnection()

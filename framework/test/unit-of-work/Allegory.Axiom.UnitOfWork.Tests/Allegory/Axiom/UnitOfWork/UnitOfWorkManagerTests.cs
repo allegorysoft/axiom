@@ -12,9 +12,11 @@ using Xunit;
 
 namespace Allegory.Axiom.UnitOfWork;
 
-public class UnitOfWorkManagerTests(UnitOfWorkManagerFixture fixture) : IClassFixture<UnitOfWorkManagerFixture>
+public class UnitOfWorkManagerTests(
+    UnitOfWorkManagerFixture fixture) : 
+    SharedIntegrationTest<UnitOfWorkManagerFixture>(fixture)
 {
-    protected IUnitOfWorkManager Manager { get; } = fixture.Service<IUnitOfWorkManager>();
+    protected IUnitOfWorkManager Manager => Fixture.Service<IUnitOfWorkManager>();
 
     [Fact]
     public void ShouldCreateUnitOfWork()
@@ -272,7 +274,7 @@ public class UnitOfWorkManagerTests(UnitOfWorkManagerFixture fixture) : IClassFi
     [Fact]
     public void ShouldApplyDefaultOptionsWhenPreferredOptionsNull()
     {
-        var options = fixture.Service<IOptions<UnitOfWorkDefaultOptions>>().Value;
+        var options = Fixture.Service<IOptions<UnitOfWorkDefaultOptions>>().Value;
 
         using var uow = Manager.Begin(cancellationToken: TestContext.Current.CancellationToken);
 
@@ -293,7 +295,7 @@ public class UnitOfWorkManagerTests(UnitOfWorkManagerFixture fixture) : IClassFi
     [Fact]
     public void ShouldFallbackDefaultOptionsWhenPreferredOptionsPropertyIsNull()
     {
-        var options = fixture.Service<IOptions<UnitOfWorkDefaultOptions>>().Value;
+        var options = Fixture.Service<IOptions<UnitOfWorkDefaultOptions>>().Value;
 
         var preferred = new UnitOfWorkOptions(isolationLevel: IsolationLevel.ReadUncommitted);
         using var uow = Manager.Begin(preferred, cancellationToken: TestContext.Current.CancellationToken);
@@ -316,7 +318,7 @@ public class UnitOfWorkManagerTests(UnitOfWorkManagerFixture fixture) : IClassFi
     [Fact]
     public void ShouldUseProvidedServiceProviderWhenBeginCalledWithServiceProvider()
     {
-        var customProvider = fixture.Service<IServiceProvider>();
+        var customProvider = Fixture.Service<IServiceProvider>();
 
         using var uow = Manager.Begin(
             serviceProvider: customProvider,
@@ -338,7 +340,7 @@ public class UnitOfWorkManagerTests(UnitOfWorkManagerFixture fixture) : IClassFi
     [Fact]
     public void ShouldUseExplicitServiceProviderForChildWhenProvided()
     {
-        var customProvider = fixture.Service<IServiceProvider>();
+        var customProvider = Fixture.Service<IServiceProvider>();
 
         using var root = Manager.Begin(cancellationToken: TestContext.Current.CancellationToken);
         using var child = Manager.Begin(
@@ -369,7 +371,7 @@ public class UnitOfWorkManagerTests(UnitOfWorkManagerFixture fixture) : IClassFi
     [Fact]
     public void ShouldUseExplicitServiceProviderForSubRootWhenProvided()
     {
-        var customProvider = fixture.Service<IServiceProvider>();
+        var customProvider = Fixture.Service<IServiceProvider>();
         using var root = Manager.Begin(cancellationToken: TestContext.Current.CancellationToken);
 
         using var subRoot = Manager.Begin(

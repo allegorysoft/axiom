@@ -11,21 +11,18 @@ using Microsoft.Extensions.Options;
 using NSubstitute;
 using Shouldly;
 using Xunit;
-using LocalizationOptions=Allegory.Axiom.Localization.LocalizationOptions;
+using LocalizationOptions = Allegory.Axiom.Localization.LocalizationOptions;
 
 namespace Allegory.Axiom.AspNetCore.ExceptionHandling;
 
-public class AxiomExceptionHandlerTests
-    : IClassFixture<IntegrationTestFixture>
+public class AxiomExceptionHandlerTests : SharedIntegrationTest
 {
-    public AxiomExceptionHandlerTests(IntegrationTestFixture fixture)
+    public AxiomExceptionHandlerTests(IntegrationTestFixture fixture) : base(fixture)
     {
-        Fixture = fixture;
         Logger.IsEnabled(Arg.Any<LogLevel>()).Returns(true);
         ProblemDetailsService.TryWriteAsync(Arg.Any<ProblemDetailsContext>()).Returns(true);
     }
 
-    protected IntegrationTestFixture Fixture { get; }
     protected ILogger<AxiomExceptionHandler> Logger { get; } = Substitute.For<ILogger<AxiomExceptionHandler>>();
     protected MockProblemDetailsService ProblemDetailsService { get; } = Substitute.For<MockProblemDetailsService>();
     protected IStringLocalizerFactory LocalizerFactory { get; } = Substitute.For<IStringLocalizerFactory>();
@@ -246,7 +243,7 @@ public class AxiomExceptionHandlerTests
         var handler = CreateHandler(localizationOptions: localizationOptions);
         await handler.TryHandleAsync(
             new DefaultHttpContext(),
-            new BusinessException(code: code),// no message → triggers localization
+            new BusinessException(code: code), // no message → triggers localization
             CancellationToken.None);
 
         captured!.Detail.ShouldBe(localized);

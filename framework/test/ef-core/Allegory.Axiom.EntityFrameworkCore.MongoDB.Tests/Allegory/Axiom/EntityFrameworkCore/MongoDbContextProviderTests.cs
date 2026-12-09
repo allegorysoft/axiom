@@ -14,9 +14,9 @@ namespace Allegory.Axiom.EntityFrameworkCore;
 
 public class MongoDbContextProviderTests(
     MongoDbContextProviderFixture fixture) :
-    IClassFixture<MongoDbContextProviderFixture>
+    SharedIntegrationTest<MongoDbContextProviderFixture>(fixture)
 {
-    protected IDbContextProvider<AppDbContext> Provider => fixture.Service<IDbContextProvider<AppDbContext>>();
+    protected IDbContextProvider<AppDbContext> Provider => Fixture.Service<IDbContextProvider<AppDbContext>>();
 
     // Caching / handle reuse
 
@@ -26,19 +26,19 @@ public class MongoDbContextProviderTests(
         var t1 = new TenantContext(
             Guid.NewGuid(), "t-1", "T-1",
             new Dictionary<string, string> {{"App", "mongodb://admin:admin@localhost:27018/t1_app1"}});
-        var tenantContextAccessor = fixture.Service<ITenantContextAccessor>();
+        var tenantContextAccessor = Fixture.Service<ITenantContextAccessor>();
         tenantContextAccessor.Set(t1);
 
         AppDbContext instance1 = null!, instance2 = null!;
         IMongoClient client1 = null!, client2 = null!;
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             instance1 = await Provider.GetAsync();
             client1 = instance1.GetService<IMongoClientWrapper>().Client;
         });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             instance2 = await Provider.GetAsync();
             client2 = instance2.GetService<IMongoClientWrapper>().Client;
@@ -54,13 +54,13 @@ public class MongoDbContextProviderTests(
         AppDbContext instance1 = null!, instance2 = null!;
         DbContextOptions<AppDbContext> client1 = null!, client2 = null!;
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             instance1 = await Provider.GetAsync();
             client1 = instance1.Options;
         });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             instance2 = await Provider.GetAsync();
             client2 = instance2.Options;
@@ -76,18 +76,18 @@ public class MongoDbContextProviderTests(
         AppDbContext instance1 = null!, instance2 = null!;
         DbContextOptions<AppDbContext> client1 = null!, client2 = null!;
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             instance1 = await Provider.GetAsync();
             client1 = instance1.Options;
         });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var t1 = new TenantContext(
                 Guid.NewGuid(), "t-1", "T-1",
                 new Dictionary<string, string> {{"App", "mongodb://admin:admin@localhost:27018/t1_app1"}});
-            var tenantContextAccessor = fixture.Service<ITenantContextAccessor>();
+            var tenantContextAccessor = Fixture.Service<ITenantContextAccessor>();
             tenantContextAccessor.Set(t1);
 
             instance2 = await Provider.GetAsync();

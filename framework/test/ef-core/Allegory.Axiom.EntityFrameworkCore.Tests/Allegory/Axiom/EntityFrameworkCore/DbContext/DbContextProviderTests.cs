@@ -18,26 +18,19 @@ using Xunit;
 
 namespace Allegory.Axiom.EntityFrameworkCore;
 
-public class DbContextProviderTests(DbContextProviderFixture fixture) : IClassFixture<DbContextProviderFixture>
+public class DbContextProviderTests(
+    DbContextProviderFixture fixture) :
+    UnitOfWorkIntegrationTest<DbContextProviderFixture>(fixture)
 {
-    protected IDbContextProvider<App1DbContext> Provider => fixture.Service<IDbContextProvider<App1DbContext>>();
+    protected IDbContextProvider<App1DbContext> Provider => Fixture.Service<IDbContextProvider<App1DbContext>>();
 
     // Get
 
     [Fact]
     public async Task ShouldGetDbContext()
     {
-        await fixture.RunInUnitOfWorkAsync(async _ =>
-        {
-            var context = await Provider.GetAsync();
-            context.ShouldNotBeNull();
-        });
-    }
-
-    [Fact]
-    public async Task ShouldThrowExceptionWhenGetDbContextHasNoUnitOfWork()
-    {
-        await Should.ThrowAsync<InvalidOperationException>(async () => { await Provider.GetAsync(); });
+        var context = await Provider.GetAsync(CancellationToken.None);
+        context.ShouldNotBeNull();
     }
 
     // Caching / handle reuse
@@ -45,13 +38,10 @@ public class DbContextProviderTests(DbContextProviderFixture fixture) : IClassFi
     [Fact]
     public async Task ShouldReturnSameDbContextInstanceWhenConnectionStringsMatchWithinSameUnitOfWork()
     {
-        await fixture.RunInUnitOfWorkAsync(async _ =>
-        {
-            var context1 = await Provider.GetAsync();
-            var context2 = await Provider.GetAsync();
+        var context1 = await Provider.GetAsync(CancellationToken.None);
+        var context2 = await Provider.GetAsync(CancellationToken.None);
 
-            context1.ShouldBeSameAs(context2);
-        });
+        context1.ShouldBeSameAs(context2);
     }
 
     [Fact]
@@ -66,43 +56,40 @@ public class DbContextProviderTests(DbContextProviderFixture fixture) : IClassFi
 
         var t3 = new TenantContext(Guid.NewGuid(), "t-3", "T-3");
 
-        await fixture.RunInUnitOfWorkAsync(async uow =>
+        var tenantContextAccessor = Fixture.Service<ITenantContextAccessor>();
+        App1DbContext hostContext, t1Context, t2Context, t3Context;
+
+        using (tenantContextAccessor.Change(current: null))
         {
-            var tenantContextAccessor = fixture.Service<ITenantContextAccessor>();
-            App1DbContext hostContext, t1Context, t2Context, t3Context;
+            hostContext = await Provider.GetAsync(CancellationToken.None);
+            hostContext.Database.GetConnectionString()
+                .ShouldBe(DbContextProviderFixture.ConnectionString);
+        }
 
-            using (tenantContextAccessor.Change(current: null))
-            {
-                hostContext = await Provider.GetAsync();
-                hostContext.Database.GetConnectionString()
-                    .ShouldBe(DbContextProviderFixture.ConnectionString);
-            }
+        using (tenantContextAccessor.Change(current: t1))
+        {
+            t1Context = await Provider.GetAsync(CancellationToken.None);
+            t1Context.Database.GetConnectionString().ShouldBe("t1_app1");
+        }
 
-            using (tenantContextAccessor.Change(current: t1))
-            {
-                t1Context = await Provider.GetAsync();
-                t1Context.Database.GetConnectionString().ShouldBe("t1_app1");
-            }
+        using (tenantContextAccessor.Change(current: t2))
+        {
+            t2Context = await Provider.GetAsync(CancellationToken.None);
+            t2Context.Database.GetConnectionString().ShouldBe("t2_default");
+        }
 
-            using (tenantContextAccessor.Change(current: t2))
-            {
-                t2Context = await Provider.GetAsync();
-                t2Context.Database.GetConnectionString().ShouldBe("t2_default");
-            }
+        using (tenantContextAccessor.Change(current: t3))
+        {
+            t3Context = await Provider.GetAsync(CancellationToken.None);
+            t3Context.Database.GetConnectionString().ShouldBe(DbContextProviderFixture.ConnectionString);
+        }
 
-            using (tenantContextAccessor.Change(current: t3))
-            {
-                t3Context = await Provider.GetAsync();
-                t3Context.Database.GetConnectionString().ShouldBe(DbContextProviderFixture.ConnectionString);
-            }
+        hostContext.ShouldBeSameAs(t3Context);
+        hostContext.ShouldNotBeSameAs(t1Context);
+        hostContext.ShouldNotBeSameAs(t2Context);
+        t1Context.ShouldNotBeSameAs(t2Context);
 
-            hostContext.ShouldBeSameAs(t3Context);
-            hostContext.ShouldNotBeSameAs(t1Context);
-            hostContext.ShouldNotBeSameAs(t2Context);
-            t1Context.ShouldNotBeSameAs(t2Context);
-
-            await uow.DisposeAsync();
-        });
+        await UnitOfWork.DisposeAsync();
     }
 
     [Fact]
@@ -110,8 +97,13 @@ public class DbContextProviderTests(DbContextProviderFixture fixture) : IClassFi
     {
         App1DbContext first = null!, second = null!;
 
-        await fixture.RunInUnitOfWorkAsync(async _ => { first = await Provider.GetAsync(); });
-        await fixture.RunInUnitOfWorkAsync(async _ => { second = await Provider.GetAsync(); });
+        await Fixture.RunInUnitOfWorkAsync(
+            async _ => { first = await Provider.GetAsync(CancellationToken.None); },
+            options: UnitOfWorkOptions.RequiresNew);
+
+        await Fixture.RunInUnitOfWorkAsync(
+            async _ => { second = await Provider.GetAsync(CancellationToken.None); },
+            options: UnitOfWorkOptions.RequiresNew);
 
         first.ShouldNotBeSameAs(second);
     }
@@ -119,29 +111,23 @@ public class DbContextProviderTests(DbContextProviderFixture fixture) : IClassFi
     [Fact]
     public async Task ShouldCreateNewDbContextInstancePerDbContextTypeWithinSameUnitOfWork()
     {
-        await fixture.RunInUnitOfWorkAsync(async uow =>
-        {
-            var provider2 = fixture.Service<IDbContextProvider<App2DbContext>>();
+        var provider2 = Fixture.Service<IDbContextProvider<App2DbContext>>();
 
-            var app1Context = await Provider.GetAsync();
-            var app2Context = await provider2.GetAsync();
+        var app1Context = await Provider.GetAsync(CancellationToken.None);
+        var app2Context = await provider2.GetAsync(CancellationToken.None);
 
-            uow.DbHandles.Count.ShouldBe(2);
+        UnitOfWork.DbHandles.Count.ShouldBe(2);
 
-            await uow.DisposeAsync();
-        });
+        await UnitOfWork.DisposeAsync();
     }
 
     [Fact]
     public async Task ShouldRegisterDbContextAsDbHandleOnUnitOfWork()
     {
-        await fixture.RunInUnitOfWorkAsync(async uow =>
-        {
-            var context = await Provider.GetAsync();
+        var context = await Provider.GetAsync(CancellationToken.None);
 
-            uow.DbHandles.ShouldNotBeEmpty();
-            ((EfCoreUnitOfWorkDbHandle<App1DbContext>) uow.DbHandles.Single().Value).Handle.ShouldBeSameAs(context);
-        });
+        UnitOfWork.DbHandles.ShouldNotBeEmpty();
+        ((EfCoreUnitOfWorkDbHandle<App1DbContext>) UnitOfWork.DbHandles.Single().Value).Handle.ShouldBeSameAs(context);
     }
 
     // UnitOfWork options
@@ -149,23 +135,23 @@ public class DbContextProviderTests(DbContextProviderFixture fixture) : IClassFi
     [Fact]
     public async Task ShouldNotOpenTransactionEagerlyWhenTransactionBehaviorIsRequired()
     {
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
             {
-                var context = await Provider.GetAsync();
+                var context = await Provider.GetAsync(CancellationToken.None);
 
                 // Required behavior uses a lazy BeginTransactionAsync delegate;
                 // No transaction has been issued yet
                 context.Database.CurrentTransaction.ShouldBeNull();
             },
-            options: UnitOfWorkOptions.Required);
+            options: UnitOfWorkOptions.RequiresNew);
     }
 
     [Fact]
     public async Task ShouldOpenTransactionOnSaveChangesWhenTransactionBehaviorIsRequired()
     {
-        await fixture.RunInUnitOfWorkAsync(async uow =>
+        await Fixture.RunInUnitOfWorkAsync(async uow =>
             {
-                var context = await Provider.GetAsync();
+                var context = await Provider.GetAsync(CancellationToken.None);
                 context.ShouldNotBeNull();
 
                 context.Database.CurrentTransaction.ShouldBeNull();
@@ -174,16 +160,16 @@ public class DbContextProviderTests(DbContextProviderFixture fixture) : IClassFi
 
                 context.Database.CurrentTransaction.ShouldNotBeNull();
             },
-            options: UnitOfWorkOptions.Required);
+            options: UnitOfWorkOptions.RequiresNew);
     }
 
     [Fact]
     public async Task ShouldNotOpenTransactionWhenTransactionBehaviorIsSuppress()
     {
-        await fixture.RunInUnitOfWorkAsync(
+        await Fixture.RunInUnitOfWorkAsync(
             async uow =>
             {
-                var context = await Provider.GetAsync();
+                var context = await Provider.GetAsync(CancellationToken.None);
 
                 await uow.SaveChangesAsync(CancellationToken.None);
 
@@ -195,10 +181,10 @@ public class DbContextProviderTests(DbContextProviderFixture fixture) : IClassFi
     [Fact]
     public async Task ShouldOpenTransactionEagerlyWhenIsolationLevelSpecified()
     {
-        await fixture.RunInUnitOfWorkAsync(
+        await Fixture.RunInUnitOfWorkAsync(
             async uow =>
             {
-                var context = await Provider.GetAsync();
+                var context = await Provider.GetAsync(CancellationToken.None);
                 var handle = (EfCoreUnitOfWorkDbHandle<App1DbContext>) uow.DbHandles.Single().Value;
 
                 // IsolationLevel forces BeginTransactionAsync eagerly inside AddDbHandleAsync,
@@ -208,19 +194,21 @@ public class DbContextProviderTests(DbContextProviderFixture fixture) : IClassFi
                 context.Database.CurrentTransaction.GetDbTransaction()
                     .IsolationLevel.ShouldBe(IsolationLevel.Serializable);
             },
-            options: new UnitOfWorkOptions(isolationLevel: System.Data.IsolationLevel.Serializable));
+            options: new UnitOfWorkOptions(
+                isolationLevel: IsolationLevel.Serializable,
+                transactionBehavior: UnitOfWorkTransactionBehavior.RequiresNew));
     }
 
     [Fact]
     public async Task ShouldHandleExceptionWhenIsolationLevelSpecifiedAndTransactionNotSupported()
     {
-        var serviceProvider = await fixture.CreateServiceProviderAsync(builder =>
+        var serviceProvider = await Fixture.CreateServiceProviderAsync(builder =>
         {
             builder.Services.AddSingleton<IDbContextProvider<App1DbContext>, NotSupportedDbContextProvider>();
             builder.Services.AddAxiomDbContext<App1DbContext>(o => { o.Configure(b => b.UseSqlite()); });
         });
 
-        await fixture.RunInUnitOfWorkAsync(
+        await Fixture.RunInUnitOfWorkAsync(
             async uow =>
             {
                 var provider = serviceProvider.GetRequiredService<IDbContextProvider<App1DbContext>>();
@@ -237,7 +225,9 @@ public class DbContextProviderTests(DbContextProviderFixture fixture) : IClassFi
                 handle.Handle.ShouldBeSameAs(context);
                 handle.IsLazyTransactional.ShouldBeFalse(); // Not lazy because IsolationLevel was specified
             },
-            options: new UnitOfWorkOptions(isolationLevel: IsolationLevel.Serializable));
+            options: new UnitOfWorkOptions(
+                isolationLevel: IsolationLevel.Serializable,
+                transactionBehavior: UnitOfWorkTransactionBehavior.RequiresNew));
     }
 }
 

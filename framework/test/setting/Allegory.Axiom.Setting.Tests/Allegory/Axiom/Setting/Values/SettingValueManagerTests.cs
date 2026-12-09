@@ -14,7 +14,7 @@ namespace Allegory.Axiom.Setting;
 
 public class SettingValueManagerTests(
     IntegrationTestFixture fixture) :
-    IClassFixture<IntegrationTestFixture>,
+    SharedIntegrationTest(fixture),
     IDisposable
 {
     private static readonly TenantContext Tenant = new(
@@ -26,10 +26,10 @@ public class SettingValueManagerTests(
         new Claim(ClaimTypes.Name, "Test User")
     ]));
 
-    protected ISettingValueManager Manager => fixture.Service<ISettingValueManager>();
-    protected ISettingValueStore Store => fixture.Service<ISettingValueStore>();
-    protected IStringEncryptionService EncryptionService => fixture.Service<IStringEncryptionService>();
-    protected ITenantContextAccessor TenantContextAccessor => fixture.Service<ITenantContextAccessor>();
+    protected ISettingValueManager Manager => Fixture.Service<ISettingValueManager>();
+    protected ISettingValueStore Store => Fixture.Service<ISettingValueStore>();
+    protected IStringEncryptionService EncryptionService => Fixture.Service<IStringEncryptionService>();
+    protected ITenantContextAccessor TenantContextAccessor => Fixture.Service<ITenantContextAccessor>();
 
     public void Dispose() => ((MockSettingValueStore) Store).Store.Clear();
 
@@ -100,7 +100,7 @@ public class SettingValueManagerTests(
     {
         // Setting only allows Tenant and Global, not User
 
-        var definition = await fixture.Service<ISettingDefinitionStore>().GetAsync(TestContributor.Filtered);
+        var definition = await Fixture.Service<ISettingDefinitionStore>().GetAsync(TestContributor.Filtered);
         definition.Contributors.ShouldContain(ISettingValueContributor.Tenant);
         definition.Contributors.ShouldContain(ISettingValueContributor.Global);
         definition.Contributors.ShouldNotContain(ISettingValueContributor.User);
@@ -160,7 +160,7 @@ public class SettingValueManagerTests(
     [Fact]
     public async Task ShouldReturnValueAsIsWhenContributorNotEncrypted()
     {
-        var definition = await fixture.Service<ISettingDefinitionStore>().GetAsync(TestContributor.Encrypted);
+        var definition = await Fixture.Service<ISettingDefinitionStore>().GetAsync(TestContributor.Encrypted);
         definition.IsEncrypted.ShouldBeTrue();
 
         var result = await Manager.FindAsync<string>(TestContributor.Encrypted);

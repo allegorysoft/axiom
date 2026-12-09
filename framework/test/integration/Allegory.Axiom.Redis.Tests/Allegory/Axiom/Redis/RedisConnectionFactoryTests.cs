@@ -6,9 +6,11 @@ using Xunit;
 
 namespace Allegory.Axiom.Redis;
 
-public class RedisConnectionFactoryTests(IntegrationTestFixture fixture) : IClassFixture<IntegrationTestFixture>
+public class RedisConnectionFactoryTests(
+    IntegrationTestFixture fixture) : 
+    SharedIntegrationTest(fixture)
 {
-    public RedisConnectionFactory Factory => fixture.Service<RedisConnectionFactory>();
+    public RedisConnectionFactory Factory => Fixture.Service<RedisConnectionFactory>();
 
     [Fact]
     public async Task ShouldGetConnection()

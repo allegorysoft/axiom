@@ -12,6 +12,7 @@ internal sealed class FeatureEntityFrameworkCorePackage : IConfigureApplication
         builder.Services.AddAxiomDbContext<FeatureDbContext>(o =>
         {
             o.AddRepository(typeof(EfCoreFeatureDefinitionRecordRepository<>));
+            o.AddRepository(typeof(EfCoreFeatureValueRecordRepository<>));
         });
 
         return Task.CompletedTask;

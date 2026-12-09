@@ -8,24 +8,24 @@ namespace Allegory.Axiom.Setting;
 
 public class SettingDefinitionSynchronizerTests(
     IntegrationTestFixture fixture) :
-    IClassFixture<IntegrationTestFixture>
+    SharedIntegrationTest(fixture)
 {
-    protected SettingDefinitionSynchronizer Synchronizer => fixture.Service<SettingDefinitionSynchronizer>();
+    protected SettingDefinitionSynchronizer Synchronizer => Fixture.Service<SettingDefinitionSynchronizer>();
 
-    protected ISettingDefinitionRecordRepository Repository { get; } =
-        fixture.Service<ISettingDefinitionRecordRepository>();
+    protected ISettingDefinitionRecordRepository Repository =>
+        Fixture.Service<ISettingDefinitionRecordRepository>();
 
     [Fact]
     public async Task ShouldSynchronize()
     {
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             // Clean up existing definitions created by other tests.
             var definitions = await Repository.GetListAsync();
             await Repository.RemoveRangeAsync(definitions);
         });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var definitions = await Repository.GetListAsync();
             definitions.ShouldBeEmpty();
@@ -34,7 +34,7 @@ public class SettingDefinitionSynchronizerTests(
         // Definitions are provided by TestSettingDefinitionContributor
         await Synchronizer.SynchronizeAsync(TestContext.Current.CancellationToken);
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var result = await Repository.GetListAsync();
             var definitions = result.Select(d => d.Name).ToList();
@@ -48,7 +48,7 @@ public class SettingDefinitionSynchronizerTests(
     [Fact]
     public async Task ShouldReSynchronize()
     {
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var result = await Repository.GetListAsync();
             var definitions = result.Select(d => d.Name).ToList();
@@ -57,7 +57,7 @@ public class SettingDefinitionSynchronizerTests(
             result.Single(d => d.Name == TestSettingDefinitionContributor.Setting2).IsPublic.ShouldBeFalse();
         });
 
-        var provider = await fixture.CreateServiceProviderAsync(b =>
+        var provider = await Fixture.CreateServiceProviderAsync(b =>
         {
             b.Services.AddSingleton<ISettingDefinitionContributor, SettingDefinitionContributor>();
         });
@@ -65,7 +65,7 @@ public class SettingDefinitionSynchronizerTests(
         var synchronizer = provider.GetRequiredService<SettingDefinitionSynchronizer>();
         await synchronizer.SynchronizeAsync(TestContext.Current.CancellationToken);
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var result = await repository.GetListAsync();
             var definitions = result.Select(d => d.Name).ToList();

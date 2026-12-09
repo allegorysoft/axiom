@@ -23,10 +23,10 @@ using Xunit;
 namespace Allegory.Axiom.EntityFrameworkCore;
 
 public class AxiomSaveChangesInterceptorTests(
-    AxiomSaveChangesInterceptorFixture fixture)
-    : IClassFixture<AxiomSaveChangesInterceptorFixture>
+    AxiomSaveChangesInterceptorFixture fixture) : 
+    SharedIntegrationTest<AxiomSaveChangesInterceptorFixture>(fixture)
 {
-    protected IRepository<App2Entity1, Guid> Repository => fixture.Service<IRepository<App2Entity1, Guid>>();
+    protected IRepository<App2Entity1, Guid> Repository => Fixture.Service<IRepository<App2Entity1, Guid>>();
     protected string Number { get; } = Random.Shared.Next().ToString();
     protected string GetNewNumber => Random.Shared.Next().ToString();
 
@@ -35,7 +35,7 @@ public class AxiomSaveChangesInterceptorTests(
     [Fact]
     public async Task ShouldSetCreationAudit()
     {
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var entity = await Repository.AddAsync(new App2Entity1(Number), autoSave: true);
 
@@ -47,7 +47,7 @@ public class AxiomSaveChangesInterceptorTests(
     [Fact]
     public async Task ShouldUseSpecifiedCreationAudit()
     {
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var entity = new App2Entity1(Number);
             var createdAt = DateTime.UtcNow;
@@ -66,7 +66,7 @@ public class AxiomSaveChangesInterceptorTests(
     [Fact]
     public async Task ShouldSetModificationAudit()
     {
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var entity = await Repository.AddAsync(new App2Entity1(Number), autoSave: true);
 
@@ -84,7 +84,7 @@ public class AxiomSaveChangesInterceptorTests(
     [Fact]
     public async Task ShouldSetDeletionAudit()
     {
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var entity = await Repository.AddAsync(new App2Entity1(Number), autoSave: true);
 
@@ -107,7 +107,7 @@ public class AxiomSaveChangesInterceptorTests(
     {
         var entity = new App2Entity1(Number);
 
-        await fixture.RunInUnitOfWorkAsync(async uow =>
+        await Fixture.RunInUnitOfWorkAsync(async uow =>
         {
             var event1 = new Event1();
             var event2 = new Event2();
@@ -123,7 +123,7 @@ public class AxiomSaveChangesInterceptorTests(
             EventHandler.Received.ShouldContain(event2.Id);
         });
 
-        await fixture.RunInUnitOfWorkAsync(async uow =>
+        await Fixture.RunInUnitOfWorkAsync(async uow =>
         {
             var event1 = new Event1();
             var event2 = new Event2();
@@ -146,15 +146,15 @@ public class AxiomSaveChangesInterceptorTests(
     {
         var entity = new App2Entity1(Number);
 
-        await fixture.RunInUnitOfWorkAsync(async _ => { entity = await Repository.AddAsync(entity); });
+        await Fixture.RunInUnitOfWorkAsync(async _ => { entity = await Repository.AddAsync(entity); });
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             entity.SetNumber(GetNewNumber);
             entity = await Repository.UpdateAsync(entity);
         });
 
-        await fixture.RunInUnitOfWorkAsync(async _ => { await Repository.RemoveAsync(entity); });
+        await Fixture.RunInUnitOfWorkAsync(async _ => { await Repository.RemoveAsync(entity); });
 
         EntityChangedHandler.Changed
             .Where(x => x.Item1 == entity.Id)
@@ -171,7 +171,7 @@ public class AxiomSaveChangesInterceptorTests(
     {
         var entity = new App2Entity1(Number);
 
-        await fixture.RunInUnitOfWorkAsync(async _ => { entity = await Repository.AddAsync(entity); });
+        await Fixture.RunInUnitOfWorkAsync(async _ => { entity = await Repository.AddAsync(entity); });
 
         EntityEventHandler.Changed.ShouldContain((entity.Id, EntityChangeType.Created));
     }
@@ -181,7 +181,7 @@ public class AxiomSaveChangesInterceptorTests(
     {
         var entity = new App2Entity1(Number);
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             entity = await Repository.AddAsync(entity, autoSave: true);
 
@@ -197,7 +197,7 @@ public class AxiomSaveChangesInterceptorTests(
     {
         var entity = new App2Entity1(Number);
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             entity = await Repository.AddAsync(entity, autoSave: true);
             await Repository.RemoveAsync(entity);
@@ -211,7 +211,7 @@ public class AxiomSaveChangesInterceptorTests(
     [Fact]
     public async Task ShouldIncrementRevisionOnEachUpdate()
     {
-        await fixture.RunInUnitOfWorkAsync(async uow =>
+        await Fixture.RunInUnitOfWorkAsync(async uow =>
         {
             var entity = new App2Entity1(Number);
             await Repository.AddAsync(entity);
@@ -221,7 +221,7 @@ public class AxiomSaveChangesInterceptorTests(
 
         for (var i = 1; i <= 3; i++)
         {
-            await fixture.RunInUnitOfWorkAsync(async uow =>
+            await Fixture.RunInUnitOfWorkAsync(async uow =>
             {
                 var entity = await Repository.GetAsync(e => e.Number == Number);
                 await Repository.UpdateAsync(entity);
@@ -234,7 +234,7 @@ public class AxiomSaveChangesInterceptorTests(
     [Fact]
     public async Task ShouldThrowConcurrencyExceptionWhenUpdatingWithStaleRevision()
     {
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var entity = new App2Entity1(Number);
             await Repository.AddAsync(entity);
@@ -243,7 +243,7 @@ public class AxiomSaveChangesInterceptorTests(
         var request1 = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         var request2 = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
 
-        var task1 = fixture.RunInUnitOfWorkAsync(async _ =>
+        var task1 = Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var entity = await Repository.GetAsync(e => e.Number == Number);
 
@@ -253,7 +253,7 @@ public class AxiomSaveChangesInterceptorTests(
             await Repository.UpdateAsync(entity);
         });
 
-        var task2 = fixture.RunInUnitOfWorkAsync(async _ =>
+        var task2 = Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var entity = await Repository.GetAsync(e => e.Number == Number);
 
@@ -273,7 +273,7 @@ public class AxiomSaveChangesInterceptorTests(
     [Fact]
     public async Task ShouldThrowConcurrencyExceptionWhenRemovingWithStaleRevision()
     {
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var entity = new App2Entity1(Number);
             await Repository.AddAsync(entity);
@@ -282,7 +282,7 @@ public class AxiomSaveChangesInterceptorTests(
         var deleteRead = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         var updateCompleted = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
 
-        var updateTask = fixture.RunInUnitOfWorkAsync(async uow =>
+        var updateTask = Fixture.RunInUnitOfWorkAsync(async uow =>
         {
             var entity = await Repository.GetAsync(e => e.Number == Number);
 
@@ -296,7 +296,7 @@ public class AxiomSaveChangesInterceptorTests(
             updateCompleted.SetResult();
         });
 
-        var deleteTask = fixture.RunInUnitOfWorkAsync(async _ =>
+        var deleteTask = Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var entity = await Repository.GetAsync(e => e.Number == Number);
 
@@ -317,9 +317,9 @@ public class AxiomSaveChangesInterceptorTests(
     [Fact]
     public async Task ShouldThrowDbUpdateConcurrencyExceptionWhenConcurrencyCheckNotImplemented()
     {
-        var repository = fixture.Service<EfCoreApp2Entity2Repository>();
+        var repository = Fixture.Service<EfCoreApp2Entity2Repository>();
 
-        await fixture.RunInUnitOfWorkAsync(async _ =>
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var entity = new App2Entity2(Number);
             await repository.AddAsync(entity);
@@ -328,7 +328,7 @@ public class AxiomSaveChangesInterceptorTests(
         var request1 = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         var request2 = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
 
-        var task1 = fixture.RunInUnitOfWorkAsync(async _ =>
+        var task1 = Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var entity = await repository.GetAsync(e => e.Number == Number);
 
@@ -340,7 +340,7 @@ public class AxiomSaveChangesInterceptorTests(
             await repository.UpdateAsync(entity);
         });
 
-        var task2 = fixture.RunInUnitOfWorkAsync(async _ =>
+        var task2 = Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var entity = await repository.GetAsync(e => e.Number == Number);
 
@@ -380,12 +380,14 @@ public class AxiomSaveChangesInterceptorFixture : IntegrationTest
     public override async ValueTask InitializeAsync()
     {
         await base.InitializeAsync();
-        await using var _ = BeginAutoCompletingUnitOfWork();
 
-        var provider = Service<IDbContextProvider<App2DbContext>>();
-        var dbContext = await provider.GetAsync();
-        await dbContext.Database.EnsureDeletedAsync();
-        await dbContext.Database.EnsureCreatedAsync();
+        await RunInUnitOfWorkAsync(async _ =>
+        {
+            var provider = Service<IDbContextProvider<App2DbContext>>();
+            var dbContext = await provider.GetAsync();
+            await dbContext.Database.EnsureDeletedAsync();
+            await dbContext.Database.EnsureCreatedAsync();
+        });
     }
 }
 

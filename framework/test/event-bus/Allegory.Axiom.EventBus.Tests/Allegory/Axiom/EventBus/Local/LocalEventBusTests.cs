@@ -9,15 +9,17 @@ using Xunit;
 
 namespace Allegory.Axiom.EventBus.Local;
 
-public class LocalEventBusTests(IntegrationTestFixture fixture) : IClassFixture<IntegrationTestFixture>
+public class LocalEventBusTests(
+    IntegrationTestFixture fixture) : 
+    SharedIntegrationTest(fixture)
 {
-    protected ILocalEventBus EventBus => fixture.Service<ILocalEventBus>();
+    protected ILocalEventBus EventBus => Fixture.Service<ILocalEventBus>();
     protected int Number { get; } = Random.Shared.Next(); // Each test method gets new number
 
     [Fact]
     public async Task ShouldPublishEventToHandler()
     {
-        var handler = fixture.Service<TestEventHandler>();
+        var handler = Fixture.Service<TestEventHandler>();
 
         handler.Received.ShouldNotContain(e => e.Value == Number);
 
@@ -29,7 +31,7 @@ public class LocalEventBusTests(IntegrationTestFixture fixture) : IClassFixture<
     [Fact]
     public async Task ShouldPublishValueTypeEventToHandler()
     {
-        var handler = fixture.Service<ValueTestEventHandler>();
+        var handler = Fixture.Service<ValueTestEventHandler>();
 
         handler.Received.ShouldNotContain(e => e.Value == Number);
 
@@ -41,8 +43,8 @@ public class LocalEventBusTests(IntegrationTestFixture fixture) : IClassFixture<
     [Fact]
     public async Task ShouldPublishGenericEventToHandler()
     {
-        var handler = fixture.Service<GenericTestEventHandler>();
-        var handler2 = fixture.Service<GenericTestEventHandler2>();
+        var handler = Fixture.Service<GenericTestEventHandler>();
+        var handler2 = Fixture.Service<GenericTestEventHandler2>();
 
         var event1 = new GenericTestEvent<int>(Number);
         await EventBus.PublishAsync(event1);
@@ -59,7 +61,7 @@ public class LocalEventBusTests(IntegrationTestFixture fixture) : IClassFixture<
     [Fact]
     public async Task ShouldPublishEventToHandlerWhenPayloadTypeIsObject()
     {
-        var handler = fixture.Service<TestEventHandler>();
+        var handler = Fixture.Service<TestEventHandler>();
 
         handler.Received.ShouldNotContain(e => e.Value == Number);
 
@@ -72,8 +74,8 @@ public class LocalEventBusTests(IntegrationTestFixture fixture) : IClassFixture<
     [Fact]
     public async Task ShouldPublishEventToAllHandlers()
     {
-        var handler1 = fixture.Service<TestEventHandler>();
-        var handler2 = fixture.Service<TestEventHandler2>();
+        var handler1 = Fixture.Service<TestEventHandler>();
+        var handler2 = Fixture.Service<TestEventHandler2>();
 
         handler1.Received.ShouldNotContain(e => e.Value == Number);
         handler2.Received.ShouldNotContain(e => e.Value == Number);
@@ -101,8 +103,8 @@ public class LocalEventBusTests(IntegrationTestFixture fixture) : IClassFixture<
     [Fact]
     public async Task ShouldDeferHandlerUntilUnitOfWorkCompletes()
     {
-        var handler = fixture.Service<TestEventHandler>();
-        var uowManager = fixture.Service<IUnitOfWorkManager>();
+        var handler = Fixture.Service<TestEventHandler>();
+        var uowManager = Fixture.Service<IUnitOfWorkManager>();
 
         await using var uow = uowManager.Begin(cancellationToken: TestContext.Current.CancellationToken);
         await EventBus.PublishAsync(new TestEvent(Number), publishMode: LocalEventPublishMode.OnUnitOfWorkComplete);
@@ -117,7 +119,7 @@ public class LocalEventBusTests(IntegrationTestFixture fixture) : IClassFixture<
     [Fact]
     public async Task ShouldInvokeHandlerImmediatelyWhenNoActiveUnitOfWork()
     {
-        var handler = fixture.Service<TestEventHandler>();
+        var handler = Fixture.Service<TestEventHandler>();
 
         await EventBus.PublishAsync(new TestEvent(Number), publishMode: LocalEventPublishMode.OnUnitOfWorkComplete);
 
@@ -127,8 +129,8 @@ public class LocalEventBusTests(IntegrationTestFixture fixture) : IClassFixture<
     [Fact]
     public async Task ShouldInvokeHandlerImmediatelyWhenPublishModeIsImmediate()
     {
-        var handler = fixture.Service<TestEventHandler>();
-        var uowManager = fixture.Service<IUnitOfWorkManager>();
+        var handler = Fixture.Service<TestEventHandler>();
+        var uowManager = Fixture.Service<IUnitOfWorkManager>();
 
         await using var uow = uowManager.Begin(cancellationToken: TestContext.Current.CancellationToken);
         await EventBus.PublishAsync(new TestEvent(Number), publishMode: LocalEventPublishMode.Immediate);

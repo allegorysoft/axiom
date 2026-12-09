@@ -19,4 +19,9 @@
         <ProjectReference Include="..\..\security\Allegory.Axiom.Security.Abstractions\Allegory.Axiom.Security.Abstractions.csproj"/>
     </ItemGroup>
 
+    <ItemGroup>
+        <EmbeddedResource Include="Allegory\Axiom\Feature\Localization\Resources\*.json"/>
+        <Content Remove="Allegory\Axiom\Feature\Localization\Resources\*.json"/>
+    </ItemGroup>
+
 </Project>

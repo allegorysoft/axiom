@@ -34,6 +34,51 @@ public abstract class FeatureModelBuilderContributorBase : IModelBuilderContribu
         {
             builder.Ignore<FeatureDefinitionRecord>();
         }
+        
+        builder.Entity<FeatureValueRecord>(e =>
+        {
+            e.Property(p => p.Id).HasColumnOrder(0);
+
+            e.Property(p => p.Name)
+                .HasColumnOrder(1)
+                .HasMaxLength(FeatureValueRecord.MaxNameLength)
+                .IsRequired();
+
+            e.ComplexProperty(p => p.Identifier, identifier =>
+            {
+                identifier.Property(p => p.Name)
+                    .HasColumnOrder(2)
+                    .HasColumnName("IdentifierName")
+                    .HasMaxLength(FeatureValueRecord.MaxIdentifierNameLength)
+                    .IsRequired();
+
+                identifier.Property(p => p.Key)
+                    .HasColumnOrder(3)
+                    .HasColumnName("IdentifierKey")
+                    .HasMaxLength(FeatureValueRecord.MaxIdentifierKeyLength);
+            });
+
+            e.Property(p => p.Value)
+                .HasColumnOrder(4)
+                .HasMaxLength(FeatureValueRecord.MaxValueLength)
+                .IsRequired();
+
+            if (builder.ShouldCreateIndexes)
+            {
+                e.HasIndex(p => new
+                {
+                    FeatureName = p.Name,
+                    IdentifierName = p.Identifier.Name,
+                    IdentifierKey = p.Identifier.Key
+                }).IsUnique();
+
+                e.HasIndex(p => new
+                {
+                    p.Identifier.Name,
+                    p.Identifier.Key
+                });
+            }
+        });
 
         ContributeCore(builder, context);
     }

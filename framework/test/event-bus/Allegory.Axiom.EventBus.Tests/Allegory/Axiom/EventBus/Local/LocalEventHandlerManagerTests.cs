@@ -4,9 +4,11 @@ using Xunit;
 
 namespace Allegory.Axiom.EventBus.Local;
 
-public class LocalEventHandlerManagerTests(IntegrationTestFixture fixture) : IClassFixture<IntegrationTestFixture>
+public class LocalEventHandlerManagerTests(
+    IntegrationTestFixture fixture) : 
+    SharedIntegrationTest(fixture)
 {
-    protected LocalEventHandlerManager Manager => fixture.Service<LocalEventHandlerManager>();
+    protected LocalEventHandlerManager Manager => Fixture.Service<LocalEventHandlerManager>();
 
     [Fact]
     public void ShouldContainHandlersForRegisteredEvent()

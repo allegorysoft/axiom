@@ -46,7 +46,7 @@ internal sealed class SettingDomainTestsPackage : IConfigureApplication, IInitia
         await using var uow = manager.Begin();
 
         var synchronizer = host.Services.GetRequiredService<SettingDefinitionSynchronizer>();
-        await synchronizer.SynchronizeAsync(cancellationToken: TestContext.Current!.CancellationToken);
+        await synchronizer.SynchronizeAsync(cancellationToken: TestContext.Current.CancellationToken);
 
         await uow.CompleteAsync();
     }

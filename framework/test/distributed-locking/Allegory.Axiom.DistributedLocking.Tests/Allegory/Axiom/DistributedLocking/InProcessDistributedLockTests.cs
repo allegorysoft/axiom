@@ -6,9 +6,9 @@ using Xunit;
 
 namespace Allegory.Axiom.DistributedLocking;
 
-public class InProcessDistributedLockTests(IntegrationTestFixture fixture) : IClassFixture<IntegrationTestFixture>
+public class InProcessDistributedLockTests(IntegrationTestFixture fixture) : SharedIntegrationTest(fixture)
 {
-    protected IDistributedLock DistributedLock => fixture.Service<IDistributedLock>();
+    protected IDistributedLock DistributedLock => Fixture.Service<IDistributedLock>();
 
     [Fact]
     public async Task ShouldAcquireLock()

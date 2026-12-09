@@ -10,14 +10,14 @@ namespace Allegory.Axiom.EntityFrameworkCore;
 
 public class RelationalDbContextProviderTests(
     RelationalDbContextProviderFixture fixture) :
-    IClassFixture<RelationalDbContextProviderFixture>
+    SharedIntegrationTest<RelationalDbContextProviderFixture>(fixture)
 {
-    protected IDbContextProvider<AppDbContext> Provider => fixture.Service<IDbContextProvider<AppDbContext>>();
+    protected IDbContextProvider<AppDbContext> Provider => Fixture.Service<IDbContextProvider<AppDbContext>>();
 
     [Fact]
     public async Task ShouldSetCommandTimeoutWhenTimeoutSpecified()
     {
-        await fixture.RunInUnitOfWorkAsync(
+        await Fixture.RunInUnitOfWorkAsync(
             async _ =>
             {
                 var context = await Provider.GetAsync();

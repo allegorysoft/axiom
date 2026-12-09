@@ -13,13 +13,13 @@ using Xunit;
 namespace Allegory.Axiom.EventBus.Distributed;
 
 public class DistributedEventProcessorTests(
-    DistributedEventProcessorFixture fixture)
-    : IClassFixture<DistributedEventProcessorFixture>
+    DistributedEventProcessorFixture fixture) : 
+    SharedIntegrationTest<DistributedEventProcessorFixture>(fixture)
 {
-    protected DistributedEventProcessor Processor => fixture.Service<DistributedEventProcessor>();
-    protected ITenantContextAccessor TenantContextAccessor => fixture.Service<ITenantContextAccessor>();
+    protected DistributedEventProcessor Processor => Fixture.Service<DistributedEventProcessor>();
+    protected ITenantContextAccessor TenantContextAccessor => Fixture.Service<ITenantContextAccessor>();
 
-    protected EventQueueEntry Entry => fixture.Service<DistributedEventHandlerManager>()
+    protected EventQueueEntry Entry => Fixture.Service<DistributedEventHandlerManager>()
         .Queues.Single().Value
         .Events[typeof(TestEvent).FullName!];
 
@@ -59,7 +59,7 @@ public class DistributedEventProcessorTests(
     [Fact]
     public async Task ShouldSetTenantContextWhenTenantIdProvided()
     {
-        var handler = fixture.Service<EventHandler1>();
+        var handler = Fixture.Service<EventHandler1>();
 
         await using var counter = await Processor.ProcessAsync(
             new DistributedEventProcessContext(
@@ -67,16 +67,16 @@ public class DistributedEventProcessorTests(
                 Entry,
                 Guid.NewGuid(),
                 new TestEvent(),
-                TenantId: fixture.Tenant1.Id,
+                TenantId: Fixture.Tenant1.Id,
                 CancellationToken: TestContext.Current.CancellationToken));
 
-        handler.CapturedTenantId.ShouldBe(fixture.Tenant1.Id);
+        handler.CapturedTenantId.ShouldBe(Fixture.Tenant1.Id);
     }
 
     [Fact]
     public async Task ShouldLeaveTenantContextNullWhenNoTenantIdProvided()
     {
-        var handler = fixture.Service<EventHandler1>();
+        var handler = Fixture.Service<EventHandler1>();
 
         await using var counter = await Processor.ProcessAsync(
             new DistributedEventProcessContext(
@@ -93,7 +93,7 @@ public class DistributedEventProcessorTests(
     [Fact]
     public async Task ShouldClearTenantContextAfterProcessingCompletes()
     {
-        var handler = fixture.Service<EventHandler1>();
+        var handler = Fixture.Service<EventHandler1>();
 
         await using var counter = await Processor.ProcessAsync(
             new DistributedEventProcessContext(
@@ -101,10 +101,10 @@ public class DistributedEventProcessorTests(
                 Entry,
                 Guid.NewGuid(),
                 new TestEvent(),
-                TenantId: fixture.Tenant1.Id,
+                TenantId: Fixture.Tenant1.Id,
                 CancellationToken: TestContext.Current.CancellationToken));
 
-        handler.CapturedTenantId.ShouldBe(fixture.Tenant1.Id);
+        handler.CapturedTenantId.ShouldBe(Fixture.Tenant1.Id);
         // Assert ambient context doesn't leak past this processing call
         TenantContextAccessor.Current.ShouldBeNull();
     }
@@ -112,7 +112,7 @@ public class DistributedEventProcessorTests(
     [Fact]
     public async Task ShouldNotLeakTenantContextBetweenSequentialProcessCalls()
     {
-        var handler = fixture.Service<EventHandler1>();
+        var handler = Fixture.Service<EventHandler1>();
 
         await using (await Processor.ProcessAsync(
                    new DistributedEventProcessContext(
@@ -120,12 +120,12 @@ public class DistributedEventProcessorTests(
                        Entry,
                        Guid.NewGuid(),
                        new TestEvent(),
-                       TenantId: fixture.Tenant1.Id,
+                       TenantId: Fixture.Tenant1.Id,
                        CancellationToken: TestContext.Current.CancellationToken)))
         {
         }
 
-        handler.CapturedTenantId.ShouldBe(fixture.Tenant1.Id);
+        handler.CapturedTenantId.ShouldBe(Fixture.Tenant1.Id);
 
         await using var counter = await Processor.ProcessAsync(
             new DistributedEventProcessContext(

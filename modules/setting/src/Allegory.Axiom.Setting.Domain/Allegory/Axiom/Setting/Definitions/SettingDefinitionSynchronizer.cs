@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics;
 using System.IO.Hashing;
 using System.Text;
 using System.Text.Json;
@@ -44,9 +45,24 @@ public class SettingDefinitionSynchronizer(
 
     public virtual async Task SynchronizeAsync(CancellationToken cancellationToken = default)
     {
-        foreach (var (_, definition) in SettingDefinitionProvider.Definitions)
+        using var activity = SettingActivity.Source.StartActivity("Setting.Synchronize.Definitions");
+
+        try
         {
-            await SynchronizeAsync(definition, cancellationToken);
+            foreach (var (_, definition) in SettingDefinitionProvider.Definitions)
+            {
+                await SynchronizeAsync(definition, cancellationToken);
+            }
+        }
+        catch (Exception e)
+        {
+            if (activity != null)
+            {
+                activity.AddException(e);
+                activity.SetStatus(ActivityStatusCode.Error, e.Message);
+            }
+
+            throw;
         }
     }
 

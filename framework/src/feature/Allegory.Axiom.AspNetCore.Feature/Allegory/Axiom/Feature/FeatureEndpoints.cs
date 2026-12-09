@@ -22,17 +22,15 @@ public static class FeatureEndpoints
     }
 
     private static async ValueTask<Ok<Dictionary<string, JsonElement>>> GetFeatureValuesAsync(
-        IFeatureDefinitionStore definitionStore)
+        IFeatureDefinitionStore definitionStore,
+        IFeatureValueManager valueManager)
     {
         var definitions = await definitionStore.GetListAsync();
-        var values = definitions
-            .Where(s => s.IsPublic && s.DefaultValue != null)
-            .ToDictionary(x => x.Name, x => x.DefaultValue!.Value);
+        var result = await valueManager.FindAsync(definitions.Where(s => s.IsPublic));
 
-        //var result = await valueManager.FindAsync(definitions.Where(s => s.IsPublic));
-        // var values = result
-        //     .Where(x => x.Value != null)
-        //     .ToDictionary(x => x.Key, x => x.Value!.Value);
+        var values = result
+            .Where(x => x.Value != null)
+            .ToDictionary(x => x.Key, x => x.Value!.Value);
 
         return TypedResults.Ok(values);
     }
