@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>$(DotnetVersion)</TargetFramework>
+        <RootNamespace/>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\Allegory.Axiom.Feature.Application\Allegory.Axiom.Feature.Application.csproj"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\..\..\framework\src\aspnetcore\Allegory.Axiom.AspNetCore.Mvc.Abstractions\Allegory.Axiom.AspNetCore.Mvc.Abstractions.csproj"/>
+    </ItemGroup>
+
+</Project>

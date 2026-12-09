@@ -180,6 +180,7 @@
     <Project Path="modules/feature/src/Allegory.Axiom.Feature.Application/Allegory.Axiom.Feature.Application.csproj" />
     <Project Path="modules/feature/src/Allegory.Axiom.Feature.Domain/Allegory.Axiom.Feature.Domain.csproj" />
     <Project Path="modules/feature/src/Allegory.Axiom.Feature.EntityFrameworkCore/Allegory.Axiom.Feature.EntityFrameworkCore.csproj" />
+    <Project Path="modules/feature/src/Allegory.Axiom.Feature.HttpApi/Allegory.Axiom.Feature.HttpApi.csproj" />
   </Folder>
   <Folder Name="/modules/feature/test/">
     <Project Path="modules/feature/test/Allegory.Axiom.Feature.Domain.Tests/Allegory.Axiom.Feature.Domain.Tests.csproj" />
