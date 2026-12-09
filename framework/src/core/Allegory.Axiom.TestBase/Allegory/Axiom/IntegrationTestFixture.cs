@@ -1,3 +1,3 @@
 namespace Allegory.Axiom;
 
-public class IntegrationTestFixture : IntegrationTest {}
+public class IntegrationTestFixture : IntegrationTest;

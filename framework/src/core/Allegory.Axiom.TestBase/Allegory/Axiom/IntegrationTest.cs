@@ -3,7 +3,6 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using Allegory.Axiom.Disposables;
 using Allegory.Axiom.Hosting;
 using Allegory.Axiom.UnitOfWork;
 using Microsoft.Extensions.DependencyInjection;
@@ -17,7 +16,7 @@ public abstract class IntegrationTest : IAsyncLifetime
     private readonly ConcurrentDictionary<Type, object> _services = new();
     private readonly List<IHost> _hosts = [];
 
-    public IHost Host { get; protected set; } = null!;
+    protected IHost Host { get; set; } = null!;
 
     public virtual async ValueTask InitializeAsync()
     {
@@ -36,6 +35,7 @@ public abstract class IntegrationTest : IAsyncLifetime
         }
 
         await builder.ConfigureApplicationAsync();
+
         if (postConfigureAsync != null)
         {
             await postConfigureAsync(builder);
@@ -43,7 +43,6 @@ public abstract class IntegrationTest : IAsyncLifetime
 
         var host = builder.Build();
         await host.InitializeApplicationAsync();
-
         _hosts.Add(host);
         return host;
     }
@@ -82,18 +81,6 @@ public abstract class IntegrationTest : IAsyncLifetime
     protected virtual Task ConfigureAsync(IHostApplicationBuilder builder) => Task.CompletedTask;
 
     protected virtual Task PostConfigureAsync(IHostApplicationBuilder builder) => Task.CompletedTask;
-
-    public virtual IAsyncDisposable BeginAutoCompletingUnitOfWork(
-        IServiceProvider? provider = null,
-        UnitOfWorkOptions? options = null)
-    {
-        provider ??= Host.Services;
-        var manager = provider.GetRequiredService<IUnitOfWorkManager>();
-        var uow = manager.Begin(options, provider);
-        return new AsyncDisposableDelegate<IUnitOfWork>(
-            static async s => { await s.TryCompleteAsync(); },
-            uow);
-    }
 
     public virtual async Task RunInUnitOfWorkAsync(
         Action<IUnitOfWork> action,

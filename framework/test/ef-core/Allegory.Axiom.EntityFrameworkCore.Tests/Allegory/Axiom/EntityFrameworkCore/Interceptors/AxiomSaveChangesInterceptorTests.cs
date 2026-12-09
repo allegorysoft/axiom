@@ -380,12 +380,14 @@ public class AxiomSaveChangesInterceptorFixture : IntegrationTest
     public override async ValueTask InitializeAsync()
     {
         await base.InitializeAsync();
-        await using var _ = BeginAutoCompletingUnitOfWork();
 
-        var provider = Service<IDbContextProvider<App2DbContext>>();
-        var dbContext = await provider.GetAsync();
-        await dbContext.Database.EnsureDeletedAsync();
-        await dbContext.Database.EnsureCreatedAsync();
+        await RunInUnitOfWorkAsync(async _ =>
+        {
+            var provider = Service<IDbContextProvider<App2DbContext>>();
+            var dbContext = await provider.GetAsync();
+            await dbContext.Database.EnsureDeletedAsync();
+            await dbContext.Database.EnsureCreatedAsync();
+        });
     }
 }
 

@@ -1248,13 +1248,15 @@ public class EfCoreRepositoryFixture : IntegrationTest
     public override async ValueTask InitializeAsync()
     {
         await base.InitializeAsync();
-        await using var _ = BeginAutoCompletingUnitOfWork();
+
+        await RunInUnitOfWorkAsync(async _ =>
+        {
+            var provider = Host.Services.GetRequiredService<IDbContextProvider<App2DbContext>>();
+            var dbContext = await provider.GetAsync();
+            await dbContext.Database.EnsureCreatedAsync();
+        });
 
         Tenant1 = new TenantContext(Guid.NewGuid(), "t-1", "T-1");
         Tenant2 = new TenantContext(Guid.NewGuid(), "t-2", "T-2");
-
-        var provider = Host.Services.GetRequiredService<IDbContextProvider<App2DbContext>>();
-        var dbContext = await provider.GetAsync();
-        await dbContext.Database.EnsureCreatedAsync();
     }
 }
