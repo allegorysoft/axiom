@@ -25,5 +25,9 @@
   },
   "peerDependencies": {
     "react": "catalog:"
+  },
+  "dependencies": {
+    "@microsoft/kiota-abstractions": "catalog:",
+    "@microsoft/kiota-http-fetchlibrary": "catalog:"
   }
 }

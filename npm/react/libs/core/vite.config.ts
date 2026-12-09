@@ -14,11 +14,13 @@ export default defineConfig(() => ({
     viteStaticCopy({ targets: [{ src: ['*.md', 'package.json'], dest: '.' }] }),
     dts({
       entryRoot: 'src',
+      include: 'src/**/*.{js,jsx,ts,tsx}',
       tsconfigPath: path.join(import.meta.dirname, 'tsconfig.lib.json'),
       pathsToAliases: false,
     }),
     dts({
       entryRoot: 'proxy',
+      include: 'proxy/**/*.{ts}',
       tsconfigPath: path.join(import.meta.dirname, 'tsconfig.lib.json'),
       pathsToAliases: false,
       outDirs: '../../dist/libs/core/proxy',
@@ -41,7 +43,13 @@ export default defineConfig(() => ({
         'react',
         /^react-dom(\/.*)?$/,
         /^react\/jsx-runtime$/,
-        '@microsoft/kiota-abstractions',
+        /^@microsoft/,
+        // '@microsoft/kiota-abstractions',
+        // '@microsoft/kiota-http-fetchlibrary',
+        // '@microsoft/kiota-http-serialization-form',
+        // '@microsoft/kiota-http-serialization-json',
+        // '@microsoft/kiota-http-serialization-multipart',
+        // '@microsoft/kiota-http-serialization-text',
       ],
       output: {
         preserveModules: true,
