@@ -4,12 +4,14 @@ using Microsoft.AspNetCore.Mvc;
 namespace Allegory.Axiom.Feature;
 
 [Route("api/feature-management/features")]
-public sealed class FeatureController : FeatureControllerBase
+public class FeatureController(FeatureAppService appService) : FeatureControllerBase
 {
+    protected FeatureAppService AppService { get; } = appService;
+
+    [HttpGet("{name}/{key?}")]
+    public virtual ValueTask<FeatureOutputDto> GetAsync([FromRoute] FeatureValueIdentifier identifier) =>
+        AppService.GetAsync(identifier);
+
     [HttpPatch]
-    public Task SetAsync(FeatureInputDto input)
-    {
-        // Upsert feature values
-        return Task.CompletedTask;
-    }
+    public virtual Task SetAsync(FeatureInputDto input) => AppService.SetAsync(input);
 }
