@@ -14,8 +14,16 @@ export default defineConfig(() => ({
     viteStaticCopy({ targets: [{ src: ['*.md', 'package.json'], dest: '.' }] }),
     dts({
       entryRoot: 'src',
+      include: 'src/**/*.{js,jsx,ts,tsx}',
       tsconfigPath: path.join(import.meta.dirname, 'tsconfig.lib.json'),
       pathsToAliases: false,
+    }),
+    dts({
+      entryRoot: 'proxy',
+      include: 'proxy/**/*.{ts}',
+      tsconfigPath: path.join(import.meta.dirname, 'tsconfig.lib.json'),
+      pathsToAliases: false,
+      outDirs: '../../dist/libs/core/proxy',
     }),
   ],
   build: {
@@ -23,12 +31,20 @@ export default defineConfig(() => ({
     outDir: '../../dist/libs/core',
     emptyOutDir: true,
     lib: {
-      entry: { index: 'src/index' },
+      entry: {
+        index: 'src/index',
+        'proxy/index': 'proxy/index',
+      },
       name: 'core',
       formats: ['es' as const],
     },
     rolldownOptions: {
-      external: ['react', /^react\/jsx-runtime$/],
+      external: [
+        'react',
+        /^react-dom(\/.*)?$/,
+        /^react\/jsx-runtime$/,
+        /^@microsoft/,
+      ],
       output: {
         preserveModules: true,
         preserveModulesRoot: path.join(import.meta.dirname, 'src'),

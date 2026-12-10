@@ -1,3 +1,4 @@
+export * from './application/index';
 export * from './auth/index';
 export * from './config/index';
 export * from './environment/index';

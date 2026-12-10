@@ -45,16 +45,17 @@ export class ApiClient {
     );
   }
 
-  protected resolve(path: string, moduleName?: string): string {
+  resolve(path: string, moduleName?: string): string {
     const key = moduleName || 'Default';
-    const state = environmentStore.get();
-    const endpoint = state.environment?.endpoints[key];
+    const endpoints = environmentStore.get().environment?.endpoints;
+    const endpoint = endpoints?.[key];
+    const fallback = endpoints?.['Default'];
 
-    if (!endpoint) {
+    if (!endpoint && !fallback) {
       throw new Error(`Module '${key}' is not configured in environment.`);
     }
 
-    return `${endpoint.url}${path}`;
+    return `${endpoint?.url || fallback?.url}${path}`;
   }
 }
 

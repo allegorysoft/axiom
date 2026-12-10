@@ -16,11 +16,13 @@ export default defineConfig(() => ({
     }),
     dts({
       entryRoot: 'src',
+      include: 'src/**/*.{js,jsx,ts,tsx}',
       tsconfigPath: path.join(import.meta.dirname, 'tsconfig.lib.json'),
       pathsToAliases: false,
     }),
     dts({
       entryRoot: 'config',
+      include: 'config/**/*.{ts,tsx}',
       tsconfigPath: path.join(import.meta.dirname, 'tsconfig.lib.json'),
       pathsToAliases: false,
       outDirs: '../../dist/libs/account/config',

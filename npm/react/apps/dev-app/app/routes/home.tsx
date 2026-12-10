@@ -1,4 +1,4 @@
-import { useEffect, useState, type ComponentProps } from 'react';
+import { useEffect, useRef, useState, type ComponentProps } from 'react';
 import { matchRoutes, useNavigate } from 'react-router';
 import {
   Award01Icon,
@@ -68,6 +68,10 @@ const features = [
 
 function useTranslate() {
   const culture = useLocalizer((state) => state.culture.name);
+  const request = useRef<{
+    culture: typeof culture;
+    messages: Promise<Record<string, string> | undefined>;
+  }>(undefined);
   const [copy, setCopy] = useState<{
     culture: typeof culture;
     messages: Record<string, string>;
@@ -78,11 +82,16 @@ function useTranslate() {
 
     async function loadCopy() {
       try {
-        const client = getHttpClient();
-        const messages = await client.get<Record<string, string> | undefined>(
-          `${import.meta.env.BASE_URL}i18n/home/${culture}.json`,
-          { headers: { Accept: 'application/json' } },
-        );
+        if (request.current?.culture !== culture) {
+          request.current = {
+            culture,
+            messages: getHttpClient().get<Record<string, string> | undefined>(
+              `${import.meta.env.BASE_URL}i18n/home/${culture}.json`,
+              { headers: { Accept: 'application/json' } },
+            ),
+          };
+        }
+        const messages = await request.current.messages;
 
         if (messages && active) {
           setCopy({ culture, messages });
@@ -102,8 +111,7 @@ function useTranslate() {
     copy?.culture === culture ? (copy.messages[key] ?? key) : key;
 }
 
-function CopyCommand() {
-  const translate = useTranslate();
+function CopyCommand({ translate }: { translate: (key: string) => string }) {
   const [feedback, setFeedback] = useState<'Copied' | 'CopyFailed'>();
 
   async function copy() {
@@ -351,7 +359,7 @@ export function Component() {
                           {translate(action)}
                         </ExternalButton>
                       ) : (
-                        <CopyCommand />
+                        <CopyCommand translate={translate} />
                       )}
                     </div>
                   </li>
