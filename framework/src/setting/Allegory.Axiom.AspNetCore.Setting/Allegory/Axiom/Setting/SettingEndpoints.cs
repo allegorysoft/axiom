@@ -15,7 +15,7 @@ public static class SettingEndpoints
     {
         var group = routes
             .MapGroup("/api/axiom/application/settings")
-            .WithTags("application", "settings");
+            .WithTags("Application Configuration");
 
         group.MapGet("/", GetSettingValuesAsync);
     }

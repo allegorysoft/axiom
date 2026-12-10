@@ -1,0 +1,40 @@
+@feature = {{api}}/feature-management
+
+### Upsert feature values
+PATCH {{api}}/features
+Content-Type: application/json
+
+{
+    "identifier": {
+        "name": "Tenant",
+        "key": null
+    },
+    "lines": [
+        {
+            "name": "Feature.A",
+            "value": true
+        },
+        {
+            "name": "Feature.B",
+            "value": "Enabled"
+        },
+        {
+            "name": "Feature.C",
+            "value": {
+                "Boolean": true,
+                "Int": 10,
+                "Long": 10000000000,
+                "Float": 1.5,
+                "Double": 3.14159,
+                "Decimal": 99.99,
+                "String": "str",
+                "Null": null,
+                "Array": [1, 2, 3],
+                "Object": {
+                    "Name": "Example",
+                    "Enabled": true
+                }
+            }
+        }
+    ]
+}

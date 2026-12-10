@@ -10,11 +10,13 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Scalar.AspNetCore;
 
 internal sealed class WebApp1Package : IConfigureApplication, IInitializeApplication
 {
     public static Task ConfigureAsync(IHostApplicationBuilder builder)
     {
+        builder.Services.AddOpenApi();
         builder.AddAspNetCoreServiceDefaults();
         ConfigureAxiom(builder);
 
@@ -35,7 +37,13 @@ internal sealed class WebApp1Package : IConfigureApplication, IInitializeApplica
 
         var app = host.GetWebApplication();
 
-        app.MapDefaultEndpoints();
+
+        if (app.Environment.IsDevelopment())
+        {
+            app.MapDefaultEndpoints();
+            app.MapOpenApi();
+            app.MapScalarApiReference("/");
+        }
 
         app.UseRequestLocalization();
         app.UseExceptionHandler();

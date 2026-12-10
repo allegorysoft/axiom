@@ -35,6 +35,8 @@
 
         <PackageVersion Include="RabbitMQ.Client" Version="7.3.0"/>
 
+        <PackageVersion Include="Scalar.AspNetCore" Version="3.4.4"/>
+
         <PackageVersion Include="StackExchange.Redis" Version="3.4.35"/>
 
         <PackageVersion Include="ZiggyCreatures.FusionCache" Version="$(FusionCacheVersion)"/>

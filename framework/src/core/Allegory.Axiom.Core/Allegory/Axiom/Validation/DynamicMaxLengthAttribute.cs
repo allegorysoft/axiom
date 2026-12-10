@@ -1,11 +1,12 @@
 using System;
 using System.ComponentModel.DataAnnotations;
 using System.Reflection;
+using System.Text.Json;
 
 namespace Allegory.Axiom.Validation;
 
 [AttributeUsage(AttributeTargets.Property | AttributeTargets.Field | AttributeTargets.Parameter)]
-public sealed class DynamicMaxLengthAttribute : MaxLengthAttribute
+public class DynamicMaxLengthAttribute : MaxLengthAttribute
 {
     private static readonly FieldInfo LengthField =
         typeof(MaxLengthAttribute).GetField(
@@ -19,11 +20,8 @@ public sealed class DynamicMaxLengthAttribute : MaxLengthAttribute
         ArgumentNullException.ThrowIfNull(sourceType);
         ArgumentException.ThrowIfNullOrWhiteSpace(propertyName);
 
-        var property = sourceType.GetProperty(
-                           propertyName,
-                           BindingFlags.Public | BindingFlags.Static)
-                       ?? throw new ArgumentException(
-                           $"Static property '{propertyName}' was not found.",
+        var property = sourceType.GetProperty(propertyName, BindingFlags.Public | BindingFlags.Static)
+                       ?? throw new ArgumentException($"Static property '{propertyName}' was not found.",
                            nameof(propertyName));
 
         if (property.PropertyType != typeof(int) ||
@@ -43,4 +41,18 @@ public sealed class DynamicMaxLengthAttribute : MaxLengthAttribute
 
         LengthField.SetValue(this, length);
     }
+
+    public override bool IsValid(object? value)
+    {
+        if (value is JsonElement jsonElement)
+        {
+            return jsonElement.GetRawText().Length <= Length;
+        }
+
+        return base.IsValid(value);
+    }
 }
+
+public class DynamicMaxLengthAttribute<T>(
+    string propertyName) :
+    DynamicMaxLengthAttribute(typeof(T), propertyName);
