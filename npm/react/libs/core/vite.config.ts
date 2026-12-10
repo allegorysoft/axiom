@@ -44,12 +44,6 @@ export default defineConfig(() => ({
         /^react-dom(\/.*)?$/,
         /^react\/jsx-runtime$/,
         /^@microsoft/,
-        // '@microsoft/kiota-abstractions',
-        // '@microsoft/kiota-http-fetchlibrary',
-        // '@microsoft/kiota-http-serialization-form',
-        // '@microsoft/kiota-http-serialization-json',
-        // '@microsoft/kiota-http-serialization-multipart',
-        // '@microsoft/kiota-http-serialization-text',
       ],
       output: {
         preserveModules: true,
