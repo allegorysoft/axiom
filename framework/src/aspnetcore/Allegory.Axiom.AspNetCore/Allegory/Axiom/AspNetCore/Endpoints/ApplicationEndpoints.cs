@@ -13,7 +13,7 @@ public static class ApplicationEndpoints
     {
         var group = routes
             .MapGroup("/api/axiom/application")
-            .WithTags("application");
+            .WithTags("Application Configuration");
 
         group.MapGet("/", GetAsync);
     }

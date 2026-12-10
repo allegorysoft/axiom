@@ -1,8 +1,10 @@
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Allegory.Axiom.Feature;
 
+[Tags("Features")]
 [Route("api/feature-management/features")]
 public class FeatureController(FeatureAppService appService) : FeatureControllerBase
 {

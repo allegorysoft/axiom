@@ -4,5 +4,5 @@ using Microsoft.AspNetCore.Mvc;
 namespace Allegory.Axiom.Feature;
 
 [ApiController]
-[InheritableTags("feature-management")]
+[ParentTag("feature-management", "Feature Management")]
 public abstract class FeatureControllerBase : ControllerBase;

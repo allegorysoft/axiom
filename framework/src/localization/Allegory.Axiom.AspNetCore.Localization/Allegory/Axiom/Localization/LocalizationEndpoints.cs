@@ -19,7 +19,7 @@ public static class LocalizationEndpoints
     {
         var group = routes
             .MapGroup("/api/axiom/application/localization")
-            .WithTags("application", "localization");
+            .WithTags("Application Configuration");
 
         group.MapGet("/languages", GetLanguages);
         group.MapGet("/translations", GetTranslations);

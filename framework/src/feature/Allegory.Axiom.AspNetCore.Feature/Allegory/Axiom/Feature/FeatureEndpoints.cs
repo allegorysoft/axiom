@@ -16,7 +16,7 @@ public static class FeatureEndpoints
     {
         var group = routes
             .MapGroup("/api/axiom/application/features")
-            .WithTags("application", "features");
+            .WithTags("Application Configuration");
 
         group.MapGet("/", GetFeatureValuesAsync);
     }
