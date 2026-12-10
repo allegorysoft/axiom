@@ -84,6 +84,9 @@
         <PackageVersion Include="Microsoft.Extensions.Options" Version="$(RuntimePackageVersion)"/>
         <PackageVersion Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="$(RuntimePackageVersion)"/>
         <PackageVersion Include="Microsoft.Extensions.ServiceDiscovery" Version="$(RuntimePackageVersion)"/>
+
+        <PackageVersion Include="Microsoft.Kiota.Bundle" Version="2.2.0"/>
+
         <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="$(RuntimePackageVersion)"/>
         <PackageVersion Include="System.IO.Hashing" Version="$(RuntimePackageVersion)"/>
         <PackageVersion Include="System.Text.Json" Version="$(RuntimePackageVersion)"/>
