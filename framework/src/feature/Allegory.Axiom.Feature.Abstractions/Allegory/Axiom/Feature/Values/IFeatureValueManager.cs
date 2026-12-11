@@ -6,8 +6,6 @@ namespace Allegory.Axiom.Feature;
 
 public interface IFeatureValueManager
 {
-    ValueTask<T?> FindAsync<T>(string name);
-    ValueTask<T?> FindAsync<T>(FeatureDefinition definition);
     ValueTask<FeatureValue?> FindAsync(string name);
     ValueTask<FeatureValue?> FindAsync(FeatureDefinition definition);
 

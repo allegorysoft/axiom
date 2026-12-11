@@ -33,18 +33,6 @@ public class SettingValueManager : ISettingValueManager, ISingletonService
     protected IStringEncryptionService StringEncryptionService { get; }
     protected ISettingValueStore SettingValueStore { get; }
 
-    public virtual async ValueTask<T?> FindAsync<T>(string name)
-    {
-        var result = await FindAsync(name);
-        return result is null ? default : result.Get<T>();
-    }
-
-    public virtual async ValueTask<T?> FindAsync<T>(SettingDefinition definition)
-    {
-        var result = await FindAsync(definition);
-        return result is null ? default : result.Get<T>();
-    }
-
     public virtual async ValueTask<SettingValue?> FindAsync(string name)
     {
         var definition = await SettingDefinitionStore.GetAsync(name);

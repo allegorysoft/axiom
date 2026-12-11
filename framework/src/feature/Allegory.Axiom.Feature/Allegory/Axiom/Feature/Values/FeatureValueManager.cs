@@ -29,18 +29,6 @@ public class FeatureValueManager : IFeatureValueManager, ISingletonService
     protected IFeatureDefinitionStore FeatureDefinitionStore { get; }
     protected IFeatureValueStore FeatureValueStore { get; }
 
-    public virtual async ValueTask<T?> FindAsync<T>(string name)
-    {
-        var result = await FindAsync(name);
-        return result is null ? default : result.Get<T>();
-    }
-
-    public virtual async ValueTask<T?> FindAsync<T>(FeatureDefinition definition)
-    {
-        var result = await FindAsync(definition);
-        return result is null ? default : result.Get<T>();
-    }
-
     public virtual async ValueTask<FeatureValue?> FindAsync(string name)
     {
         var definition = await FeatureDefinitionStore.GetAsync(name);

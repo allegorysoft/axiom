@@ -23,6 +23,18 @@ public static class FeatureAbstractionsExtensions
 
     extension(IFeatureValueManager manager)
     {
+        public async ValueTask<T?> FindAsync<T>(string name)
+        {
+            var result = await manager.FindAsync(name);
+            return result is null ? default : result.Get<T>();
+        }
+
+        public async ValueTask<T?> FindAsync<T>(FeatureDefinition definition)
+        {
+            var result = await manager.FindAsync(definition);
+            return result is null ? default : result.Get<T>();
+        }
+
         public async ValueTask<T> GetAsync<T>(string name)
         {
             var value = await manager.FindAsync<T>(name);
