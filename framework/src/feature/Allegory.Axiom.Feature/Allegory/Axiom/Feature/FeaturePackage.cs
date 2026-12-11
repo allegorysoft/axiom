@@ -13,8 +13,8 @@ internal sealed class FeaturePackage : IConfigureApplication
     {
         builder.Services.Configure<FeatureOptions>(o =>
         {
-            //o.FeatureValue.AddContributor<ConfigurationFeatureValueContributor>();
-            //o.FeatureValue.AddContributor<SetFeatureValueContributor>();
+            o.FeatureValue.AddContributor<ConfigurationFeatureValueContributor>();
+            //o.FeatureValue.AddContributor<FeatureSetFeatureValueContributor>();
             o.FeatureValue.AddContributor<TenantFeatureValueContributor>();
         });
 
