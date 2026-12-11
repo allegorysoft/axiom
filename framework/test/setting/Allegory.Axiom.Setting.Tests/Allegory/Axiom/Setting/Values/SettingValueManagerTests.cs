@@ -279,6 +279,139 @@ public class SettingValueManagerTests(
         result[TestContributor.Encrypted]!.Get<string>().ShouldBe(content);
         result[TestContributor.Default]!.Get<string>().ShouldBe("default-value");
     }
+    
+    // FindAsync (Single) (identifier)
+
+    [Fact]
+    public async Task ShouldStartFromSpecifiedIdentifierAndIgnoreHigherPriorityContributors()
+    {
+        await Store.SetAsync(
+            TestContributor.Setting1,
+            SettingValueIdentifier.User("user-123"),
+            SettingValue.Create("user-value"));
+
+        await Store.SetAsync(
+            TestContributor.Setting1,
+            SettingValueIdentifier.Tenant(Tenant.Id),
+            SettingValue.Create("tenant-value"));
+
+        await Store.SetAsync(
+            TestContributor.Setting1,
+            SettingValueIdentifier.Global,
+            SettingValue.Create("global-value"));
+
+        TenantContextAccessor.Set(Tenant);
+        Thread.CurrentPrincipal = User;
+
+        var result = await Manager.FindAsync(
+            TestContributor.Setting1,
+            SettingValueIdentifier.Tenant(Tenant.Id));
+
+        result.ShouldNotBeNull();
+        result.Get<string>().ShouldBe("tenant-value"); // User value ignored, Tenant wins
+    }
+
+    [Fact]
+    public async Task ShouldFallBackToNextContributorWhenIdentifierHasNoValue()
+    {
+        await Store.SetAsync(
+            TestContributor.Setting1,
+            SettingValueIdentifier.Global,
+            SettingValue.Create("global-value"));
+
+        var result = await Manager.FindAsync(
+            TestContributor.Setting1,
+            SettingValueIdentifier.Tenant(Tenant.Id));
+
+        result.ShouldNotBeNull();
+        result.Get<string>().ShouldBe("global-value");
+    }
+
+    [Fact]
+    public async Task ShouldFallBackToDefaultValueWhenIdentifierChainHasNoValue()
+    {
+        var result = await Manager.FindAsync(
+            TestContributor.Default,
+            SettingValueIdentifier.Tenant(Tenant.Id));
+
+        result.ShouldNotBeNull();
+        result.Get<string>().ShouldBe("default-value");
+
+        var withoutDefault = await Manager.FindAsync(
+            TestContributor.Setting1,
+            SettingValueIdentifier.Tenant(Tenant.Id));
+
+        withoutDefault.ShouldBeNull();
+    }
+
+    [Fact]
+    public async Task ShouldSkipTenantFallbackWhenIdentifierIsUser()
+    {
+        await Store.SetAsync(
+            TestContributor.Setting1,
+            SettingValueIdentifier.Tenant(Tenant.Id),
+            SettingValue.Create("tenant-value"));
+
+        await Store.SetAsync(
+            TestContributor.Setting1,
+            SettingValueIdentifier.Global,
+            SettingValue.Create("global-value"));
+
+        var result = await Manager.FindAsync(
+            TestContributor.Setting1,
+            SettingValueIdentifier.User("user-123"));
+
+        result.ShouldNotBeNull();
+        result.Get<string>().ShouldBe("global-value"); // Tenant is ambiguous for a user identifier
+    }
+
+    [Fact]
+    public async Task ShouldReturnValuesWithIdentifier()
+    {
+        await Store.SetAsync(
+            TestContributor.Setting1,
+            SettingValueIdentifier.Tenant(Tenant.Id),
+            SettingValue.Create("tenant-value"));
+
+        await Store.SetAsync(
+            TestContributor.Setting2,
+            SettingValueIdentifier.Global,
+            SettingValue.Create("global-value"));
+
+        var definitionStore = Fixture.Service<ISettingDefinitionStore>();
+        var definitions = new[]
+        {
+            await definitionStore.GetAsync(TestContributor.Setting1),
+            await definitionStore.GetAsync(TestContributor.Setting2),
+            await definitionStore.GetAsync(TestContributor.Setting3)
+        };
+
+        var result = await Manager.FindAsync(definitions, SettingValueIdentifier.Tenant(Tenant.Id));
+
+        result.Count.ShouldBe(3);
+        result[TestContributor.Setting1]!.Get<string>().ShouldBe("tenant-value");
+        result[TestContributor.Setting2]!.Get<string>().ShouldBe("global-value");
+        result[TestContributor.Setting3].ShouldBeNull();
+    }
+
+    [Fact]
+    public async Task ShouldDecryptWhenFallingBackWithIdentifier()
+    {
+        const string content = "secret-password";
+
+        var json = JsonSerializer.Serialize(content);
+        await Store.SetAsync(
+            TestContributor.Encrypted,
+            SettingValueIdentifier.Global,
+            SettingValue.Create(EncryptionService.Encrypt(json)));
+
+        var result = await Manager.FindAsync(
+            TestContributor.Encrypted,
+            SettingValueIdentifier.Tenant(Tenant.Id));
+
+        result.ShouldNotBeNull();
+        result!.Get<string>().ShouldBe(content);
+    }
 
     // SetAsync
 
@@ -426,6 +559,43 @@ public class SettingValueManagerTests(
                 "configuration-value");
         });
         exception2.Code.ShouldBe(SettingExceptionCodes.ContributorDoesNotSupportUpdates);
+    }
+
+    [Fact]
+    public async Task ShouldRemoveUserValueWhenEqualToGlobalFallback()
+    {
+        await Manager.SetAsync(
+            TestContributor.Setting1,
+            SettingValueIdentifier.Global,
+            "global-value");
+
+        await Manager.SetAsync(
+            TestContributor.Setting1,
+            SettingValueIdentifier.Tenant(Tenant.Id),
+            "tenant-value");
+
+        // Tenant fallback is skipped for a user identifier, so global is compared
+        await Manager.SetAsync(
+            TestContributor.Setting1,
+            SettingValueIdentifier.User("user-123"),
+            "global-value");
+
+        var userValue = await Store.FindAsync(
+            TestContributor.Setting1,
+            SettingValueIdentifier.User("user-123"));
+        userValue.ShouldBeNull();
+
+        var tenantValue = await Store.FindAsync(
+            TestContributor.Setting1,
+            SettingValueIdentifier.Tenant(Tenant.Id));
+        tenantValue.ShouldNotBeNull();
+        tenantValue!.Get<string>().ShouldBe("tenant-value");
+
+        var globalValue = await Store.FindAsync(
+            TestContributor.Setting1,
+            SettingValueIdentifier.Global);
+        globalValue.ShouldNotBeNull();
+        globalValue!.Get<string>().ShouldBe("global-value");
     }
 }
 

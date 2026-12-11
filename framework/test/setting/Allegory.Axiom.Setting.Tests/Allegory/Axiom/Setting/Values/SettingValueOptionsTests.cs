@@ -69,50 +69,44 @@ public class SettingValueOptionsTests
     }
 }
 
-file class TestContributor : ISettingValueContributor
+file class TestContributor : NullSettingValueContributorBase
 {
-    public string Name => "Test";
-
-    public ValueTask<SettingValue?> FindAsync(SettingDefinition definition) =>
-        ValueTask.FromResult<SettingValue?>(null);
-
-    public ValueTask<ImmutableDictionary<string, SettingValue>> FindAsync(
-        IReadOnlyCollection<SettingDefinition> definitions) =>
-        ValueTask.FromResult(ImmutableDictionary<string, SettingValue>.Empty);
+    public override string Name => "Test";
 }
 
-file class FirstContributor : ISettingValueContributor
+file class FirstContributor : NullSettingValueContributorBase
 {
-    public string Name => "First";
-
-    public ValueTask<SettingValue?> FindAsync(SettingDefinition definition) =>
-        ValueTask.FromResult<SettingValue?>(null);
-
-    public ValueTask<ImmutableDictionary<string, SettingValue>> FindAsync(
-        IReadOnlyCollection<SettingDefinition> definitions) =>
-        ValueTask.FromResult(ImmutableDictionary<string, SettingValue>.Empty);
+    public override string Name => "First";
 }
 
-file class SecondContributor : ISettingValueContributor
+file class SecondContributor : NullSettingValueContributorBase
 {
-    public string Name => "Second";
-
-    public ValueTask<SettingValue?> FindAsync(SettingDefinition definition) =>
-        ValueTask.FromResult<SettingValue?>(null);
-
-    public ValueTask<ImmutableDictionary<string, SettingValue>> FindAsync(
-        IReadOnlyCollection<SettingDefinition> definitions) =>
-        ValueTask.FromResult(ImmutableDictionary<string, SettingValue>.Empty);
+    public override string Name => "Second";
 }
 
-file class ThirdContributor : ISettingValueContributor
+file class ThirdContributor : NullSettingValueContributorBase
 {
-    public string Name => "Third";
+    public override string Name => "Third";
+}
 
-    public ValueTask<SettingValue?> FindAsync(SettingDefinition definition) =>
+file abstract class NullSettingValueContributorBase : ISettingValueContributor
+{
+    public abstract string Name { get; }
+
+    public virtual ValueTask<SettingValue?> FindAsync(SettingDefinition definition) =>
         ValueTask.FromResult<SettingValue?>(null);
 
-    public ValueTask<ImmutableDictionary<string, SettingValue>> FindAsync(
+    public virtual ValueTask<ImmutableDictionary<string, SettingValue>> FindAsync(
         IReadOnlyCollection<SettingDefinition> definitions) =>
+        ValueTask.FromResult(ImmutableDictionary<string, SettingValue>.Empty);
+
+    public virtual ValueTask<SettingValue?> FindAsync(
+        SettingDefinition definition,
+        SettingValueIdentifier identifier) =>
+        ValueTask.FromResult<SettingValue?>(null);
+
+    public virtual ValueTask<ImmutableDictionary<string, SettingValue>> FindAsync(
+        IReadOnlyCollection<SettingDefinition> definitions,
+        SettingValueIdentifier identifier) =>
         ValueTask.FromResult(ImmutableDictionary<string, SettingValue>.Empty);
 }

@@ -20,4 +20,16 @@ public class GlobalSettingValueContributor(ISettingValueStore store) : ISettingV
     {
         return Store.FindAsync(definitions.Select(x => x.Name), SettingValueIdentifier.Global);
     }
+
+    public virtual ValueTask<SettingValue?> FindAsync(SettingDefinition definition, SettingValueIdentifier identifier)
+    {
+        return FindAsync(definition);
+    }
+
+    public virtual ValueTask<ImmutableDictionary<string, SettingValue>> FindAsync(
+        IReadOnlyCollection<SettingDefinition> definitions,
+        SettingValueIdentifier identifier)
+    {
+        return FindAsync(definitions);
+    }
 }

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
@@ -46,8 +47,36 @@ public class UserSettingValueContributor(
             SettingValueIdentifier.User(key));
     }
 
-    protected ValueTask<string?> GetKeyAsync(params IReadOnlyCollection<SettingDefinition> definition)
+    protected virtual ValueTask<string?> GetKeyAsync(params IReadOnlyCollection<SettingDefinition> definition)
     {
         return ValueTask.FromResult(PrincipalAccessor.Current?.Identity?.FindNameIdentifier());
+    }
+
+    public virtual ValueTask<SettingValue?> FindAsync(
+        SettingDefinition definition,
+        SettingValueIdentifier identifier)
+    {
+        if (identifier.Name == ISettingValueContributor.User)
+        {
+            return Store.FindAsync(
+                definition.Name,
+                SettingValueIdentifier.User(identifier.Key ?? throw new ArgumentNullException()));
+        }
+
+        return ValueTask.FromResult<SettingValue?>(null);
+    }
+
+    public virtual ValueTask<ImmutableDictionary<string, SettingValue>> FindAsync(
+        IReadOnlyCollection<SettingDefinition> definitions,
+        SettingValueIdentifier identifier)
+    {
+        if (identifier.Name == ISettingValueContributor.User)
+        {
+            return Store.FindAsync(
+                definitions.Select(x => x.Name),
+                SettingValueIdentifier.User(identifier.Key ?? throw new ArgumentNullException()));
+        }
+
+        return ValueTask.FromResult(ImmutableDictionary<string, SettingValue>.Empty);
     }
 }

@@ -1,7 +1,6 @@
+using System;
 using System.Collections.Generic;
-using System.Text.Json;
 using System.Threading.Tasks;
-using Allegory.Axiom.DependencyInjection;
 using Microsoft.Extensions.Configuration;
 using Shouldly;
 using Xunit;
@@ -144,6 +143,37 @@ public class ConfigurationSettingValueContributorTests
         var result2 = await Contributor.FindAsync(definition);
 
         result1.ShouldBeSameAs(result2); // Same SettingValue instance
+    }
+
+    [Fact]
+    public async Task ShouldReturnValueWithIdentifier()
+    {
+        var definition = new SettingDefinition("SimpleSetting");
+
+        var result = await Contributor.FindAsync(definition, SettingValueIdentifier.User("user-123"));
+
+        result.ShouldNotBeNull();
+        result.Get<string>().ShouldBe("simple-value");
+    }
+
+    [Fact]
+    public async Task ShouldReturnValuesForMultipleSettingsWithIdentifier()
+    {
+        var definitions = new[]
+        {
+            new SettingDefinition("SimpleSetting"),
+            new SettingDefinition("IntSetting"),
+            new SettingDefinition("NonExistent")
+        };
+
+        var result = await Contributor.FindAsync(
+            definitions,
+            SettingValueIdentifier.Tenant(Guid.NewGuid()));
+
+        result.Count.ShouldBe(2);
+        result["SimpleSetting"].Get<string>().ShouldBe("simple-value");
+        result["IntSetting"].Get<int>().ShouldBe(42);
+        result.ShouldNotContainKey("NonExistent");
     }
 }
 

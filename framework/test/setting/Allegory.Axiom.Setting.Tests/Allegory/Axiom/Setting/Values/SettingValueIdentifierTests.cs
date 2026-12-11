@@ -1,3 +1,4 @@
+using System;
 using Shouldly;
 using Xunit;
 
@@ -43,5 +44,44 @@ public class SettingValueIdentifierTests
 
         id1.ShouldNotBe(id2);
         (id1 != id2).ShouldBeTrue();
+    }
+
+    [Fact]
+    public void ShouldCreateGlobalIdentifier()
+    {
+        var identifier = SettingValueIdentifier.Global;
+
+        identifier.Name.ShouldBe(ISettingValueContributor.Global);
+        identifier.Key.ShouldBeNull();
+    }
+
+    [Fact]
+    public void ShouldCreateTenantIdentifier()
+    {
+        var tenantId = Guid.Parse("11111111-2222-3333-4444-555555555555");
+
+        var identifier = SettingValueIdentifier.Tenant(tenantId);
+
+        identifier.Name.ShouldBe(ISettingValueContributor.Tenant);
+        identifier.Key.ShouldBe("11111111-2222-3333-4444-555555555555");
+        identifier.ShouldBe(new SettingValueIdentifier(ISettingValueContributor.Tenant, tenantId.ToString("D")));
+    }
+
+    [Fact]
+    public void ShouldCreateHostSideTenantIdentifier()
+    {
+        var identifier = SettingValueIdentifier.Tenant(null);
+
+        identifier.Name.ShouldBe(ISettingValueContributor.Tenant);
+        identifier.Key.ShouldBeNull();
+    }
+
+    [Fact]
+    public void ShouldCreateUserIdentifier()
+    {
+        var identifier = SettingValueIdentifier.User("user-123");
+
+        identifier.Name.ShouldBe(ISettingValueContributor.User);
+        identifier.Key.ShouldBe("user-123");
     }
 }

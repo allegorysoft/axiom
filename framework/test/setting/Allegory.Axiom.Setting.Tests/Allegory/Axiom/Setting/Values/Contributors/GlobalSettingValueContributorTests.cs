@@ -1,3 +1,4 @@
+using System;
 using System.Threading.Tasks;
 using Shouldly;
 using Xunit;
@@ -82,5 +83,44 @@ public class GlobalSettingValueContributorTests
         var result = await Contributor.FindAsync(definition);
 
         result.ShouldBeNull();
+    }
+
+    [Fact]
+    public async Task ShouldReturnValueWithIdentifier()
+    {
+        var definition = new SettingDefinition("TestSetting");
+
+        await Store.SetAsync(
+            "TestSetting",
+            SettingValueIdentifier.Global,
+            SettingValue.Create("global-value"));
+
+        var result = await Contributor.FindAsync(definition, SettingValueIdentifier.User("user-123"));
+
+        result.ShouldNotBeNull();
+        result!.Get<string>().ShouldBe("global-value");
+    }
+
+    [Fact]
+    public async Task ShouldReturnValuesForMultipleSettingsWithIdentifier()
+    {
+        var definitions = new[]
+        {
+            new SettingDefinition("Setting1"),
+            new SettingDefinition("Setting2"),
+            new SettingDefinition("Setting3")
+        };
+
+        await Store.SetAsync("Setting1", SettingValueIdentifier.Global, SettingValue.Create("value1"));
+        await Store.SetAsync("Setting3", SettingValueIdentifier.Global, SettingValue.Create("value3"));
+
+        var result = await Contributor.FindAsync(
+            definitions,
+            SettingValueIdentifier.Tenant(Guid.NewGuid()));
+
+        result.Count.ShouldBe(2);
+        result["Setting1"]!.Get<string>().ShouldBe("value1");
+        result["Setting3"]!.Get<string>().ShouldBe("value3");
+        result.ShouldNotContainKey("Setting2");
     }
 }

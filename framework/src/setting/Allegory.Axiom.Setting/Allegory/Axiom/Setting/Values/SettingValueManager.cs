@@ -103,6 +103,82 @@ public class SettingValueManager : ISettingValueManager, ISingletonService
         return result.ToImmutable();
     }
 
+    public virtual async ValueTask<SettingValue?> FindAsync(
+        string name,
+        SettingValueIdentifier identifier)
+    {
+        var definition = await SettingDefinitionStore.GetAsync(name);
+        return await FindAsync(definition, identifier);
+    }
+
+    public virtual async ValueTask<SettingValue?> FindAsync(
+        SettingDefinition definition,
+        SettingValueIdentifier identifier)
+    {
+        foreach (var contributor in Contributors.SkipWhile(c => c.Name != identifier.Name))
+        {
+            if (!IsContributorAllowed(definition, contributor.Name))
+            {
+                continue;
+            }
+
+            var result = await contributor.FindAsync(definition, identifier);
+
+            if (result is null)
+            {
+                continue;
+            }
+
+            return definition.IsEncrypted && contributor.IsEncrypted
+                ? new SettingValue(DecryptSettingValue(result))
+                : result;
+        }
+
+        return null;
+    }
+
+    public virtual async ValueTask<ImmutableDictionary<string, SettingValue?>> FindAsync(
+        IEnumerable<string> names,
+        SettingValueIdentifier identifier)
+    {
+        var definitions = await SettingDefinitionStore.GetListAsync();
+        return await FindAsync(definitions.Where(d => names.Contains(d.Name)), identifier);
+    }
+
+    public virtual async ValueTask<ImmutableDictionary<string, SettingValue?>> FindAsync(
+        IEnumerable<SettingDefinition> definitions,
+        SettingValueIdentifier identifier)
+    {
+        var remaining = definitions.ToList();
+        var result = ImmutableDictionary.CreateBuilder<string, SettingValue?>();
+        result.AddRange(remaining.Select(x => new KeyValuePair<string, SettingValue?>(x.Name, null)));
+
+        foreach (var contributor in Contributors.SkipWhile(c => c.Name != identifier.Name))
+        {
+            var items = remaining.Where(d => IsContributorAllowed(d, contributor.Name)).ToArray();
+
+            if (items.Length == 0)
+            {
+                continue;
+            }
+
+            var contributorResult = await contributor.FindAsync(items, identifier);
+
+            foreach (var (definitionName, value) in contributorResult)
+            {
+                var definition = items.Single(d => d.Name == definitionName);
+
+                result[definitionName] = definition.IsEncrypted && contributor.IsEncrypted
+                    ? new SettingValue(DecryptSettingValue(value))
+                    : value;
+
+                remaining.Remove(definition);
+            }
+        }
+
+        return result.ToImmutable();
+    }
+
     public virtual async Task SetAsync<T>(
         string name,
         SettingValueIdentifier identifier,
@@ -170,7 +246,7 @@ public class SettingValueManager : ISettingValueManager, ISingletonService
                 continue;
             }
 
-            var result = await contributor.FindAsync(definition);
+            var result = await contributor.FindAsync(definition, identifier);
 
             if (result is null)
             {
