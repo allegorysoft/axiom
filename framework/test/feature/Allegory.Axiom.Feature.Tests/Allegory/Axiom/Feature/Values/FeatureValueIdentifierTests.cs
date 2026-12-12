@@ -1,3 +1,4 @@
+using System;
 using Shouldly;
 using Xunit;
 
@@ -43,5 +44,40 @@ public class FeatureValueIdentifierTests
 
         id1.ShouldNotBe(id2);
         (id1 != id2).ShouldBeTrue();
+    }
+
+    [Fact]
+    public void ShouldCreateTenantIdentifier()
+    {
+        var tenantId = Guid.Parse("11111111-2222-3333-4444-555555555555");
+
+        var identifier = FeatureValueIdentifier.Tenant(tenantId);
+
+        identifier.Name.ShouldBe(IFeatureValueContributor.Tenant);
+        identifier.Key.ShouldBe("11111111-2222-3333-4444-555555555555");
+        identifier.ShouldBe(new FeatureValueIdentifier(IFeatureValueContributor.Tenant, tenantId.ToString("D")));
+        identifier.IsHostSide.ShouldBeFalse();
+    }
+
+    [Fact]
+    public void ShouldCreateHostSideTenantIdentifier()
+    {
+        var identifier = FeatureValueIdentifier.Tenant(null);
+
+        identifier.Name.ShouldBe(IFeatureValueContributor.Tenant);
+        identifier.Key.ShouldBeNull();
+        identifier.IsHostSide.ShouldBeTrue();
+    }
+
+    [Fact]
+    public void ShouldCreateFeatureSetIdentifier()
+    {
+        var featureSetId = Guid.Parse("11111111-2222-3333-4444-555555555555");
+
+        var identifier = FeatureValueIdentifier.FeatureSet(featureSetId);
+
+        identifier.Name.ShouldBe(IFeatureValueContributor.FeatureSet);
+        identifier.Key.ShouldBe("11111111-2222-3333-4444-555555555555");
+        identifier.IsHostSide.ShouldBeFalse();
     }
 }

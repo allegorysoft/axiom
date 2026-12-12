@@ -99,7 +99,7 @@ public class TenantSettingValueContributorTests : SharedIntegrationTest
     }
 
     [Fact]
-    public async Task ShouldReturnValueWithIdentifier()
+    public async Task ShouldReturnValueForSpecifiedIdentifier()
     {
         var definition = new SettingDefinition("TestSetting");
         var tenant1 = new TenantContext(Guid.NewGuid(), "tenant1", "Tenant 1");

@@ -89,7 +89,7 @@ file class ThirdContributor : NullSettingValueContributorBase
     public override string Name => "Third";
 }
 
-file abstract class NullSettingValueContributorBase : ISettingValueContributor
+abstract file class NullSettingValueContributorBase : ISettingValueContributor
 {
     public abstract string Name { get; }
 

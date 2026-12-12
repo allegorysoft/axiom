@@ -279,7 +279,7 @@ public class SettingValueManagerTests(
         result[TestContributor.Encrypted]!.Get<string>().ShouldBe(content);
         result[TestContributor.Default]!.Get<string>().ShouldBe("default-value");
     }
-    
+
     // FindAsync (Single) (identifier)
 
     [Fact]
@@ -364,6 +364,8 @@ public class SettingValueManagerTests(
         result.ShouldNotBeNull();
         result.Get<string>().ShouldBe("global-value"); // Tenant is ambiguous for a user identifier
     }
+
+    // FindAsync (IEnumerable) (identifier)
 
     [Fact]
     public async Task ShouldReturnValuesWithIdentifier()
