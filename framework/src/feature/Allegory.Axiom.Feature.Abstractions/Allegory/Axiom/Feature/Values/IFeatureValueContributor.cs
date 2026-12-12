@@ -6,7 +6,6 @@ namespace Allegory.Axiom.Feature;
 
 public interface IFeatureValueContributor
 {
-    const string Configuration = "C";
     const string FeatureSet = "F";
     const string Tenant = "T";
 

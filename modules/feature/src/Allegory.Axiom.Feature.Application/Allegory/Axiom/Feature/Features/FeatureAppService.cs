@@ -18,7 +18,7 @@ public class FeatureAppService(
 
         var definitions = await DefinitionStore.GetListAsync();
 
-        var result = await ValueManager.FindAsync(definitions);
+        var result = await ValueManager.FindAsync(definitions, identifier);
 
         return new FeatureOutputDto(
             result
