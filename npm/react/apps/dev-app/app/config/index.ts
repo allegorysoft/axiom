@@ -7,7 +7,6 @@ import { configureShared } from '@axiomframework/react-shared';
 import { configureOAuth } from '@axiomframework/react-oauth';
 import {
   configureTheme,
-  initPreferencesSync,
   provideNavItems,
 } from '@axiomframework/react-theme/components';
 import { configureAccount } from '@axiomframework/react-account/config';
@@ -26,8 +25,5 @@ export function configureApplication() {
   configureOAuth({ skipDiscovery: true });
   configureTheme();
   configureAccount();
-
-  initPreferencesSync();
-
   provideNavItems();
 }
