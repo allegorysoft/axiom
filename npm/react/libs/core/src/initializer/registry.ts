@@ -1,4 +1,4 @@
-import type { ApplicationInitializer } from '../models/application';
+import type { ApplicationInitializer } from './initializer';
 
 const registry = new Set<ApplicationInitializer>();
 

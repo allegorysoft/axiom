@@ -20,7 +20,3 @@ export class InitializerError extends Error {
     this.initializer = initializer;
   }
 }
-
-export type AxiomApplicationOptions = {
-  initializers?: ApplicationInitializer[];
-};

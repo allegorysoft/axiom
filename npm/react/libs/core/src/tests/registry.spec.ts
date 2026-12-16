@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { ApplicationInitializer } from '../models/application';
+import type { ApplicationInitializer } from '../initializer/initializer';
 import {
   clearInitializers,
   getInitializers,

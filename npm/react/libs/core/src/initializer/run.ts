@@ -2,7 +2,7 @@ import {
   type ConfigureFn,
   type ApplicationInitializer,
   InitializerError,
-} from '../models/application';
+} from './initializer';
 import { getPlatform } from '../utils/platform-utils';
 
 type TaskSelector = (
