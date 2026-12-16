@@ -9,7 +9,7 @@
   "engines": {
     "node": ">= 24"
   },
-  "packageManager": "pnpm@12.18.0",
+  "packageManager": "pnpm@12.29.0",
   "scripts": {
     "dev": "nx dev",
     "build": "nx build",
@@ -19,6 +19,12 @@
     "json-server": "json-server ./api/db.json"
   },
   "devDependencies": {
+    "@microsoft/kiota-abstractions": "catalog:",
+    "@microsoft/kiota-http-fetchlibrary": "catalog:",
+    "@microsoft/kiota-serialization-form": "catalog:",
+    "@microsoft/kiota-serialization-json": "catalog:",
+    "@microsoft/kiota-serialization-multipart": "catalog:",
+    "@microsoft/kiota-serialization-text": "catalog:",
     "@nx/js": "catalog:",
     "@nx/react": "catalog:",
     "@nx/vite": "catalog:",
@@ -29,28 +35,22 @@
     "@swc/core": "~1.15.0",
     "@swc/helpers": "~0.5.0",
     "@tailwindcss/vite": "catalog:",
+    "@testing-library/jest-dom": "catalog:",
+    "@testing-library/react": "catalog:",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
+    "@typescript/native": "catalog:",
     "@vitejs/plugin-react": "catalog:",
+    "jsdom": "catalog:",
     "json-server": "catalog:",
     "nx": "catalog:",
     "prettier": "catalog:",
     "tslib": "catalog:",
     "typescript": "catalog:",
-    "@typescript/native": "catalog:",
-    "vite": "catalog:",
     "unplugin-dts": "catalog:",
+    "vite": "catalog:",
     "vite-plugin-static-copy": "catalog:",
-    "vitest": "catalog:",
-    "@testing-library/react": "catalog:",
-    "@testing-library/jest-dom": "catalog:",
-    "jsdom": "catalog:",
-    "@microsoft/kiota-abstractions": "catalog:",
-    "@microsoft/kiota-http-fetchlibrary": "catalog:",
-    "@microsoft/kiota-serialization-form": "catalog:",
-    "@microsoft/kiota-serialization-json": "catalog:",
-    "@microsoft/kiota-serialization-multipart": "catalog:",
-    "@microsoft/kiota-serialization-text": "catalog:"
+    "vitest": "catalog:"
   }
 }
