@@ -5,14 +5,14 @@ using Allegory.Axiom.Validation;
 
 namespace Allegory.Axiom.Feature;
 
-public sealed class FeatureInputDto
+public sealed class FeatureValueInputDto
 {
     public required FeatureValueIdentifier Identifier { get; init; }
 
-    public required List<FeatureInputValueDto> Features { get; init; } = [];
+    public required List<FeatureValueInputItemDto> Features { get; init; } = [];
 }
 
-public sealed class FeatureInputValueDto
+public sealed class FeatureValueInputItemDto
 {
     [MaxLength(FeatureDefinitionRecord.MaxNameLength)]
     public required string Name { get; init; }

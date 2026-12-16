@@ -48,10 +48,10 @@ public class FeatureValueStoreTests(
         await Store.SetAsync(name, FeatureValueIdentifier.Tenant(null), FeatureValue.Create("Host"));
         await Store.SetAsync(name, tenantIdentifier, FeatureValue.Create("Tenant"));
 
-        var globalResult = await Store.FindAsync(name, FeatureValueIdentifier.Tenant(null));
+        var hostResult = await Store.FindAsync(name, FeatureValueIdentifier.Tenant(null));
         var tenantResult = await Store.FindAsync(name, tenantIdentifier);
 
-        globalResult!.Get<string>().ShouldBe("Host");
+        hostResult!.Get<string>().ShouldBe("Host");
         tenantResult!.Get<string>().ShouldBe("Tenant");
     }
 

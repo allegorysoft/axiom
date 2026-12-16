@@ -13,5 +13,5 @@ public class FeatureSetController : FeatureControllerBase
         Task.CompletedTask;
 
     [HttpPatch]
-    public virtual Task SetAsync(FeatureInputDto input) => Task.CompletedTask;
+    public virtual Task SetAsync(FeatureValueInputDto input) => Task.CompletedTask;
 }

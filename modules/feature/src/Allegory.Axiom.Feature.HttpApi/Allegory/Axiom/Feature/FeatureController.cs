@@ -6,14 +6,14 @@ namespace Allegory.Axiom.Feature;
 
 [Tags("Features")]
 [Route("api/feature-management/features")]
-public class FeatureController(FeatureAppService appService) : FeatureControllerBase
+public class FeatureController(FeatureValueAppService appService) : FeatureControllerBase
 {
-    protected FeatureAppService AppService { get; } = appService;
+    protected FeatureValueAppService AppService { get; } = appService;
 
     [HttpGet("{name}/{key?}")]
-    public virtual ValueTask<FeatureOutputDto> GetAsync([FromRoute] FeatureValueIdentifier identifier) =>
-        AppService.GetAsync(identifier);
+    public virtual ValueTask<FeatureValueOutputDto> GetAsync(string name, string? key = null) =>
+        AppService.GetAsync(new FeatureValueIdentifier(name, key));
 
     [HttpPatch]
-    public virtual Task SetAsync(FeatureInputDto input) => AppService.SetAsync(input);
+    public virtual Task SetAsync(FeatureValueInputDto input) => AppService.SetAsync(input);
 }
