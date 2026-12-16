@@ -7,8 +7,6 @@ namespace Allegory.Axiom.Feature;
 
 public sealed class FeatureValueInputDto
 {
-    public required FeatureValueIdentifier Identifier { get; init; }
-
     public required List<FeatureValueInputItemDto> Features { get; init; } = [];
 }
 
@@ -18,5 +16,5 @@ public sealed class FeatureValueInputItemDto
     public required string Name { get; init; }
 
     [DynamicMaxLength<FeatureValueRecord>(nameof(FeatureValueRecord.MaxValueLength))]
-    public JsonElement Value { get; init; }
+    public JsonElement? Value { get; init; }
 }
