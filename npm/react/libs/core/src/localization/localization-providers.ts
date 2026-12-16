@@ -15,7 +15,7 @@ function remoteLocalizationProvider(
 ): Provider<Translations> {
   return {
     provide() {
-      //TODO: Update response return object with CultureInfo
+      //TODO: Use generated proxy for remote localization request
       const client = getApiClient();
       const query = { culture: options.cultureName };
       return client

@@ -4,7 +4,7 @@ import {
   type ConfigureFn,
   type ApplicationInitializer,
   InitializerError,
-} from '../models/application';
+} from '../initializer/initializer';
 import { getPlatform } from '../utils/platform-utils';
 import { runInitializers } from '../initializer/run';
 

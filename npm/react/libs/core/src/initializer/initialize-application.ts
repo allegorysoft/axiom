@@ -1,7 +1,11 @@
-import type { AxiomApplicationOptions } from '../models/application';
+import type { ApplicationInitializer } from './initializer';
 import { isDevMode } from '../utils/is-dev-mode';
 import { getInitializers } from './registry';
 import { runInitializers } from './run';
+
+type AxiomApplicationOptions = {
+  initializers?: ApplicationInitializer[];
+};
 
 export async function initializeApplication(
   options?: AxiomApplicationOptions,

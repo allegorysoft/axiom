@@ -1,4 +1,4 @@
-import type { Platform } from '../models/application';
+import type { Platform } from '../initializer/initializer';
 
 export function isPlatformServer(): boolean {
   return getPlatform() === 'server';
