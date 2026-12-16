@@ -4,7 +4,6 @@ using Allegory.Axiom.DependencyInjection;
 
 namespace Allegory.Axiom.Feature;
 
-//[Authorize]
 public class FeatureValueAppService(
     IFeatureDefinitionStore definitionStore,
     IFeatureValueStore valueStore,
@@ -32,7 +31,7 @@ public class FeatureValueAppService(
     {
         await CheckAuthorizationAsync(identifier);
 
-        foreach (var feature in input.Features)
+        foreach (var feature in input.Values)
         {
             if (feature.Value is null)
             {

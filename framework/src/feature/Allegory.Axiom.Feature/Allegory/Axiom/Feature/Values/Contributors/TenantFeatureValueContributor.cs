@@ -13,6 +13,7 @@ public class TenantFeatureValueContributor(
     IFeatureValueContributor
 {
     public string Name => IFeatureValueContributor.Tenant;
+
     protected IFeatureValueStore Store { get; } = store;
     protected ITenantContextAccessor TenantContextAccessor { get; } = tenantContextAccessor;
 

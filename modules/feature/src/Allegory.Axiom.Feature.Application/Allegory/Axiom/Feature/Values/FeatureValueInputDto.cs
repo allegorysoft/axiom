@@ -7,7 +7,7 @@ namespace Allegory.Axiom.Feature;
 
 public sealed class FeatureValueInputDto
 {
-    public required List<FeatureValueInputItemDto> Features { get; init; } = [];
+    public required List<FeatureValueInputItemDto> Values { get; init; } = [];
 }
 
 public sealed class FeatureValueInputItemDto

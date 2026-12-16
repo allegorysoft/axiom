@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace Allegory.Axiom.Feature;
 
 [Tags("Feature Sets")]
-[Route("api/feature-management/feature-sets")]
+[Route("api/feature-management/sets")]
 public class FeatureSetController : FeatureControllerBase
 {
     [HttpGet("{name}/{key?}")]
