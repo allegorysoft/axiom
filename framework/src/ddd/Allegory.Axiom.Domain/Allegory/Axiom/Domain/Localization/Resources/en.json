@@ -1,5 +1,6 @@
 {
   "Axiom.Domain:EntityNotFound" : "The specified entity was not found.",
   "Axiom.Domain:EntityNotFoundByIdentifier" : "The specified entity with identifier '{identifier}' was not found.",
-  "Axiom.Domain:ConcurrencyConflict": "The operation could not be completed because the entity was modified or deleted by another operation."
+  "Axiom.Domain:ConcurrencyConflict": "The operation could not be completed because the entity was modified or deleted by another operation.",
+  "InvalidMaxResultCount": "MaxResultCount must be between 1 and {0}."
 }

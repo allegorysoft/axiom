@@ -11,4 +11,12 @@ public static class FeaturePermissions
         public const string Manage = Prefix + ".Manage";
         public const string ManageHost = Group + ".ManageHost";
     }
+
+    public static class Set
+    {
+        public const string Default = Group + ".Set";
+        public const string Create = Default + ".Create";
+        public const string Update = Default + ".Update";
+        public const string Delete = Default + ".Delete";
+    }
 }

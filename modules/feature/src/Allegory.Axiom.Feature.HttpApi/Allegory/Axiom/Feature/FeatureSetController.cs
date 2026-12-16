@@ -1,17 +1,51 @@
+using System;
 using System.Threading.Tasks;
+using Allegory.Axiom.Application;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Allegory.Axiom.Feature;
 
 [Tags("Feature Sets")]
-[Route("api/feature-management/sets")]
-public class FeatureSetController : FeatureControllerBase
+[Route(Route)]
+//[Authorize(FeaturePermissions.Set.Default)]
+public class FeatureSetController(FeatureSetAppService appService) : FeatureControllerBase
 {
-    [HttpGet("{name}/{key?}")]
-    public virtual Task GetAsync([FromRoute] FeatureValueIdentifier identifier) =>
-        Task.CompletedTask;
+    protected const string Route = "api/feature-management/sets";
 
-    [HttpPatch]
-    public virtual Task SetAsync(FeatureValueInputDto input) => Task.CompletedTask;
+    protected FeatureSetAppService AppService { get; } = appService;
+
+    [HttpGet]
+    public virtual Task<PagedResultDto<FeatureSetDto>> GetListAsync([FromQuery] PagedRequestDto input)
+    {
+        return AppService.GetListAsync(input);
+    }
+
+    [HttpGet("{id:guid}")]
+    public virtual Task<FeatureSetDto> GetAsync(Guid id)
+    {
+        return AppService.GetAsync(id);
+    }
+
+    [HttpPost]
+    public virtual async Task<Created<Guid>> CreateAsync(FeatureSetCreateUpdateDto input)
+    {
+        var id = await AppService.CreateAsync(input);
+        return TypedResults.Created($"/{Route}/{id}", id);
+    }
+
+    [HttpPut("{id:guid}")]
+    public virtual async Task<NoContent> UpdateAsync(Guid id, FeatureSetCreateUpdateDto input)
+    {
+        await AppService.UpdateAsync(id, input);
+        return TypedResults.NoContent();
+    }
+
+    [HttpDelete("{id:guid}")]
+    public virtual async Task<NoContent> DeleteAsync(Guid id)
+    {
+        await AppService.DeleteAsync(id);
+        return TypedResults.NoContent();
+    }
 }

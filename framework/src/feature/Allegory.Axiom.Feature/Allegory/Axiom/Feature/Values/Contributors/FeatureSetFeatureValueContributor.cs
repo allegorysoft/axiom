@@ -8,59 +8,63 @@ using Allegory.Axiom.MultiTenancy;
 namespace Allegory.Axiom.Feature;
 
 public class FeatureSetFeatureValueContributor(
-    IFeatureValueStore store,
-    ITenantContextAccessor tenantContextAccessor) :
+    IFeatureValueStore featureValueStore,
+    ITenantContextAccessor tenantContextAccessor,
+    IFeatureSetStore featureSetStore,
+    TimeProvider timeProvider) :
     IFeatureValueContributor
 {
     public string Name => IFeatureValueContributor.FeatureSet;
 
-    protected IFeatureValueStore Store { get; } = store;
+    protected IFeatureValueStore FeatureValueStore { get; } = featureValueStore;
     protected ITenantContextAccessor TenantContextAccessor { get; } = tenantContextAccessor;
+    protected IFeatureSetStore FeatureSetStore { get; } = featureSetStore;
+    protected TimeProvider TimeProvider { get; } = timeProvider;
 
     public virtual async ValueTask<FeatureValue?> FindAsync(FeatureDefinition definition)
     {
-        var key = await GetKeyAsync(definition);
+        var featureSetId = await GetKeyAsync(TenantContextAccessor.Current?.Id);
 
-        if (!key.HasValue)
+        if (!featureSetId.HasValue)
         {
             return null;
         }
 
-        return await Store.FindAsync(
+        return await FeatureValueStore.FindAsync(
             definition.Name,
-            FeatureValueIdentifier.FeatureSet(key.Value));
+            FeatureValueIdentifier.FeatureSet(featureSetId.Value));
     }
 
     public virtual async ValueTask<ImmutableDictionary<string, FeatureValue>> FindAsync(
         IReadOnlyCollection<FeatureDefinition> definitions)
     {
-        var key = await GetKeyAsync(definitions);
+        var featureSetId = await GetKeyAsync(TenantContextAccessor.Current?.Id);
 
-        if (!key.HasValue)
+        if (!featureSetId.HasValue)
         {
             return ImmutableDictionary<string, FeatureValue>.Empty;
         }
 
-        return await Store.FindAsync(
+        return await FeatureValueStore.FindAsync(
             definitions.Select(x => x.Name),
-            FeatureValueIdentifier.FeatureSet(key.Value));
-    }
-
-    protected virtual ValueTask<Guid?> GetKeyAsync(params IReadOnlyCollection<FeatureDefinition> definition)
-    {
-        var tenant = TenantContextAccessor.Current?.Id;
-        // var key = FeatureSetValueStore.Find(tenant); return key;
-        return ValueTask.FromResult(TenantContextAccessor.Current?.Id);
+            FeatureValueIdentifier.FeatureSet(featureSetId.Value));
     }
 
     public virtual async ValueTask<FeatureValue?> FindAsync(
         FeatureDefinition definition,
         FeatureValueIdentifier identifier)
     {
-        if (identifier.Name == IFeatureValueContributor.Tenant)
+        if (identifier.Name == IFeatureValueContributor.Tenant &&
+            Guid.TryParse(identifier.Key, out var tenantId))
         {
-            // find feature set id
-            // return
+            var featureSetId = await GetKeyAsync(tenantId);
+
+            if (featureSetId.HasValue)
+            {
+                return await FeatureValueStore.FindAsync(
+                    definition.Name,
+                    FeatureValueIdentifier.FeatureSet(featureSetId.Value));
+            }
         }
 
         return null;
@@ -70,12 +74,41 @@ public class FeatureSetFeatureValueContributor(
         IReadOnlyCollection<FeatureDefinition> definitions,
         FeatureValueIdentifier identifier)
     {
-        if (identifier.Name == IFeatureValueContributor.Tenant)
+        if (identifier.Name == IFeatureValueContributor.Tenant &&
+            Guid.TryParse(identifier.Key, out var tenantId))
         {
-            // find feature set id
-            // return
+            var featureSetId = await GetKeyAsync(tenantId);
+
+            if (featureSetId.HasValue)
+            {
+                return await FeatureValueStore.FindAsync(
+                    definitions.Select(x => x.Name),
+                    FeatureValueIdentifier.FeatureSet(featureSetId.Value));
+            }
         }
 
         return ImmutableDictionary<string, FeatureValue>.Empty;
+    }
+
+    protected virtual async ValueTask<Guid?> GetKeyAsync(Guid? tenantId)
+    {
+        if (!tenantId.HasValue)
+        {
+            return null;
+        }
+
+        var assignment = await FeatureSetStore.FindAssignmentAsync(tenantId.Value);
+        if (assignment == null)
+        {
+            return null;
+        }
+
+        var date = TimeProvider.GetUtcNow().UtcDateTime;
+        if (assignment.Start > date || assignment.End <= date)
+        {
+            return null;
+        }
+
+        return assignment.FeatureSetId;
     }
 }
