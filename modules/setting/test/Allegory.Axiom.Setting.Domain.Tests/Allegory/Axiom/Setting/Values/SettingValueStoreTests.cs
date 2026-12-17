@@ -7,9 +7,7 @@ using Xunit;
 
 namespace Allegory.Axiom.Setting;
 
-public class SettingValueStoreTests(
-    IntegrationTestFixture fixture) : 
-    SharedIntegrationTest(fixture)
+public class SettingValueStoreTests(IntegrationTestFixture fixture) : SharedIntegrationTest(fixture)
 {
     protected HybridCache HybridCache => Fixture.Service<HybridCache>();
     protected ISettingValueStore Store => Fixture.Service<ISettingValueStore>();
@@ -30,7 +28,8 @@ public class SettingValueStoreTests(
     {
         const string name = "TestSettingValueStore_ReturnValue";
 
-        await Store.SetAsync(name, SettingValueIdentifier.Global, SettingValue.Create("TestValue"));
+        await Fixture.RunInUnitOfWorkAsync(_ =>
+            Store.SetAsync(name, SettingValueIdentifier.Global, SettingValue.Create("TestValue")));
 
         var result = await Store.FindAsync(name, SettingValueIdentifier.Global);
 
@@ -45,8 +44,11 @@ public class SettingValueStoreTests(
 
         var tenantIdentifier = SettingValueIdentifier.Tenant(Guid.NewGuid());
 
-        await Store.SetAsync(name, SettingValueIdentifier.Global, SettingValue.Create("Global"));
-        await Store.SetAsync(name, tenantIdentifier, SettingValue.Create("Tenant"));
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
+        {
+            await Store.SetAsync(name, SettingValueIdentifier.Global, SettingValue.Create("Global"));
+            await Store.SetAsync(name, tenantIdentifier, SettingValue.Create("Tenant"));
+        });
 
         var globalResult = await Store.FindAsync(name, SettingValueIdentifier.Global);
         var tenantResult = await Store.FindAsync(name, tenantIdentifier);
@@ -62,8 +64,11 @@ public class SettingValueStoreTests(
         const string name2 = "TestSettingValueStore_Multiple2";
         const string name3 = "TestSettingValueStore_Multiple3";
 
-        await Store.SetAsync(name1, SettingValueIdentifier.Global, SettingValue.Create("Value1"));
-        await Store.SetAsync(name2, SettingValueIdentifier.Global, SettingValue.Create("Value2"));
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
+        {
+            await Store.SetAsync(name1, SettingValueIdentifier.Global, SettingValue.Create("Value1"));
+            await Store.SetAsync(name2, SettingValueIdentifier.Global, SettingValue.Create("Value2"));
+        });
 
         var result = await Store.FindAsync(
             [name1, name2, name3],
@@ -89,7 +94,10 @@ public class SettingValueStoreTests(
 
         cache.ShouldBeNull();
 
-        await Store.SetAsync(name, SettingValueIdentifier.Global, SettingValue.Create(1));
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
+        {
+            await Store.SetAsync(name, SettingValueIdentifier.Global, SettingValue.Create(1));
+        });
         await Store.FindAsync(name, SettingValueIdentifier.Global);
 
         cache = await HybridCache.GetOrCreateAsync(
@@ -126,7 +134,8 @@ public class SettingValueStoreTests(
     {
         const string name = "TestSettingValueStore_SameInstance";
 
-        await Store.SetAsync(name, SettingValueIdentifier.Global, SettingValue.Create(1));
+        await Fixture.RunInUnitOfWorkAsync(_ =>
+            Store.SetAsync(name, SettingValueIdentifier.Global, SettingValue.Create(1)));
 
         var result1 = await Store.FindAsync(name, SettingValueIdentifier.Global);
         var result2 = await Store.FindAsync(name, SettingValueIdentifier.Global);
@@ -139,12 +148,14 @@ public class SettingValueStoreTests(
     {
         const string name = "TestSettingValueStore_Upsert";
 
-        await Store.SetAsync(name, SettingValueIdentifier.Global, SettingValue.Create(1));
+        await Fixture.RunInUnitOfWorkAsync(_ =>
+            Store.SetAsync(name, SettingValueIdentifier.Global, SettingValue.Create(1)));
         var result = await Store.FindAsync(name, SettingValueIdentifier.Global);
         result.ShouldNotBeNull();
         result.Get<int>().ShouldBe(1);
 
-        await Store.SetAsync(name, SettingValueIdentifier.Global, SettingValue.Create(2));
+        await Fixture.RunInUnitOfWorkAsync(_ =>
+            Store.SetAsync(name, SettingValueIdentifier.Global, SettingValue.Create(2)));
         result = await Store.FindAsync(name, SettingValueIdentifier.Global);
         result.ShouldNotBeNull();
         result.Get<int>().ShouldBe(2);
@@ -155,8 +166,11 @@ public class SettingValueStoreTests(
     {
         const string name = "TestSettingValueStore_Remove";
 
-        await Store.SetAsync(name, SettingValueIdentifier.Global, SettingValue.Create(1));
-        await Store.RemoveAsync(name, SettingValueIdentifier.Global);
+        await Fixture.RunInUnitOfWorkAsync(_ =>
+            Store.SetAsync(name, SettingValueIdentifier.Global, SettingValue.Create(1)));
+
+        await Fixture.RunInUnitOfWorkAsync(_ =>
+            Store.RemoveAsync(name, SettingValueIdentifier.Global));
 
         var result = await Store.FindAsync(name, SettingValueIdentifier.Global);
 

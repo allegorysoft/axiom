@@ -118,7 +118,6 @@ public class SettingValueStore(
 
     public virtual async Task SetAsync(string name, SettingValueIdentifier identifier, SettingValue value)
     {
-        await using var uow = UnitOfWorkManager.Begin();
         var entity = await Repository.FindAsync(e => e.Name == name && e.Identifier == identifier);
 
         if (entity is null)
@@ -130,20 +129,15 @@ public class SettingValueStore(
         {
             entity.SetValue(value.Value.GetRawText());
         }
-
-        await uow.TryCompleteAsync();
     }
 
     public virtual async Task RemoveAsync(string name, SettingValueIdentifier identifier)
     {
-        await using var uow = UnitOfWorkManager.Begin();
         var entity = await Repository.FindAsync(e => e.Name == name && e.Identifier == identifier);
 
         if (entity is not null)
         {
             await Repository.RemoveAsync(entity);
         }
-
-        await uow.TryCompleteAsync();
     }
 }
