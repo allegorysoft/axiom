@@ -5,6 +5,22 @@ import react from '@vitejs/plugin-react';
 import dts from 'unplugin-dts/vite';
 import { viteStaticCopy } from 'vite-plugin-static-copy';
 
+const declarationOptions = {
+  tsconfigPath: path.join(import.meta.dirname, 'tsconfig.lib.json'),
+  pathsToAliases: false,
+  compilerOptions: {
+    composite: false,
+    paths: {
+      '@axiomframework/react-core': [
+        path.resolve(import.meta.dirname, 'src/index.ts'),
+      ],
+      '@axiomframework/react-core/proxy': [
+        path.resolve(import.meta.dirname, 'proxy/index.ts'),
+      ],
+    },
+  },
+};
+
 export default defineConfig(() => ({
   root: import.meta.dirname,
   resolve: { tsconfigPaths: true },
@@ -15,14 +31,12 @@ export default defineConfig(() => ({
     dts({
       entryRoot: 'src',
       include: 'src/**/*.{js,jsx,ts,tsx}',
-      tsconfigPath: path.join(import.meta.dirname, 'tsconfig.lib.json'),
-      pathsToAliases: false,
+      ...declarationOptions,
     }),
     dts({
       entryRoot: 'proxy',
-      include: 'proxy/**/*.{ts}',
-      tsconfigPath: path.join(import.meta.dirname, 'tsconfig.lib.json'),
-      pathsToAliases: false,
+      include: 'proxy/**/*.ts',
+      ...declarationOptions,
       outDirs: '../../dist/libs/core/proxy',
     }),
   ],
