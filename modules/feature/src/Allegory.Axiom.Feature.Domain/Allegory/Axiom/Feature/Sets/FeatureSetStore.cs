@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using Allegory.Axiom.DependencyInjection;
 using Allegory.Axiom.UnitOfWork;
 using Microsoft.Extensions.Caching.Hybrid;
+using Microsoft.Extensions.Options;
 
 namespace Allegory.Axiom.Feature;
 
@@ -14,7 +15,8 @@ public class FeatureSetStore(
     IFeatureSetAssignmentRecordRepository assignmentRepository,
     HybridCache hybridCache,
     IUnitOfWorkManager unitOfWorkManager,
-    FeatureSetCacheKeyNormalizer cacheKeyNormalizer) :
+    FeatureSetCacheKeyNormalizer cacheKeyNormalizer,
+    IOptions<FeatureOptions> options) :
     IFeatureSetStore, ISingletonService
 {
     protected IFeatureSetRecordRepository FeatureSetRepository { get; } = featureSetRepository;
@@ -22,8 +24,7 @@ public class FeatureSetStore(
     protected HybridCache HybridCache { get; } = hybridCache;
     protected IUnitOfWorkManager UnitOfWorkManager { get; } = unitOfWorkManager;
     protected FeatureSetCacheKeyNormalizer CacheKeyNormalizer { get; } = cacheKeyNormalizer;
-
-    protected HybridCacheEntryOptions ReadCacheOptions { get; } = new() {Expiration = TimeSpan.FromDays(1)};
+    protected HybridCacheEntryOptions? CacheOptions { get; } = options.Value.FeatureValue.CacheOptions;
 
     public virtual async Task<IReadOnlyList<FeatureSet>> GetListAsync()
     {
@@ -43,27 +44,39 @@ public class FeatureSetStore(
         return entity is null ? null : new FeatureSet(entity.Id, entity.Name);
     }
 
-    public virtual async Task AssignAsync(FeatureSetAssignment assignment)
+    public virtual async Task AssignAsync(Guid tenantId, FeatureSetAssignment? assignment)
     {
-        var entity = await AssignmentRepository.FindAsync(e => e.TenantId == assignment.TenantId);
+        var entity = await AssignmentRepository.FindAsync(e => e.TenantId == tenantId);
 
-        if (entity is null)
+        if (assignment == null)
         {
-            entity = new FeatureSetAssignmentRecord
+            if (entity == null)
             {
-                FeatureSetId = assignment.FeatureSetId,
-                TenantId = assignment.TenantId,
-                Start = assignment.Start,
-                End = assignment.End
-            };
+                return;
+            }
 
-            await AssignmentRepository.AddAsync(entity);
+            await AssignmentRepository.RemoveAsync(entity);
         }
         else
         {
-            entity.FeatureSetId = assignment.FeatureSetId;
-            entity.Start = assignment.Start;
-            entity.End = assignment.End;
+            if (entity is null)
+            {
+                entity = new FeatureSetAssignmentRecord
+                {
+                    FeatureSetId = assignment.FeatureSetId,
+                    TenantId = tenantId,
+                    Start = assignment.Start,
+                    End = assignment.End
+                };
+
+                await AssignmentRepository.AddAsync(entity);
+            }
+            else
+            {
+                entity.FeatureSetId = assignment.FeatureSetId;
+                entity.Start = assignment.Start;
+                entity.End = assignment.End;
+            }
         }
     }
 
@@ -83,9 +96,9 @@ public class FeatureSetStore(
 
                 return result is null
                     ? null
-                    : new FeatureSetAssignment(result.FeatureSetId, result.TenantId, result.Start, result.End);
+                    : new FeatureSetAssignment(result.FeatureSetId, result.Start, result.End);
             },
-            options: ReadCacheOptions);
+            options: CacheOptions);
 
         return cache;
     }

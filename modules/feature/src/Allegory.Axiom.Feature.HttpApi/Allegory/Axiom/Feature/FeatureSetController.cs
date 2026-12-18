@@ -48,4 +48,17 @@ public class FeatureSetController(FeatureSetAppService appService) : FeatureCont
         await AppService.DeleteAsync(id);
         return TypedResults.NoContent();
     }
+
+    [HttpPost("assignment/{tenantId:guid}")]
+    public virtual async Task<NoContent> AssignAsync(Guid tenantId, FeatureSetAssignmentDto? input)
+    {
+        await AppService.AssignAsync(tenantId, input);
+        return TypedResults.NoContent();
+    }
+
+    [HttpGet("assignment/{tenantId:guid}")]
+    public virtual ValueTask<FeatureSetAssignmentDto?> AssignAsync(Guid tenantId)
+    {
+        return AppService.FindAssignmentAsync(tenantId);
+    }
 }

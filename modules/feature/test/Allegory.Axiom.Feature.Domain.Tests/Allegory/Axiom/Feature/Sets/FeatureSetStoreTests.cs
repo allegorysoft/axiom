@@ -45,14 +45,13 @@ public class FeatureSetStoreTests(IntegrationTestFixture fixture) : UnitOfWorkIn
         var end = start.AddMonths(6);
 
         await Fixture.RunInUnitOfWorkAsync(
-            _ => Store.AssignAsync(new FeatureSetAssignment(set.Id, tenantId, start, end)),
+            _ => Store.AssignAsync(tenantId, new FeatureSetAssignment(set.Id, start, end)),
             options: UnitOfWorkOptions.RequiresNew);
 
         var assignment = await Store.FindAssignmentAsync(tenantId);
 
         assignment.ShouldNotBeNull();
         assignment.FeatureSetId.ShouldBe(set.Id);
-        assignment.TenantId.ShouldBe(tenantId);
         assignment.Start.ShouldBe(start);
         assignment.End.ShouldBe(end);
     }
@@ -66,13 +65,13 @@ public class FeatureSetStoreTests(IntegrationTestFixture fixture) : UnitOfWorkIn
         var start = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);
 
         await Fixture.RunInUnitOfWorkAsync(
-            _ => Store.AssignAsync(new FeatureSetAssignment(set1.Id, tenantId, start)),
+            _ => Store.AssignAsync(tenantId, new FeatureSetAssignment(set1.Id, start)),
             options: UnitOfWorkOptions.RequiresNew);
 
         (await Store.FindAssignmentAsync(tenantId))!.FeatureSetId.ShouldBe(set1.Id);
 
         await Fixture.RunInUnitOfWorkAsync(
-            _ => Store.AssignAsync(new FeatureSetAssignment(set2.Id, tenantId, start.AddMonths(1))),
+            _ => Store.AssignAsync(tenantId, new FeatureSetAssignment(set2.Id, start.AddMonths(1))),
             options: UnitOfWorkOptions.RequiresNew);
 
         var assignment = await Store.FindAssignmentAsync(tenantId);

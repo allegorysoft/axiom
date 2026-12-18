@@ -31,7 +31,7 @@ public class NullFeatureSetStore(
         return Task.FromResult<FeatureSet?>(null);
     }
 
-    public Task AssignAsync(FeatureSetAssignment assignment)
+    public Task AssignAsync(Guid tenantId, FeatureSetAssignment? assignment)
     {
         Logger.LogError("Feature set store is not configured");
         return Task.CompletedTask;

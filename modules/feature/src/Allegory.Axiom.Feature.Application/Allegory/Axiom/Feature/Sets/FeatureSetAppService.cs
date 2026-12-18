@@ -8,10 +8,12 @@ using Allegory.Axiom.Domain.Repositories;
 namespace Allegory.Axiom.Feature;
 
 public class FeatureSetAppService(
-    IFeatureSetRecordRepository repository) :
+    IFeatureSetRecordRepository repository,
+    IFeatureSetStore store) :
     ISingletonService
 {
     protected IFeatureSetRecordRepository Repository { get; } = repository;
+    protected IFeatureSetStore Store { get; } = store;
 
     public virtual async Task<FeatureSetDto> GetAsync(Guid id)
     {
@@ -51,5 +53,23 @@ public class FeatureSetAppService(
     {
         var set = await Repository.GetAsync(id);
         await Repository.RemoveAsync(set);
+    }
+
+    public virtual async Task AssignAsync(Guid tenantId, FeatureSetAssignmentDto? input)
+    {
+        if (input != null)
+        {
+            await Repository.GetAsync(input.FeatureSetId);
+        }
+
+        await Store.AssignAsync(
+            tenantId,
+            input == null ? null : new FeatureSetAssignment(input.FeatureSetId, input.Start, input.End));
+    }
+
+    public virtual async ValueTask<FeatureSetAssignmentDto?> FindAssignmentAsync(Guid tenantId)
+    {
+        var result = await Store.FindAssignmentAsync(tenantId);
+        return result == null ? null : new FeatureSetAssignmentDto(result.FeatureSetId, result.Start, result.End);
     }
 }

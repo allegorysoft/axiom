@@ -12,7 +12,7 @@ public interface IFeatureSetStore
 
     Task<FeatureSet?> FindAsync(string name);
 
-    Task AssignAsync(FeatureSetAssignment assignment);
+    Task AssignAsync(Guid tenantId, FeatureSetAssignment? assignment);
 
     ValueTask<FeatureSetAssignment?> FindAssignmentAsync(Guid tenantId);
 }
