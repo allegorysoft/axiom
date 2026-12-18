@@ -80,6 +80,33 @@ public class FeatureSetStoreTests(IntegrationTestFixture fixture) : UnitOfWorkIn
         assignment.Start.ShouldBe(start.AddMonths(1));
     }
 
+    [Fact]
+    public async Task ShouldDeleteAssignmentWhenAssignedNull()
+    {
+        var set = await CreateSetAsync("TestFeatureSetStore_DeleteAssignment");
+        var tenantId = Guid.NewGuid();
+        var start = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+
+        await Fixture.RunInUnitOfWorkAsync(
+            _ => Store.AssignAsync(tenantId, new FeatureSetAssignment(set.Id, start)),
+            options: UnitOfWorkOptions.RequiresNew);
+
+        (await Store.FindAssignmentAsync(tenantId)).ShouldNotBeNull();
+
+        await Fixture.RunInUnitOfWorkAsync(
+            _ => Store.AssignAsync(tenantId, null),
+            options: UnitOfWorkOptions.RequiresNew);
+
+        (await Store.FindAssignmentAsync(tenantId)).ShouldBeNull();
+
+        // deleting a non-existent assignment is a no-op
+        await Fixture.RunInUnitOfWorkAsync(
+            _ => Store.AssignAsync(tenantId, null),
+            options: UnitOfWorkOptions.RequiresNew);
+
+        (await Store.FindAssignmentAsync(tenantId)).ShouldBeNull();
+    }
+
     protected virtual async Task<FeatureSetRecord> CreateSetAsync(string name)
     {
         var set = new FeatureSetRecord(name);

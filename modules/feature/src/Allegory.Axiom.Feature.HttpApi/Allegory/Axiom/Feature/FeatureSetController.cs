@@ -57,7 +57,7 @@ public class FeatureSetController(FeatureSetAppService appService) : FeatureCont
     }
 
     [HttpGet("assignment/{tenantId:guid}")]
-    public virtual ValueTask<FeatureSetAssignmentDto?> AssignAsync(Guid tenantId)
+    public virtual ValueTask<FeatureSetAssignmentDto?> FindAssignmentAsync(Guid tenantId)
     {
         return AppService.FindAssignmentAsync(tenantId);
     }
