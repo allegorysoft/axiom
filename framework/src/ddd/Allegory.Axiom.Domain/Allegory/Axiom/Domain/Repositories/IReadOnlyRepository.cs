@@ -35,6 +35,10 @@ public interface IReadOnlyRepository<TEntity> : IRepository where TEntity : clas
     Task<long> GetCountAsync(
         Expression<Func<TEntity, bool>>? predicate = null,
         CancellationToken cancellationToken = default);
+
+    Task<bool> AnyAsync(
+        Expression<Func<TEntity, bool>>? predicate = null,
+        CancellationToken cancellationToken = default);
 }
 
 public interface IReadOnlyRepository<TEntity, TKey> :

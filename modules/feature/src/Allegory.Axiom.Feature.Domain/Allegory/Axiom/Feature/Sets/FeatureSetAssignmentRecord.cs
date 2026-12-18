@@ -20,7 +20,7 @@ public class FeatureSetAssignmentRecord : AggregateRoot<Guid>
         set => field = value is null ? null : ToUtc(value.Value);
     }
 
-    private static DateTime ToUtc(DateTime value)
+    protected static DateTime ToUtc(DateTime value)
     {
         return value.Kind switch
         {

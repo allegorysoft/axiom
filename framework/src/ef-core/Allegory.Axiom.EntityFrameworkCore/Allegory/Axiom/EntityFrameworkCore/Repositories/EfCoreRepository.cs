@@ -127,6 +127,21 @@ public class EfCoreRepository<TDbContext, TEntity> : IRepository<TEntity>
         return await queryable.LongCountAsync(predicate, cancellationToken);
     }
 
+    public virtual async Task<bool> AnyAsync(
+        Expression<Func<TEntity, bool>>? predicate = null,
+        CancellationToken cancellationToken = default)
+    {
+        cancellationToken = GetCancellationToken(cancellationToken);
+        var queryable = await GetQueryableAsync(false, cancellationToken);
+
+        if (predicate == null)
+        {
+            return await queryable.AnyAsync(cancellationToken);
+        }
+
+        return await queryable.AnyAsync(predicate, cancellationToken);
+    }
+
     public virtual async ValueTask<TEntity> AddAsync(
         TEntity entity,
         bool autoSave = false,
@@ -228,6 +243,16 @@ public class EfCoreRepository<TDbContext, TEntity> : IRepository<TEntity>
         }
     }
 
+    public virtual async Task<int> ExecuteDeleteAsync(
+        Expression<Func<TEntity, bool>> predicate,
+        CancellationToken cancellationToken = default)
+    {
+        cancellationToken = GetCancellationToken(cancellationToken);
+        var queryable = await GetQueryableAsync(false, cancellationToken);
+
+        return await queryable.Where(predicate).ExecuteDeleteAsync(cancellationToken);
+    }
+
     protected virtual ValueTask<TDbContext> GetDbContextAsync(CancellationToken cancellationToken = default)
     {
         if (!IsTenantOwned &&
@@ -268,7 +293,7 @@ public class EfCoreRepository<TDbContext, TEntity> : IRepository<TEntity>
         {
             queryable = queryable.IgnoreQueryFilters([nameof(ISoftDelete)]);
         }
-        
+
         if (IsTenantOwned && !FilterSwitch.IsEnabled<ITenantOwned>())
         {
             queryable = queryable.IgnoreQueryFilters([nameof(ITenantOwned)]);

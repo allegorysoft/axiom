@@ -9,14 +9,14 @@ public class FeatureSetRecord : AggregateRoot<Guid>
 
     protected FeatureSetRecord() { }
 
-    public FeatureSetRecord(string name)
+    internal FeatureSetRecord(string name)
     {
         SetName(name);
     }
 
     public string Name { get; protected set; } = null!;
 
-    public void SetName(string name)
+    internal void SetName(string name)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(name);
         ArgumentOutOfRangeException.ThrowIfGreaterThan(name.Length, MaxNameLength);

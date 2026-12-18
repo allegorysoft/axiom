@@ -1,6 +1,6 @@
 using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
-using Allegory.Axiom.Application;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
@@ -17,9 +17,9 @@ public class FeatureSetController(FeatureSetAppService appService) : FeatureCont
     protected FeatureSetAppService AppService { get; } = appService;
 
     [HttpGet]
-    public virtual Task<PagedResultDto<FeatureSetDto>> GetListAsync([FromQuery] PagedRequestDto input)
+    public virtual Task<IReadOnlyList<FeatureSetDto>> GetListAsync()
     {
-        return AppService.GetListAsync(input);
+        return AppService.GetListAsync();
     }
 
     [HttpGet("{id:guid}")]
@@ -49,6 +49,12 @@ public class FeatureSetController(FeatureSetAppService appService) : FeatureCont
         return TypedResults.NoContent();
     }
 
+    [HttpGet("assignment/{tenantId:guid}")]
+    public virtual ValueTask<FeatureSetAssignmentDto?> FindAssignmentAsync(Guid tenantId)
+    {
+        return AppService.FindAssignmentAsync(tenantId);
+    }
+
     [HttpPost("assignment/{tenantId:guid}")]
     public virtual async Task<NoContent> AssignAsync(Guid tenantId, FeatureSetAssignmentDto? input)
     {
@@ -56,9 +62,10 @@ public class FeatureSetController(FeatureSetAppService appService) : FeatureCont
         return TypedResults.NoContent();
     }
 
-    [HttpGet("assignment/{tenantId:guid}")]
-    public virtual ValueTask<FeatureSetAssignmentDto?> FindAssignmentAsync(Guid tenantId)
+    [HttpPost("{id:guid}/move-assignees/{destinationId:guid}")]
+    public virtual async Task<NoContent> MoveAssigneesAsync(Guid id, Guid destinationId)
     {
-        return AppService.FindAssignmentAsync(tenantId);
+        await AppService.MoveAssigneesAsync(id, destinationId);
+        return TypedResults.NoContent();
     }
 }

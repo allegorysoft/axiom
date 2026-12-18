@@ -4,7 +4,7 @@
         <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
         <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
         <RuntimePackageVersion>11.0.0</RuntimePackageVersion>
-        <AspireVersion>17.0.1</AspireVersion>
+        <AspireVersion>17.0.2</AspireVersion>
         <OpenTelemetryVersion>1.21.0</OpenTelemetryVersion>
         <FusionCacheVersion>2.10.0</FusionCacheVersion>
         <TestcontainersVersion>4.17.0</TestcontainersVersion>

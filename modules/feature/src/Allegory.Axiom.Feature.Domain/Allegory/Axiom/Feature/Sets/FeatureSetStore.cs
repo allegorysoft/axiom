@@ -11,7 +11,8 @@ using Microsoft.Extensions.Options;
 namespace Allegory.Axiom.Feature;
 
 public class FeatureSetStore(
-    IFeatureSetRecordRepository featureSetRepository,
+    IFeatureSetRecordRepository repository,
+    FeatureSetManager manager,
     IFeatureSetAssignmentRecordRepository assignmentRepository,
     HybridCache hybridCache,
     IUnitOfWorkManager unitOfWorkManager,
@@ -19,7 +20,8 @@ public class FeatureSetStore(
     IOptions<FeatureOptions> options) :
     IFeatureSetStore, ISingletonService
 {
-    protected IFeatureSetRecordRepository FeatureSetRepository { get; } = featureSetRepository;
+    protected IFeatureSetRecordRepository Repository { get; } = repository;
+    protected FeatureSetManager Manager { get; } = manager;
     protected IFeatureSetAssignmentRecordRepository AssignmentRepository { get; } = assignmentRepository;
     protected HybridCache HybridCache { get; } = hybridCache;
     protected IUnitOfWorkManager UnitOfWorkManager { get; } = unitOfWorkManager;
@@ -28,56 +30,25 @@ public class FeatureSetStore(
 
     public virtual async Task<IReadOnlyList<FeatureSet>> GetListAsync()
     {
-        var entities = await FeatureSetRepository.GetListAsync();
+        var entities = await Repository.GetListAsync();
         return entities.Select(set => new FeatureSet(set.Id, set.Name)).ToArray();
     }
 
     public virtual async Task<FeatureSet?> FindAsync(Guid id)
     {
-        var entity = await FeatureSetRepository.FindAsync(e => e.Id == id);
+        var entity = await Repository.FindAsync(e => e.Id == id);
         return entity is null ? null : new FeatureSet(entity.Id, entity.Name);
     }
 
     public virtual async Task<FeatureSet?> FindAsync(string name)
     {
-        var entity = await FeatureSetRepository.FindAsync(e => e.Name == name);
+        var entity = await Repository.FindAsync(e => e.Name == name);
         return entity is null ? null : new FeatureSet(entity.Id, entity.Name);
     }
 
     public virtual async Task AssignAsync(Guid tenantId, FeatureSetAssignment? assignment)
     {
-        var entity = await AssignmentRepository.FindAsync(e => e.TenantId == tenantId);
-
-        if (assignment == null)
-        {
-            if (entity == null)
-            {
-                return;
-            }
-
-            await AssignmentRepository.RemoveAsync(entity);
-        }
-        else
-        {
-            if (entity is null)
-            {
-                entity = new FeatureSetAssignmentRecord
-                {
-                    FeatureSetId = assignment.FeatureSetId,
-                    TenantId = tenantId,
-                    Start = assignment.Start,
-                    End = assignment.End
-                };
-
-                await AssignmentRepository.AddAsync(entity);
-            }
-            else
-            {
-                entity.FeatureSetId = assignment.FeatureSetId;
-                entity.Start = assignment.Start;
-                entity.End = assignment.End;
-            }
-        }
+        await Manager.AssignAsync(tenantId, assignment);
     }
 
     public virtual async ValueTask<FeatureSetAssignment?> FindAssignmentAsync(Guid tenantId)

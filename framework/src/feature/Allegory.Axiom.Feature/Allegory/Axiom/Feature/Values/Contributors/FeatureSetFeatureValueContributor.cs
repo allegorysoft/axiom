@@ -54,13 +54,22 @@ public class FeatureSetFeatureValueContributor(
         FeatureDefinition definition,
         FeatureValueIdentifier identifier)
     {
-        if (identifier.Name == IFeatureValueContributor.Tenant &&
-            Guid.TryParse(identifier.Key, out var tenantId))
+        switch (identifier.Name)
         {
-            var featureSetId = await GetKeyAsync(tenantId);
+            case IFeatureValueContributor.FeatureSet:
+                return await FeatureValueStore.FindAsync(
+                    definition.Name,
+                    FeatureValueIdentifier.FeatureSet(Guid.Parse(identifier.Key!)));
 
-            if (featureSetId.HasValue)
+            case IFeatureValueContributor.Tenant when Guid.TryParse(identifier.Key, out var tenantId):
             {
+                var featureSetId = await GetKeyAsync(tenantId);
+
+                if (!featureSetId.HasValue)
+                {
+                    break;
+                }
+
                 return await FeatureValueStore.FindAsync(
                     definition.Name,
                     FeatureValueIdentifier.FeatureSet(featureSetId.Value));
@@ -74,13 +83,22 @@ public class FeatureSetFeatureValueContributor(
         IReadOnlyCollection<FeatureDefinition> definitions,
         FeatureValueIdentifier identifier)
     {
-        if (identifier.Name == IFeatureValueContributor.Tenant &&
-            Guid.TryParse(identifier.Key, out var tenantId))
+        switch (identifier.Name)
         {
-            var featureSetId = await GetKeyAsync(tenantId);
+            case IFeatureValueContributor.FeatureSet:
+                return await FeatureValueStore.FindAsync(
+                    definitions.Select(x => x.Name),
+                    FeatureValueIdentifier.FeatureSet(Guid.Parse(identifier.Key!)));
 
-            if (featureSetId.HasValue)
+            case IFeatureValueContributor.Tenant when Guid.TryParse(identifier.Key, out var tenantId):
             {
+                var featureSetId = await GetKeyAsync(tenantId);
+
+                if (!featureSetId.HasValue)
+                {
+                    break;
+                }
+
                 return await FeatureValueStore.FindAsync(
                     definitions.Select(x => x.Name),
                     FeatureValueIdentifier.FeatureSet(featureSetId.Value));

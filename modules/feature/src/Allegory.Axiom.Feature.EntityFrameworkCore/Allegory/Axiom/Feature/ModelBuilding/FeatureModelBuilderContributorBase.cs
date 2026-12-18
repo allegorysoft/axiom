@@ -85,6 +85,11 @@ public abstract class FeatureModelBuilderContributorBase : IModelBuilderContribu
             e.Property(p => p.Name)
                 .HasMaxLength(FeatureSetRecord.MaxNameLength)
                 .IsRequired();
+
+            if (builder.ShouldCreateIndexes)
+            {
+                e.HasIndex(p => p.Name).IsUnique();
+            }
         });
 
         builder.Entity<FeatureSetAssignmentRecord>(e =>
