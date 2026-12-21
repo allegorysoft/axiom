@@ -16,6 +16,7 @@ export * from './ui/tooltip';
 export * from './ui/breadcrumb';
 export * from './ui/sidebar';
 export * from './ui/separator';
+export * from './ui/toast';
 export * from './password-input';
 export * from './app-sidebar/index';
 export * from './settings-dialog/index';
