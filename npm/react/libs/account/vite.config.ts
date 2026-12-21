@@ -5,6 +5,20 @@ import react from '@vitejs/plugin-react';
 import dts from 'unplugin-dts/vite';
 import { viteStaticCopy } from 'vite-plugin-static-copy';
 
+const declarationOptions = {
+  tsconfigPath: path.join(import.meta.dirname, 'tsconfig.lib.json'),
+  pathsToAliases: false,
+  compilerOptions: {
+    // Each pass includes only one entry of the composite project.
+    composite: false,
+    paths: {
+      '@axiomframework/react-*': [
+        path.resolve(import.meta.dirname, '../../dist/libs/*'),
+      ],
+    },
+  },
+};
+
 export default defineConfig(() => ({
   root: import.meta.dirname,
   resolve: { tsconfigPaths: true },
@@ -15,16 +29,14 @@ export default defineConfig(() => ({
       targets: [{ src: ['*.md', 'package.json', 'assets'], dest: '.' }],
     }),
     dts({
+      ...declarationOptions,
       entryRoot: 'src',
       include: 'src/**/*.{js,jsx,ts,tsx}',
-      tsconfigPath: path.join(import.meta.dirname, 'tsconfig.lib.json'),
-      pathsToAliases: false,
     }),
     dts({
+      ...declarationOptions,
       entryRoot: 'config',
       include: 'config/**/*.{ts,tsx}',
-      tsconfigPath: path.join(import.meta.dirname, 'tsconfig.lib.json'),
-      pathsToAliases: false,
       outDirs: '../../dist/libs/account/config',
     }),
   ],

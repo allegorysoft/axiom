@@ -3,7 +3,7 @@ import type { AxiomStore } from '../models/common';
 
 export const DEFAULT_MENU_GROUP = 'Default';
 
-export const enum MenuPriority {
+export enum MenuPriority {
   High = 1,
   Medium = 0,
   Low = -1,

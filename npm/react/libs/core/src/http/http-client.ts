@@ -81,7 +81,7 @@ export class HttpClient {
     }
 
     const response = await this.send(context.url, context.request);
-    if (response.status === 204) {
+    if (response.status === 204 || response.headers.get('content-length') === '0') {
       return undefined as T;
     }
 
@@ -121,7 +121,7 @@ export class HttpClient {
     const params = new URLSearchParams();
 
     for (const [key, value] of Object.entries(query)) {
-      if (value != null) {
+      if (value !== null && value !== undefined) {
         params.set(key, String(value));
       }
     }

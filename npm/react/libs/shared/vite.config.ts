@@ -15,6 +15,16 @@ export default defineConfig(() => ({
     dts({
       entryRoot: 'src',
       tsconfigPath: path.join(import.meta.dirname, 'tsconfig.lib.json'),
+      compilerOptions: {
+        paths: {
+          '@axiomframework/react-core': [
+            path.resolve(
+              import.meta.dirname,
+              '../../dist/libs/core/index.d.ts',
+            ),
+          ],
+        },
+      },
       pathsToAliases: false,
     }),
   ],
