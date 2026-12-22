@@ -9,4 +9,8 @@
         <ProjectReference Include="..\Allegory.Axiom.Feature.Domain\Allegory.Axiom.Feature.Domain.csproj"/>
     </ItemGroup>
 
+    <ItemGroup>
+        <ProjectReference Include="..\..\..\..\framework\src\ddd\Allegory.Axiom.Application\Allegory.Axiom.Application.csproj"/>
+    </ItemGroup>
+
 </Project>

@@ -7,9 +7,7 @@ using Xunit;
 
 namespace Allegory.Axiom.Feature;
 
-public class FeatureValueStoreTests(
-    IntegrationTestFixture fixture) : 
-    SharedIntegrationTest(fixture)
+public class FeatureValueStoreTests(IntegrationTestFixture fixture) : SharedIntegrationTest(fixture)
 {
     protected HybridCache HybridCache => Fixture.Service<HybridCache>();
     protected IFeatureValueStore Store => Fixture.Service<IFeatureValueStore>();
@@ -30,7 +28,8 @@ public class FeatureValueStoreTests(
     {
         const string name = "TestFeatureValueStore_ReturnValue";
 
-        await Store.SetAsync(name, FeatureValueIdentifier.Tenant(null), FeatureValue.Create("TestValue"));
+        await Fixture.RunInUnitOfWorkAsync(_ =>
+            Store.SetAsync(name, FeatureValueIdentifier.Tenant(null), FeatureValue.Create("TestValue")));
 
         var result = await Store.FindAsync(name, FeatureValueIdentifier.Tenant(null));
 
@@ -45,13 +44,16 @@ public class FeatureValueStoreTests(
 
         var tenantIdentifier = FeatureValueIdentifier.Tenant(Guid.NewGuid());
 
-        await Store.SetAsync(name, FeatureValueIdentifier.Tenant(null), FeatureValue.Create("Host"));
-        await Store.SetAsync(name, tenantIdentifier, FeatureValue.Create("Tenant"));
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
+        {
+            await Store.SetAsync(name, FeatureValueIdentifier.Tenant(null), FeatureValue.Create("Host"));
+            await Store.SetAsync(name, tenantIdentifier, FeatureValue.Create("Tenant"));
+        });
 
-        var globalResult = await Store.FindAsync(name, FeatureValueIdentifier.Tenant(null));
+        var hostResult = await Store.FindAsync(name, FeatureValueIdentifier.Tenant(null));
         var tenantResult = await Store.FindAsync(name, tenantIdentifier);
 
-        globalResult!.Get<string>().ShouldBe("Host");
+        hostResult!.Get<string>().ShouldBe("Host");
         tenantResult!.Get<string>().ShouldBe("Tenant");
     }
 
@@ -62,8 +64,11 @@ public class FeatureValueStoreTests(
         const string name2 = "TestFeatureValueStore_Multiple2";
         const string name3 = "TestFeatureValueStore_Multiple3";
 
-        await Store.SetAsync(name1, FeatureValueIdentifier.Tenant(null), FeatureValue.Create("Value1"));
-        await Store.SetAsync(name2, FeatureValueIdentifier.Tenant(null), FeatureValue.Create("Value2"));
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
+        {
+            await Store.SetAsync(name1, FeatureValueIdentifier.Tenant(null), FeatureValue.Create("Value1"));
+            await Store.SetAsync(name2, FeatureValueIdentifier.Tenant(null), FeatureValue.Create("Value2"));
+        });
 
         var result = await Store.FindAsync(
             [name1, name2, name3],
@@ -89,7 +94,11 @@ public class FeatureValueStoreTests(
 
         cache.ShouldBeNull();
 
-        await Store.SetAsync(name, FeatureValueIdentifier.Tenant(null), FeatureValue.Create(1));
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
+        {
+            await Store.SetAsync(name, FeatureValueIdentifier.Tenant(null), FeatureValue.Create(1));
+        });
+
         await Store.FindAsync(name, FeatureValueIdentifier.Tenant(null));
 
         cache = await HybridCache.GetOrCreateAsync(
@@ -126,7 +135,8 @@ public class FeatureValueStoreTests(
     {
         const string name = "TestFeatureValueStore_SameInstance";
 
-        await Store.SetAsync(name, FeatureValueIdentifier.Tenant(null), FeatureValue.Create(1));
+        await Fixture.RunInUnitOfWorkAsync(_ =>
+            Store.SetAsync(name, FeatureValueIdentifier.Tenant(null), FeatureValue.Create(1)));
 
         var result1 = await Store.FindAsync(name, FeatureValueIdentifier.Tenant(null));
         var result2 = await Store.FindAsync(name, FeatureValueIdentifier.Tenant(null));
@@ -139,12 +149,14 @@ public class FeatureValueStoreTests(
     {
         const string name = "TestFeatureValueStore_Upsert";
 
-        await Store.SetAsync(name, FeatureValueIdentifier.Tenant(null), FeatureValue.Create(1));
+        await Fixture.RunInUnitOfWorkAsync(_ =>
+            Store.SetAsync(name, FeatureValueIdentifier.Tenant(null), FeatureValue.Create(1)));
         var result = await Store.FindAsync(name, FeatureValueIdentifier.Tenant(null));
         result.ShouldNotBeNull();
         result.Get<int>().ShouldBe(1);
 
-        await Store.SetAsync(name, FeatureValueIdentifier.Tenant(null), FeatureValue.Create(2));
+        await Fixture.RunInUnitOfWorkAsync(_ =>
+            Store.SetAsync(name, FeatureValueIdentifier.Tenant(null), FeatureValue.Create(2)));
         result = await Store.FindAsync(name, FeatureValueIdentifier.Tenant(null));
         result.ShouldNotBeNull();
         result.Get<int>().ShouldBe(2);
@@ -155,8 +167,11 @@ public class FeatureValueStoreTests(
     {
         const string name = "TestFeatureValueStore_Remove";
 
-        await Store.SetAsync(name, FeatureValueIdentifier.Tenant(null), FeatureValue.Create(1));
-        await Store.RemoveAsync(name, FeatureValueIdentifier.Tenant(null));
+        await Fixture.RunInUnitOfWorkAsync(_ =>
+            Store.SetAsync(name, FeatureValueIdentifier.Tenant(null), FeatureValue.Create(1)));
+
+        await Fixture.RunInUnitOfWorkAsync(_ =>
+            Store.RemoveAsync(name, FeatureValueIdentifier.Tenant(null)));
 
         var result = await Store.FindAsync(name, FeatureValueIdentifier.Tenant(null));
 

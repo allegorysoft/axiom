@@ -19,4 +19,12 @@ public interface ISettingValueContributor
 
     ValueTask<ImmutableDictionary<string, SettingValue>> FindAsync(
         IReadOnlyCollection<SettingDefinition> definitions);
+
+    ValueTask<SettingValue?> FindAsync(
+        SettingDefinition definition,
+        SettingValueIdentifier identifier);
+
+    ValueTask<ImmutableDictionary<string, SettingValue>> FindAsync(
+        IReadOnlyCollection<SettingDefinition> definitions,
+        SettingValueIdentifier identifier);
 }

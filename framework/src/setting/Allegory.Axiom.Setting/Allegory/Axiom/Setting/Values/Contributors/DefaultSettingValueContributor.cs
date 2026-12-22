@@ -32,4 +32,16 @@ internal sealed class DefaultSettingValueContributor : ISettingValueContributor
 
         return new ValueTask<ImmutableDictionary<string, SettingValue>>(builder.ToImmutable());
     }
+
+    public ValueTask<SettingValue?> FindAsync(SettingDefinition definition, SettingValueIdentifier identifier)
+    {
+        return FindAsync(definition);
+    }
+
+    public ValueTask<ImmutableDictionary<string, SettingValue>> FindAsync(
+        IReadOnlyCollection<SettingDefinition> definitions,
+        SettingValueIdentifier identifier)
+    {
+        return FindAsync(definitions);
+    }
 }

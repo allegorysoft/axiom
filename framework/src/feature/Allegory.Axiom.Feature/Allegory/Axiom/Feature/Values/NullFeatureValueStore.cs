@@ -16,7 +16,7 @@ public class NullFeatureValueStore(
     public ValueTask<FeatureValue?> FindAsync(string name, FeatureValueIdentifier identifier)
     {
         Logger.LogError(
-            "Feature value store is not configured. Cannot retrieve setting {FeatureName} for {Identifier}",
+            "Feature value store is not configured. Cannot retrieve feature {FeatureName} for {Identifier}",
             name,
             identifier);
 
@@ -28,7 +28,7 @@ public class NullFeatureValueStore(
         FeatureValueIdentifier identifier)
     {
         Logger.LogError(
-            "Feature value store is not configured. Cannot retrieve settings for {Identifier}", identifier);
+            "Feature value store is not configured. Cannot retrieve features for {Identifier}", identifier);
 
         return ValueTask.FromResult(ImmutableDictionary<string, FeatureValue>.Empty);
     }
@@ -36,7 +36,7 @@ public class NullFeatureValueStore(
     public Task SetAsync(string name, FeatureValueIdentifier identifier, FeatureValue value)
     {
         Logger.LogError(
-            "Feature value store is not configured. Cannot persist setting {FeatureName} for {Identifier}",
+            "Feature value store is not configured. Cannot persist feature {FeatureName} for {Identifier}",
             name,
             identifier);
 
@@ -46,7 +46,7 @@ public class NullFeatureValueStore(
     public Task RemoveAsync(string name, FeatureValueIdentifier identifier)
     {
         Logger.LogError(
-            "Feature value store is not configured. Cannot remove setting {FeatureName} for {Identifier}",
+            "Feature value store is not configured. Cannot remove feature {FeatureName} for {Identifier}",
             name,
             identifier);
 

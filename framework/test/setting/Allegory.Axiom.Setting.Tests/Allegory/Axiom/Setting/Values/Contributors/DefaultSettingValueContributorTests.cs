@@ -60,4 +60,39 @@ public class DefaultSettingValueContributorTests
         result["Setting2"]!.Get<string>().ShouldBe("value2");
         result.ShouldNotContainKey("Setting3");
     }
+
+    [Fact]
+    public async Task ShouldReturnValueWithIdentifier()
+    {
+        var definition = new SettingDefinition(
+            "TestSetting",
+            SettingValue.Create("default-value"));
+
+        var result = await Contributor.FindAsync(definition, SettingValueIdentifier.User("user-123"));
+
+        result.ShouldNotBeNull();
+        result.Get<string>().ShouldBe("default-value");
+    }
+
+    [Fact]
+    public async Task ShouldReturnDefaultsForMultipleDefinitionsWithIdentifier()
+    {
+        var definitions = new[]
+        {
+            new SettingDefinition(
+                "Setting1",
+                defaultValue: SettingValue.Create("value1")),
+            new SettingDefinition(
+                "Setting2",
+                defaultValue: SettingValue.Create("value2")),
+            new SettingDefinition("Setting3") // No default
+        };
+
+        var result = await Contributor.FindAsync(definitions, SettingValueIdentifier.Global);
+
+        result.Count.ShouldBe(2);
+        result["Setting1"]!.Get<string>().ShouldBe("value1");
+        result["Setting2"]!.Get<string>().ShouldBe("value2");
+        result.ShouldNotContainKey("Setting3");
+    }
 }

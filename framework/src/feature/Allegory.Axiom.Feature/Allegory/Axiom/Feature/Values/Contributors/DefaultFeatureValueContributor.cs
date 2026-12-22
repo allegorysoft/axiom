@@ -31,4 +31,16 @@ internal sealed class DefaultFeatureValueContributor : IFeatureValueContributor
 
         return new ValueTask<ImmutableDictionary<string, FeatureValue>>(builder.ToImmutable());
     }
+
+    public ValueTask<FeatureValue?> FindAsync(FeatureDefinition definition, FeatureValueIdentifier identifier)
+    {
+        return FindAsync(definition);
+    }
+
+    public ValueTask<ImmutableDictionary<string, FeatureValue>> FindAsync(
+        IReadOnlyCollection<FeatureDefinition> definitions,
+        FeatureValueIdentifier identifier)
+    {
+        return FindAsync(definitions);
+    }
 }

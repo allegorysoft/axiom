@@ -1,3 +1,4 @@
+using System;
 using System.Security.Claims;
 using System.Security.Principal;
 using System.Threading;
@@ -114,5 +115,100 @@ public class UserSettingValueContributorTests : SharedIntegrationTest
         result["Setting1"]!.Get<string>().ShouldBe("value1");
         result["Setting3"]!.Get<string>().ShouldBe("value3");
         result.ShouldNotContainKey("Setting2");
+    }
+
+    [Fact]
+    public async Task ShouldReturnValueForSpecifiedUserIdentifier()
+    {
+        var definition = new SettingDefinition("TestSetting");
+
+        await Store.SetAsync(
+            "TestSetting",
+            SettingValueIdentifier.User("user-123"),
+            SettingValue.Create("explicit-user-value"));
+
+        var result = await Contributor.FindAsync(definition, SettingValueIdentifier.User("user-123"));
+
+        result.ShouldNotBeNull();
+        result.Get<string>().ShouldBe("explicit-user-value");
+    }
+
+    [Fact]
+    public async Task ShouldReturnNullWhenIdentifierIsNotUser()
+    {
+        var definition = new SettingDefinition("TestSetting");
+
+        await Store.SetAsync(
+            "TestSetting",
+            SettingValueIdentifier.User("user-123"),
+            SettingValue.Create("user-value"));
+
+        await Store.SetAsync(
+            "TestSetting",
+            SettingValueIdentifier.Global,
+            SettingValue.Create("global-value"));
+
+        (await Contributor.FindAsync(definition, SettingValueIdentifier.Tenant(Guid.NewGuid()))).ShouldBeNull();
+        (await Contributor.FindAsync(definition, SettingValueIdentifier.Global)).ShouldBeNull();
+    }
+
+    [Fact]
+    public async Task ShouldThrowWhenUserIdentifierHasNoKey()
+    {
+        var definition = new SettingDefinition("TestSetting");
+
+        await Should.ThrowAsync<ArgumentNullException>(async () =>
+            await Contributor.FindAsync(
+                definition,
+                new SettingValueIdentifier(ISettingValueContributor.User, null)));
+    }
+
+    [Fact]
+    public async Task ShouldReturnValuesForMultipleSettingsWithIdentifier()
+    {
+        var definitions = new[]
+        {
+            new SettingDefinition("Setting1"),
+            new SettingDefinition("Setting2"),
+            new SettingDefinition("Setting3")
+        };
+
+        await Store.SetAsync(
+            "Setting1",
+            SettingValueIdentifier.User("user-123"),
+            SettingValue.Create("value1"));
+
+        await Store.SetAsync(
+            "Setting3",
+            SettingValueIdentifier.User("user-123"),
+            SettingValue.Create("value3"));
+
+        var result = await Contributor.FindAsync(
+            definitions,
+            SettingValueIdentifier.User("user-123"));
+
+        result.Count.ShouldBe(2);
+        result["Setting1"].Get<string>().ShouldBe("value1");
+        result["Setting3"].Get<string>().ShouldBe("value3");
+        result.ShouldNotContainKey("Setting2");
+    }
+
+    [Fact]
+    public async Task ShouldReturnEmptyForMultipleSettingsWhenIdentifierIsNotUser()
+    {
+        var definitions = new[]
+        {
+            new SettingDefinition("Setting1"),
+            new SettingDefinition("Setting2")
+        };
+
+        await Store.SetAsync(
+            "Setting1",
+            SettingValueIdentifier.User("user-123"),
+            SettingValue.Create("value1"));
+
+        var result = await Contributor.FindAsync(definitions, SettingValueIdentifier.Global);
+
+        result.ShouldBeEmpty();
     }
 }

@@ -29,18 +29,6 @@ public class FeatureValueManager : IFeatureValueManager, ISingletonService
     protected IFeatureDefinitionStore FeatureDefinitionStore { get; }
     protected IFeatureValueStore FeatureValueStore { get; }
 
-    public virtual async ValueTask<T?> FindAsync<T>(string name)
-    {
-        var result = await FindAsync(name);
-        return result is null ? default : result.Get<T>();
-    }
-
-    public virtual async ValueTask<T?> FindAsync<T>(FeatureDefinition definition)
-    {
-        var result = await FindAsync(definition);
-        return result is null ? default : result.Get<T>();
-    }
-
     public virtual async ValueTask<FeatureValue?> FindAsync(string name)
     {
         var definition = await FeatureDefinitionStore.GetAsync(name);
@@ -81,6 +69,66 @@ public class FeatureValueManager : IFeatureValueManager, ISingletonService
         foreach (var contributor in Contributors)
         {
             var contributorResult = await contributor.FindAsync(remaining);
+
+            foreach (var (definitionName, value) in contributorResult)
+            {
+                var definition = remaining.Single(d => d.Name == definitionName);
+
+                result[definitionName] = value;
+
+                remaining.Remove(definition);
+            }
+        }
+
+        return result.ToImmutable();
+    }
+
+    public virtual async ValueTask<FeatureValue?> FindAsync(
+        string name,
+        FeatureValueIdentifier identifier)
+    {
+        var definition = await FeatureDefinitionStore.GetAsync(name);
+        return await FindAsync(definition, identifier);
+    }
+
+    public virtual async ValueTask<FeatureValue?> FindAsync(
+        FeatureDefinition definition,
+        FeatureValueIdentifier identifier)
+    {
+        foreach (var contributor in Contributors.SkipWhile(c => c.Name != identifier.Name))
+        {
+            var result = await contributor.FindAsync(definition, identifier);
+
+            if (result is null)
+            {
+                continue;
+            }
+
+            return result;
+        }
+
+        return null;
+    }
+
+    public virtual async ValueTask<ImmutableDictionary<string, FeatureValue?>> FindAsync(
+        IEnumerable<string> names,
+        FeatureValueIdentifier identifier)
+    {
+        var definitions = await FeatureDefinitionStore.GetListAsync();
+        return await FindAsync(definitions.Where(d => names.Contains(d.Name)), identifier);
+    }
+
+    public virtual async ValueTask<ImmutableDictionary<string, FeatureValue?>> FindAsync(
+        IEnumerable<FeatureDefinition> definitions,
+        FeatureValueIdentifier identifier)
+    {
+        var remaining = definitions.ToList();
+        var result = ImmutableDictionary.CreateBuilder<string, FeatureValue?>();
+        result.AddRange(remaining.Select(x => new KeyValuePair<string, FeatureValue?>(x.Name, null)));
+
+        foreach (var contributor in Contributors.SkipWhile(c => c.Name != identifier.Name))
+        {
+            var contributorResult = await contributor.FindAsync(remaining, identifier);
 
             foreach (var (definitionName, value) in contributorResult)
             {
@@ -143,7 +191,7 @@ public class FeatureValueManager : IFeatureValueManager, ISingletonService
     {
         foreach (var contributor in Contributors.SkipWhile(c => c.Name != identifier.Name).Skip(1))
         {
-            var result = await contributor.FindAsync(definition);
+            var result = await contributor.FindAsync(definition, identifier);
 
             if (result is null)
             {

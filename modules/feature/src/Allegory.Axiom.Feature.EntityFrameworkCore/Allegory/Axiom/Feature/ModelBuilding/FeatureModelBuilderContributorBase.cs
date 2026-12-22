@@ -34,7 +34,7 @@ public abstract class FeatureModelBuilderContributorBase : IModelBuilderContribu
         {
             builder.Ignore<FeatureDefinitionRecord>();
         }
-        
+
         builder.Entity<FeatureValueRecord>(e =>
         {
             e.Property(p => p.Id).HasColumnOrder(0);
@@ -77,6 +77,34 @@ public abstract class FeatureModelBuilderContributorBase : IModelBuilderContribu
                     p.Identifier.Name,
                     p.Identifier.Key
                 });
+            }
+        });
+
+        builder.Entity<FeatureSetRecord>(e =>
+        {
+            e.Property(p => p.Name)
+                .HasMaxLength(FeatureSetRecord.MaxNameLength)
+                .IsRequired();
+
+            if (builder.ShouldCreateIndexes)
+            {
+                e.HasIndex(p => p.Name).IsUnique();
+            }
+        });
+
+        builder.Entity<FeatureSetAssignmentRecord>(e =>
+        {
+            e.Property(p => p.FeatureSetId).IsRequired();
+
+            e.Property(p => p.TenantId).IsRequired();
+
+            e.Property(p => p.Start).IsRequired();
+
+            e.Property(p => p.End);
+
+            if (builder.ShouldCreateIndexes)
+            {
+                e.HasIndex(p => p.TenantId).IsUnique();
             }
         });
 

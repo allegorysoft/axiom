@@ -1,4 +1,6 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq.Expressions;
 using System.Threading;
 using System.Threading.Tasks;
 using Allegory.Axiom.Domain.Entities;
@@ -39,6 +41,10 @@ public interface IRepository<TEntity> :
     Task RemoveRangeAsync(
         IEnumerable<TEntity> entities,
         bool autoSave = false,
+        CancellationToken cancellationToken = default);
+
+    Task<int> ExecuteDeleteAsync(
+        Expression<Func<TEntity, bool>> predicate,
         CancellationToken cancellationToken = default);
 }
 

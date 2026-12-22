@@ -42,6 +42,20 @@ public class ConfigurationSettingValueContributor(IConfiguration configuration) 
         return new ValueTask<ImmutableDictionary<string, SettingValue>>(builder.ToImmutable());
     }
 
+    public virtual ValueTask<SettingValue?> FindAsync(
+        SettingDefinition definition,
+        SettingValueIdentifier identifier)
+    {
+        return FindAsync(definition);
+    }
+
+    public virtual ValueTask<ImmutableDictionary<string, SettingValue>> FindAsync(
+        IReadOnlyCollection<SettingDefinition> definitions,
+        SettingValueIdentifier identifier)
+    {
+        return FindAsync(definitions);
+    }
+
     protected virtual SettingValue? GetValue(SettingDefinition definition)
     {
         return Values.GetOrAdd(

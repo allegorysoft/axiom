@@ -13,6 +13,8 @@ internal sealed class FeatureEntityFrameworkCorePackage : IConfigureApplication
         {
             o.AddRepository(typeof(EfCoreFeatureDefinitionRecordRepository<>));
             o.AddRepository(typeof(EfCoreFeatureValueRecordRepository<>));
+            o.AddRepository(typeof(EfCoreFeatureSetRecordRepository<>));
+            o.AddRepository(typeof(EfCoreFeatureSetAssignmentRecordRepository<>));
         });
 
         return Task.CompletedTask;

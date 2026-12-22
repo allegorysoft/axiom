@@ -15,6 +15,9 @@ public class FeatureDbContext(
     ];
 
     public DbSet<FeatureDefinitionRecord> FeatureDefinitions => Set<FeatureDefinitionRecord>();
+    public DbSet<FeatureValueRecord> FeatureValues => Set<FeatureValueRecord>();
+    public DbSet<FeatureSetRecord> FeatureSets => Set<FeatureSetRecord>();
+    public DbSet<FeatureSetAssignmentRecord> FeatureSetAssignments => Set<FeatureSetAssignmentRecord>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

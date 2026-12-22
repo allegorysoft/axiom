@@ -69,50 +69,44 @@ public class FeatureValueOptionsTests
     }
 }
 
-file class TestContributor : IFeatureValueContributor
+file class TestContributor : NullFeatureValueContributorBase
 {
-    public string Name => "Test";
-
-    public ValueTask<FeatureValue?> FindAsync(FeatureDefinition definition) =>
-        ValueTask.FromResult<FeatureValue?>(null);
-
-    public ValueTask<ImmutableDictionary<string, FeatureValue>> FindAsync(
-        IReadOnlyCollection<FeatureDefinition> definitions) =>
-        ValueTask.FromResult(ImmutableDictionary<string, FeatureValue>.Empty);
+    public override string Name => "Test";
 }
 
-file class FirstContributor : IFeatureValueContributor
+file class FirstContributor : NullFeatureValueContributorBase
 {
-    public string Name => "First";
-
-    public ValueTask<FeatureValue?> FindAsync(FeatureDefinition definition) =>
-        ValueTask.FromResult<FeatureValue?>(null);
-
-    public ValueTask<ImmutableDictionary<string, FeatureValue>> FindAsync(
-        IReadOnlyCollection<FeatureDefinition> definitions) =>
-        ValueTask.FromResult(ImmutableDictionary<string, FeatureValue>.Empty);
+    public override string Name => "First";
 }
 
-file class SecondContributor : IFeatureValueContributor
+file class SecondContributor : NullFeatureValueContributorBase
 {
-    public string Name => "Second";
-
-    public ValueTask<FeatureValue?> FindAsync(FeatureDefinition definition) =>
-        ValueTask.FromResult<FeatureValue?>(null);
-
-    public ValueTask<ImmutableDictionary<string, FeatureValue>> FindAsync(
-        IReadOnlyCollection<FeatureDefinition> definitions) =>
-        ValueTask.FromResult(ImmutableDictionary<string, FeatureValue>.Empty);
+    public override string Name => "Second";
 }
 
-file class ThirdContributor : IFeatureValueContributor
+file class ThirdContributor : NullFeatureValueContributorBase
 {
-    public string Name => "Third";
+    public override string Name => "Third";
+}
 
-    public ValueTask<FeatureValue?> FindAsync(FeatureDefinition definition) =>
+abstract file class NullFeatureValueContributorBase : IFeatureValueContributor
+{
+    public abstract string Name { get; }
+
+    public virtual ValueTask<FeatureValue?> FindAsync(FeatureDefinition definition) =>
         ValueTask.FromResult<FeatureValue?>(null);
 
-    public ValueTask<ImmutableDictionary<string, FeatureValue>> FindAsync(
+    public virtual ValueTask<ImmutableDictionary<string, FeatureValue>> FindAsync(
         IReadOnlyCollection<FeatureDefinition> definitions) =>
+        ValueTask.FromResult(ImmutableDictionary<string, FeatureValue>.Empty);
+
+    public virtual ValueTask<FeatureValue?> FindAsync(
+        FeatureDefinition definition,
+        FeatureValueIdentifier identifier) =>
+        ValueTask.FromResult<FeatureValue?>(null);
+
+    public virtual ValueTask<ImmutableDictionary<string, FeatureValue>> FindAsync(
+        IReadOnlyCollection<FeatureDefinition> definitions,
+        FeatureValueIdentifier identifier) =>
         ValueTask.FromResult(ImmutableDictionary<string, FeatureValue>.Empty);
 }

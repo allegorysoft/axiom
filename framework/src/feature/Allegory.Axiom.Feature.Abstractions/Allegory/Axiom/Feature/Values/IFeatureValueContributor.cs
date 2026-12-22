@@ -15,4 +15,12 @@ public interface IFeatureValueContributor
 
     ValueTask<ImmutableDictionary<string, FeatureValue>> FindAsync(
         IReadOnlyCollection<FeatureDefinition> definitions);
+
+    ValueTask<FeatureValue?> FindAsync(
+        FeatureDefinition definition,
+        FeatureValueIdentifier identifier);
+
+    ValueTask<ImmutableDictionary<string, FeatureValue>> FindAsync(
+        IReadOnlyCollection<FeatureDefinition> definitions,
+        FeatureValueIdentifier identifier);
 }

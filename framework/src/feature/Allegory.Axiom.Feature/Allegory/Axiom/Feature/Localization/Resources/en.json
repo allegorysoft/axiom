@@ -1,5 +1,6 @@
 {
   "Axiom.Feature:DefinitionNotFound": "Feature definition was not found.",
   "Axiom.Feature:ValueNotFound": "Feature value was not found.",
-  "Axiom.Feature:ContributorDoesNotSupportUpdates": "Contributor '{ContributorName}' does not support updating feature values."
+  "Axiom.Feature:ContributorDoesNotSupportUpdates": "Contributor '{ContributorName}' does not support updating feature values.",
+  "Axiom.Feature:SetAlreadyExists":  "A feature set with the same name already exists."
 }
