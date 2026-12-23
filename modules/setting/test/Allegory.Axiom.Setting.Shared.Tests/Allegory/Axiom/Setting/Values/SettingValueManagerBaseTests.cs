@@ -12,10 +12,7 @@ using Xunit;
 
 namespace Allegory.Axiom.Setting;
 
-public class SettingValueManagerTests(
-    IntegrationTestFixture fixture) :
-    SharedIntegrationTest(fixture),
-    IDisposable
+public class SettingValueManagerBaseTests : IntegrationTest
 {
     private static readonly TenantContext Tenant = new(
         Guid.Parse("11111111-2222-3333-4444-555555555555"), "acme", "ACME");
@@ -26,12 +23,10 @@ public class SettingValueManagerTests(
         new Claim(ClaimTypes.Name, "Test User")
     ]));
 
-    protected ISettingValueManager Manager => Fixture.Service<ISettingValueManager>();
-    protected ISettingValueStore Store => Fixture.Service<ISettingValueStore>();
-    protected IStringEncryptionService EncryptionService => Fixture.Service<IStringEncryptionService>();
-    protected ITenantContextAccessor TenantContextAccessor => Fixture.Service<ITenantContextAccessor>();
-
-    public void Dispose() => ((MockSettingValueStore) Store).Store.Clear();
+    protected ISettingValueManager Manager => Service<ISettingValueManager>();
+    protected ISettingValueStore Store => Service<ISettingValueStore>();
+    protected IStringEncryptionService EncryptionService => Service<IStringEncryptionService>();
+    protected ITenantContextAccessor TenantContextAccessor => Service<ITenantContextAccessor>();
 
     // FindAsync (Single) 
 
@@ -100,7 +95,7 @@ public class SettingValueManagerTests(
     {
         // Setting only allows Tenant and Global, not User
 
-        var definition = await Fixture.Service<ISettingDefinitionStore>().GetAsync(TestContributor.Filtered);
+        var definition = await Service<ISettingDefinitionStore>().GetAsync(TestContributor.Filtered);
         definition.Contributors.ShouldContain(ISettingValueContributor.Tenant);
         definition.Contributors.ShouldContain(ISettingValueContributor.Global);
         definition.Contributors.ShouldNotContain(ISettingValueContributor.User);
@@ -160,7 +155,7 @@ public class SettingValueManagerTests(
     [Fact]
     public async Task ShouldReturnValueAsIsWhenContributorNotEncrypted()
     {
-        var definition = await Fixture.Service<ISettingDefinitionStore>().GetAsync(TestContributor.Encrypted);
+        var definition = await Service<ISettingDefinitionStore>().GetAsync(TestContributor.Encrypted);
         definition.IsEncrypted.ShouldBeTrue();
 
         var result = await Manager.FindAsync<string>(TestContributor.Encrypted);
@@ -380,7 +375,7 @@ public class SettingValueManagerTests(
             SettingValueIdentifier.Global,
             SettingValue.Create("global-value"));
 
-        var definitionStore = Fixture.Service<ISettingDefinitionStore>();
+        var definitionStore = Service<ISettingDefinitionStore>();
         var definitions = new[]
         {
             await definitionStore.GetAsync(TestContributor.Setting1),
@@ -414,190 +409,21 @@ public class SettingValueManagerTests(
         result.ShouldNotBeNull();
         result!.Get<string>().ShouldBe(content);
     }
+}
 
-    // SetAsync
-
-    [Fact]
-    public async Task ShouldStoreValueForContributor()
+file class MockSettingValueManager(IServiceProvider serviceProvider) : SettingValueManagerBase(serviceProvider)
+{
+    public override Task SetAsync<T>(
+        SettingDefinition definition,
+        SettingValueIdentifier identifier,
+        T value,
+        bool checkFallbackValue = true)
     {
-        await Manager.SetAsync(
-            TestContributor.Setting1,
-            SettingValueIdentifier.Global,
-            "new-global-value");
-
-        var stored = await Store.FindAsync(
-            TestContributor.Setting1,
-            SettingValueIdentifier.Global);
-
-        stored.ShouldNotBeNull();
-        stored.Get<string>().ShouldBe("new-global-value");
-    }
-
-    [Fact]
-    public async Task ShouldEncryptWhenDefinitionAndContributorAreEncrypted()
-    {
-        const string content = "secret-value";
-
-        await Manager.SetAsync(
-            TestContributor.Encrypted,
-            SettingValueIdentifier.Global,
-            content);
-
-        var stored = await Store.FindAsync(
-            TestContributor.Encrypted,
-            SettingValueIdentifier.Global);
-
-        stored.ShouldNotBeNull();
-        stored!.Value.GetString().ShouldNotBe(content); // Stored encrypted
-
-        // Verify it can be decrypted back
-        var decrypted = JsonSerializer.Deserialize<string>(EncryptionService.Decrypt(stored!.Value.GetString()!));
-        decrypted.ShouldBe(content);
-    }
-
-    [Fact]
-    public async Task ShouldRemoveValueWhenEqualToFallback()
-    {
-        // First set a global value
-        await Manager.SetAsync(
-            TestContributor.Setting1,
-            SettingValueIdentifier.Global,
-            "global-value");
-
-        // Then set tenant value to same value with checkFallbackValue=true (default)
-        await Manager.SetAsync(
-            TestContributor.Setting1,
-            SettingValueIdentifier.Tenant(Tenant.Id),
-            "global-value");
-
-        // Tenant value should be removed (falls back to global)
-        var tenantValue = await Store.FindAsync(
-            TestContributor.Setting1,
-            SettingValueIdentifier.Tenant(Tenant.Id));
-        tenantValue.ShouldBeNull();
-
-        // Global value should still exist
-        var globalValue = await Store.FindAsync(
-            TestContributor.Setting1,
-            SettingValueIdentifier.Global);
-        globalValue.ShouldNotBeNull();
-        globalValue!.Get<string>().ShouldBe("global-value");
-    }
-
-    [Fact]
-    public async Task ShouldStoreValueWhenItDiffersFromFallbackValue()
-    {
-        await Manager.SetAsync(
-            TestContributor.Setting1,
-            SettingValueIdentifier.Global,
-            "global-value");
-
-        await Manager.SetAsync(
-            TestContributor.Setting1,
-            SettingValueIdentifier.Tenant(Tenant.Id),
-            "tenant-value");
-
-        var tenantValue = await Store.FindAsync(
-            TestContributor.Setting1,
-            SettingValueIdentifier.Tenant(Tenant.Id));
-        tenantValue.ShouldNotBeNull();
-        tenantValue!.Get<string>().ShouldBe("tenant-value");
-    }
-
-    [Fact]
-    public async Task ShouldSkipFallbackCheckWhenDisabled()
-    {
-        await Manager.SetAsync(
-            TestContributor.Setting1,
-            SettingValueIdentifier.Global,
-            "global-value");
-
-        // Explicitly disable fallback check - should store even if equals fallback
-        await Manager.SetAsync(
-            TestContributor.Setting1,
-            SettingValueIdentifier.Tenant(Tenant.Id),
-            "global-value",
-            checkFallbackValue: false);
-
-        var tenantValue = await Store.FindAsync(
-            TestContributor.Setting1,
-            SettingValueIdentifier.Tenant(Tenant.Id));
-        tenantValue.ShouldNotBeNull();
-        tenantValue.Get<string>().ShouldBe("global-value");
-    }
-
-    [Fact]
-    public async Task ShouldThrowWhenContributorIsNotAllowed()
-    {
-        // FilteredSetting only allows Tenant and Global, not User
-        var exception = await Should.ThrowAsync<BusinessException>(async () =>
-        {
-            await Manager.SetAsync(
-                TestContributor.Filtered,
-                SettingValueIdentifier.User("user-123"),
-                "user-value");
-        });
-
-        exception.Code.ShouldBe(SettingExceptionCodes.ContributorNotAllowed);
-    }
-
-    [Fact]
-    public async Task ShouldThrowWhenContributorIsDefaultOrConfiguration()
-    {
-        var exception = await Should.ThrowAsync<BusinessException>(async () =>
-        {
-            await Manager.SetAsync(
-                TestContributor.Setting1,
-                new SettingValueIdentifier(DefaultSettingValueContributor.ContributorName, null),
-                "default-value");
-        });
-        exception.Code.ShouldBe(SettingExceptionCodes.ContributorDoesNotSupportUpdates);
-
-        var exception2 = await Should.ThrowAsync<BusinessException>(async () =>
-        {
-            await Manager.SetAsync(
-                TestContributor.Setting1,
-                new SettingValueIdentifier(ISettingValueContributor.Configuration, null),
-                "configuration-value");
-        });
-        exception2.Code.ShouldBe(SettingExceptionCodes.ContributorDoesNotSupportUpdates);
-    }
-
-    [Fact]
-    public async Task ShouldRemoveUserValueWhenEqualToGlobalFallback()
-    {
-        await Manager.SetAsync(
-            TestContributor.Setting1,
-            SettingValueIdentifier.Global,
-            "global-value");
-
-        await Manager.SetAsync(
-            TestContributor.Setting1,
-            SettingValueIdentifier.Tenant(Tenant.Id),
-            "tenant-value");
-
-        // Tenant fallback is skipped for a user identifier, so global is compared
-        await Manager.SetAsync(
-            TestContributor.Setting1,
-            SettingValueIdentifier.User("user-123"),
-            "global-value");
-
-        var userValue = await Store.FindAsync(
-            TestContributor.Setting1,
-            SettingValueIdentifier.User("user-123"));
-        userValue.ShouldBeNull();
-
-        var tenantValue = await Store.FindAsync(
-            TestContributor.Setting1,
-            SettingValueIdentifier.Tenant(Tenant.Id));
-        tenantValue.ShouldNotBeNull();
-        tenantValue!.Get<string>().ShouldBe("tenant-value");
-
-        var globalValue = await Store.FindAsync(
-            TestContributor.Setting1,
-            SettingValueIdentifier.Global);
-        globalValue.ShouldNotBeNull();
-        globalValue!.Get<string>().ShouldBe("global-value");
+        SettingValueStore.SetAsync(
+            definition.Name,
+            identifier,
+            new SettingValue(JsonSerializer.SerializeToElement(value)));
+        return Task.CompletedTask;
     }
 }
 

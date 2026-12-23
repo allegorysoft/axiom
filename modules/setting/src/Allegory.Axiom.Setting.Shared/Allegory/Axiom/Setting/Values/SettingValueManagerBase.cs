@@ -5,33 +5,34 @@ using System.Linq;
 using System.Text.Json;
 using System.Threading.Tasks;
 using Allegory.Axiom.DependencyInjection;
-using Allegory.Axiom.Exceptions;
 using Allegory.Axiom.Security.Encryption;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 
 namespace Allegory.Axiom.Setting;
 
-public class SettingValueManager : ISettingValueManager, ISingletonService
+public abstract class SettingValueManagerBase : ISettingValueManager, ISingletonService
 {
-    public SettingValueManager(
-        IServiceProvider serviceProvider,
-        IOptions<SettingOptions> options,
-        ISettingDefinitionStore settingDefinitionStore,
-        IStringEncryptionService stringEncryptionService,
-        ISettingValueStore settingValueStore)
-    {
-        SettingDefinitionStore = settingDefinitionStore;
-        StringEncryptionService = stringEncryptionService;
-        SettingValueStore = settingValueStore;
+    // Provides shared read and contributor resolution logic for ISettingValueManager implementations.
+    // SettingValueManager and ConsumerSettingValueManager share the same read behavior;
+    // only the value-writing logic differs.
 
-        FillContributors(serviceProvider, options.Value.SettingValue);
+    protected SettingValueManagerBase(IServiceProvider serviceProvider)
+    {
+        SettingDefinitionStore = serviceProvider.GetRequiredService<ISettingDefinitionStore>();
+        SettingValueStore = serviceProvider.GetRequiredService<ISettingValueStore>();
+        StringEncryptionService = serviceProvider.GetRequiredService<IStringEncryptionService>();
+
+        // ReSharper disable once VirtualMemberCallInConstructor
+        Contributors = CreateContributors(
+            serviceProvider,
+            serviceProvider.GetRequiredService<IOptions<SettingOptions>>().Value.SettingValue);
     }
 
-    protected ImmutableArray<ISettingValueContributor> Contributors { get; private set; }
+    protected ImmutableArray<ISettingValueContributor> Contributors { get; }
     protected ISettingDefinitionStore SettingDefinitionStore { get; }
-    protected IStringEncryptionService StringEncryptionService { get; }
     protected ISettingValueStore SettingValueStore { get; }
+    protected IStringEncryptionService StringEncryptionService { get; }
 
     public virtual async ValueTask<SettingValue?> FindAsync(string name)
     {
@@ -189,97 +190,11 @@ public class SettingValueManager : ISettingValueManager, ISingletonService
         await SetAsync(definition, identifier, value, checkFallbackValue);
     }
 
-    public virtual async Task SetAsync<T>(
+    public abstract Task SetAsync<T>(
         SettingDefinition definition,
         SettingValueIdentifier identifier,
         T value,
-        bool checkFallbackValue = true)
-    {
-        CheckContributorAllowedToSet(definition, identifier);
-
-        var json = JsonSerializer.Serialize(value);
-        var element = JsonElement.Parse(json);
-
-        if (checkFallbackValue &&
-            await RemoveIfFallbackValueEqualsAsync(definition, identifier, element))
-        {
-            return;
-        }
-
-        if (definition.IsEncrypted && Contributors.Single(c => c.Name == identifier.Name).IsEncrypted)
-        {
-            element = JsonSerializer.SerializeToElement(StringEncryptionService.Encrypt(json));
-        }
-
-        await SettingValueStore.SetAsync(definition.Name, identifier, new SettingValue(element));
-    }
-
-    protected virtual void CheckContributorAllowedToSet(
-        SettingDefinition definition,
-        SettingValueIdentifier identifier)
-    {
-        if (!IsContributorAllowed(definition, identifier.Name))
-        {
-            throw new BusinessException(SettingExceptionCodes.ContributorNotAllowed)
-                .AddData("SettingName", definition.Name)
-                .AddData("ContributorName", identifier.Name);
-        }
-
-        if (identifier.Name is
-            DefaultSettingValueContributor.ContributorName or
-            ISettingValueContributor.Configuration)
-        {
-            throw new BusinessException(SettingExceptionCodes.ContributorDoesNotSupportUpdates)
-                .AddData("ContributorName", identifier.Name);
-        }
-    }
-
-    protected virtual async ValueTask<bool> RemoveIfFallbackValueEqualsAsync(
-        SettingDefinition definition,
-        SettingValueIdentifier identifier,
-        JsonElement element)
-    {
-        foreach (var contributor in Contributors.SkipWhile(c => c.Name != identifier.Name).Skip(1))
-        {
-            if (!IsContributorAllowed(definition, contributor.Name))
-            {
-                continue;
-            }
-
-            var result = await contributor.FindAsync(definition, identifier);
-
-            if (result is null)
-            {
-                continue;
-            }
-
-            if (IsSettingValueEquals(definition, contributor, result, element))
-            {
-                await SettingValueStore.RemoveAsync(definition.Name, identifier);
-                return true;
-            }
-
-            return false;
-        }
-
-        return false;
-    }
-
-    protected virtual bool IsSettingValueEquals(
-        SettingDefinition definition,
-        ISettingValueContributor contributor,
-        SettingValue value,
-        JsonElement element)
-    {
-        var compareValue = value.Value;
-
-        if (definition.IsEncrypted && contributor.IsEncrypted)
-        {
-            compareValue = DecryptSettingValue(value);
-        }
-
-        return JsonElement.DeepEquals(element, compareValue);
-    }
+        bool checkFallbackValue = true);
 
     protected virtual bool IsContributorAllowed(SettingDefinition definition, string contributorName)
     {
@@ -294,7 +209,9 @@ public class SettingValueManager : ISettingValueManager, ISingletonService
         return JsonElement.Parse(decrypted);
     }
 
-    private void FillContributors(IServiceProvider serviceProvider, SettingValueOptions options)
+    protected virtual ImmutableArray<ISettingValueContributor> CreateContributors(
+        IServiceProvider serviceProvider,
+        SettingValueOptions options)
     {
         var builder = ImmutableArray.CreateBuilder<ISettingValueContributor>(options.Contributors.Count);
         foreach (var contributor in options.Contributors.Reverse())
@@ -304,9 +221,8 @@ public class SettingValueManager : ISettingValueManager, ISingletonService
         }
 
         builder.Add(Activator.CreateInstance<DefaultSettingValueContributor>());
-        Contributors = builder.ToImmutable();
 
-        var duplicate = Contributors
+        var duplicate = builder
             .GroupBy(x => x.Name)
             .Where(x => x.Count() > 1)
             .Select(x => x.Key)
@@ -317,5 +233,7 @@ public class SettingValueManager : ISettingValueManager, ISingletonService
             throw new InvalidOperationException(
                 $"Duplicate setting value contributor names: {string.Join(", ", duplicate)}");
         }
+
+        return builder.ToImmutable();
     }
 }
