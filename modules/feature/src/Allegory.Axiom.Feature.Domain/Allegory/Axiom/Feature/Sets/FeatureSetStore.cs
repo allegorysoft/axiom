@@ -21,8 +21,8 @@ public class FeatureSetStore(
     IFeatureSetStore, ISingletonService
 {
     protected IFeatureSetRecordRepository Repository { get; } = repository;
-    protected FeatureSetManager Manager { get; } = manager;
     protected IFeatureSetAssignmentRecordRepository AssignmentRepository { get; } = assignmentRepository;
+    protected FeatureSetManager Manager { get; } = manager;
     protected HybridCache HybridCache { get; } = hybridCache;
     protected IUnitOfWorkManager UnitOfWorkManager { get; } = unitOfWorkManager;
     protected FeatureSetCacheKeyNormalizer CacheKeyNormalizer { get; } = cacheKeyNormalizer;
@@ -30,20 +30,17 @@ public class FeatureSetStore(
 
     public virtual async Task<IReadOnlyList<FeatureSet>> GetListAsync()
     {
-        var entities = await Repository.GetListAsync();
-        return entities.Select(set => new FeatureSet(set.Id, set.Name)).ToArray();
+        return await Repository.GetFeatureSetListAsync();
     }
 
     public virtual async Task<FeatureSet?> FindAsync(Guid id)
     {
-        var entity = await Repository.FindAsync(e => e.Id == id);
-        return entity is null ? null : new FeatureSet(entity.Id, entity.Name);
+        return await Repository.FindFeatureSetAsync(e => e.Id == id);
     }
 
     public virtual async Task<FeatureSet?> FindAsync(string name)
     {
-        var entity = await Repository.FindAsync(e => e.Name == name);
-        return entity is null ? null : new FeatureSet(entity.Id, entity.Name);
+        return await Repository.FindFeatureSetAsync(e => e.Name == name);
     }
 
     public virtual async Task AssignAsync(Guid tenantId, FeatureSetAssignment? assignment)
