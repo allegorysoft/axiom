@@ -11,20 +11,8 @@ const declarationOptions = {
   compilerOptions: {
     composite: false,
     paths: {
-      '@axiomframework/react-core': [
-        path.resolve(import.meta.dirname, '../../dist/libs/core/index.d.ts'),
-      ],
-      '@axiomframework/react-core/proxy': [
-        path.resolve(
-          import.meta.dirname,
-          '../../dist/libs/core/proxy/index.d.ts',
-        ),
-      ],
-      '@axiomframework/react-theme/components': [
-        path.resolve(
-          import.meta.dirname,
-          '../../dist/libs/theme/components/index.d.ts',
-        ),
+      '@axiomframework/react-*': [
+        path.resolve(import.meta.dirname, '../../dist/libs/*'),
       ],
     },
   },
@@ -75,10 +63,13 @@ export default defineConfig(() => ({
         /^react-dom(\/.*)?$/,
         /^react\/jsx-runtime$/,
         /^@microsoft/,
+        /^@hookform/,
         /^@axiomframework/,
         'react-router',
         '@hugeicons/react',
         '@hugeicons/core-free-icons',
+        'react-hook-form',
+        'zod',
       ],
       output: {
         preserveModules: true,

@@ -8,7 +8,8 @@ export function featureRoutes(): RouteObject[] {
     },
     {
       path: 'sets',
-      lazy: () => import('./sets/components/sets'),
+      handle: { pageTitleInToolbar: true },
+      lazy: () => import('./sets/sets'),
     },
   ];
 }

@@ -126,6 +126,7 @@ export function AxiomDataTable<D extends RowData>({
           columns={columns}
           resetColumnVisibility={table.resetColumnVisibility}
         />
+        {props.toolbar && props.toolbar}
       </div>
 
       <div className="@container">

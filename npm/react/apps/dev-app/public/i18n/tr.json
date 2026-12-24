@@ -9,7 +9,8 @@
     "LanguageDescription": "Tercih ettiğiniz dili seçin",
     "Support": "Destek",
     "Documents": "Doküman",
-    "NoRecordFound": "Kayıt bulunamadı"
+    "NoRecordFound": "Kayıt bulunamadı",
+    "Create": "Oluştur"
   },
   "AxiomTheme": {
     "Theme": "Tema",
@@ -86,6 +87,11 @@
     "Address": "Adres"
   },
   "AxiomFeature": {
-    "FeatureManagement": "Özellik yönetimi"
+    "FeatureManagement": "Özellik yönetimi",
+    "CreateSet": "Özellik seti ekle",
+    "CreateSetDescription": "Yeni bir özellik seti ismi girin",
+    "EditSet": "Özellik seti düzenle",
+    "EditSetDescription": "Özellik seti ismi güncelleyin",
+    "Name": "Adı"
   }
 }

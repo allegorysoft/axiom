@@ -32,10 +32,13 @@
     "react-router": "catalog:"
   },
   "dependencies": {
+    "@hookform/resolvers": "catalog:",
     "@hugeicons/core-free-icons": "catalog:",
     "@hugeicons/react": "catalog:",
     "@microsoft/kiota-abstractions": "catalog:",
     "@microsoft/kiota-http-fetchlibrary": "catalog:",
-    "@tanstack/react-table": "catalog:"
+    "@tanstack/react-table": "catalog:",
+    "react-hook-form": "catalog:",
+    "zod": "catalog:"
   }
 }

@@ -9,7 +9,8 @@
     "LanguageDescription": "Choose your preferred language",
     "Support": "Support",
     "Documents": "Documents",
-    "NoRecordFound": "No record found"
+    "NoRecordFound": "No record found",
+    "Create": "Create"
   },
   "AxiomTheme": {
     "Theme": "Theme",
@@ -86,6 +87,11 @@
     "Address": "Address"
   },
   "AxiomFeature": {
-    "FeatureManagement": "Feature Management"
+    "FeatureManagement": "Feature Management",
+    "CreateSet": "Create Set",
+    "CreateSetDescription": "Enter a name for the new feature set",
+    "EditSet": "Edit set",
+    "EditSetDescription": "Update the feature set name",
+    "Name": "Name"
   }
 }

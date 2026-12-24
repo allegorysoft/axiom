@@ -29,6 +29,7 @@
     "src/**/*.tsx",
     "proxy/**/*.ts",
     "../core/src/index.ts",
+    "../components/src/index.ts",
     "../theme/src/components/index.ts"
   ]
 }

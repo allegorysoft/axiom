@@ -4,7 +4,7 @@
   "sourceRoot": "libs/feature/src",
   "projectType": "library",
   "tags": ["scope:module"],
-  "implicitDependencies": ["core", "theme"],
+  "implicitDependencies": ["core", "theme", "components"],
   "targets": {
     "build": {
       "options": {
