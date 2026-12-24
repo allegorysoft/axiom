@@ -84,5 +84,8 @@
     "Email": "Email",
     "BirthDate": "Birth date",
     "Address": "Address"
+  },
+  "AxiomFeature": {
+    "FeatureManagement": "Feature Management"
   }
 }

@@ -84,5 +84,8 @@
     "Email": "Email",
     "BirthDate": "Doğum tarihi",
     "Address": "Adres"
+  },
+  "AxiomFeature": {
+    "FeatureManagement": "Özellik yönetimi"
   }
 }

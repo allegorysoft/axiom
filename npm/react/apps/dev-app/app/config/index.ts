@@ -10,6 +10,7 @@ import {
   provideNavItems,
 } from '@axiomframework/react-theme/components';
 import { configureAccount } from '@axiomframework/react-account/config';
+import { configureFeature } from '@axiomframework/react-feature-management/config';
 
 export async function loadEnvironment() {
   const environment = isDevMode()
@@ -22,6 +23,7 @@ export async function loadEnvironment() {
 export function configureApplication() {
   configureCore({ localization: { remote: { skipProvider: true } } });
   configureShared();
+  configureFeature();
   configureOAuth({ skipDiscovery: true });
   configureTheme();
   configureAccount();
