@@ -23,7 +23,7 @@ public class EfCoreFeatureSetRecordRepository<TDbContext>(
         var queryable = await GetQueryableAsync(false, cancellationToken);
 
         return await queryable
-            .Select(x => new FeatureSet(x.Id, x.Name))
+            .Select(x => new FeatureSet { Id = x.Id, Name = x.Name })
             .FirstOrDefaultAsync(predicate, cancellationToken);
     }
 
@@ -34,7 +34,7 @@ public class EfCoreFeatureSetRecordRepository<TDbContext>(
         var queryable = await GetQueryableAsync(false, cancellationToken);
 
         return await queryable
-            .Select(x => new FeatureSet(x.Id, x.Name))
+            .Select(x => new FeatureSet { Id = x.Id, Name = x.Name })
             .ToListAsync(cancellationToken);
     }
 }
