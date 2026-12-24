@@ -23,7 +23,7 @@
         <PackageVersion Include="DistributedLock" Version="2.8.4"/>
 
         <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="11.0.0"/>
-        <PackageVersion Include="MongoDB.EntityFrameworkCore" Version="10.0.6"/>
+        <PackageVersion Include="MongoDB.EntityFrameworkCore" Version="11.0.0"/>
         <PackageVersion Include="MongoDB.Driver" Version="3.14.1"/>
 
         <PackageVersion Include="OpenTelemetry.Api" Version="$(OpenTelemetryVersion)"/>
