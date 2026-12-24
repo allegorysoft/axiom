@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>$(DotnetVersion)</TargetFramework>
+        <RootNamespace/>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\src\Allegory.Axiom.Setting.Shared\Allegory.Axiom.Setting.Shared.csproj"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\..\..\framework\src\core\Allegory.Axiom.TestBase\Allegory.Axiom.TestBase.csproj"/>
+    </ItemGroup>
+
+</Project>

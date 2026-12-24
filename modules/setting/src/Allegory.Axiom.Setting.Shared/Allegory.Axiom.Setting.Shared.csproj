@@ -1,0 +1,12 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>$(DotnetVersion)</TargetFramework>
+        <RootNamespace/>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\..\..\framework\src\template\Allegory.Axiom.Template.Framework.Abstractions\Allegory.Axiom.Template.Framework.Abstractions.csproj"/>
+    </ItemGroup>
+
+</Project>

@@ -182,9 +182,11 @@
     <Project Path="modules/feature/src/Allegory.Axiom.Feature.Domain/Allegory.Axiom.Feature.Domain.csproj" />
     <Project Path="modules/feature/src/Allegory.Axiom.Feature.EntityFrameworkCore/Allegory.Axiom.Feature.EntityFrameworkCore.csproj" />
     <Project Path="modules/feature/src/Allegory.Axiom.Feature.HttpApi/Allegory.Axiom.Feature.HttpApi.csproj" />
+    <Project Path="modules/feature/src/Allegory.Axiom.Feature.Shared/Allegory.Axiom.Feature.Shared.csproj" />
   </Folder>
   <Folder Name="/modules/feature/test/">
     <Project Path="modules/feature/test/Allegory.Axiom.Feature.Domain.Tests/Allegory.Axiom.Feature.Domain.Tests.csproj" />
+    <Project Path="modules/feature/test/Allegory.Axiom.Feature.Shared.Tests/Allegory.Axiom.Feature.Shared.Tests.csproj" />
   </Folder>
   <Folder Name="/modules/localization/" />
   <Folder Name="/modules/localization/host/">
@@ -212,8 +214,10 @@
     <Project Path="modules/setting/src/Allegory.Axiom.Setting.Domain/Allegory.Axiom.Setting.Domain.csproj" />
     <Project Path="modules/setting/src/Allegory.Axiom.Setting.EntityFrameworkCore.MongoDB/Allegory.Axiom.Setting.EntityFrameworkCore.MongoDB.csproj" />
     <Project Path="modules/setting/src/Allegory.Axiom.Setting.EntityFrameworkCore/Allegory.Axiom.Setting.EntityFrameworkCore.csproj" />
+    <Project Path="modules/setting/src/Allegory.Axiom.Setting.Shared/Allegory.Axiom.Setting.Shared.csproj" />
   </Folder>
   <Folder Name="/modules/setting/test/">
     <Project Path="modules/setting/test/Allegory.Axiom.Setting.Domain.Tests/Allegory.Axiom.Setting.Domain.Tests.csproj" />
+    <Project Path="modules/setting/test/Allegory.Axiom.Setting.Shared.Tests/Allegory.Axiom.Setting.Shared.Tests.csproj" />
   </Folder>
 </Solution>

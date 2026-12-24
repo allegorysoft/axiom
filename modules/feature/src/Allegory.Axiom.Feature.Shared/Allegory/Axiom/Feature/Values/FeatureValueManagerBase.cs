@@ -2,30 +2,31 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
-using System.Text.Json;
 using System.Threading.Tasks;
 using Allegory.Axiom.DependencyInjection;
-using Allegory.Axiom.Exceptions;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 
 namespace Allegory.Axiom.Feature;
 
-public class FeatureValueManager : IFeatureValueManager, ISingletonService
+public abstract class FeatureValueManagerBase : IFeatureValueManager, ISingletonService
 {
-    public FeatureValueManager(
-        IServiceProvider serviceProvider,
-        IOptions<FeatureOptions> options,
-        IFeatureDefinitionStore featureDefinitionStore,
-        IFeatureValueStore featureValueStore)
-    {
-        FeatureDefinitionStore = featureDefinitionStore;
-        FeatureValueStore = featureValueStore;
+    // Provides shared read and contributor resolution logic for IFeatureValueManager implementations.
+    // FeatureValueManager and ConsumerFeatureValueManager share the same read behavior;
+    // only the value-writing logic differs.
 
-        FillContributors(serviceProvider, options.Value.FeatureValue);
+    protected FeatureValueManagerBase(IServiceProvider serviceProvider)
+    {
+        FeatureDefinitionStore = serviceProvider.GetRequiredService<IFeatureDefinitionStore>();
+        FeatureValueStore = serviceProvider.GetRequiredService<IFeatureValueStore>();
+
+        // ReSharper disable once VirtualMemberCallInConstructor
+        Contributors = CreateContributors(
+            serviceProvider,
+            serviceProvider.GetRequiredService<IOptions<FeatureOptions>>().Value.FeatureValue);
     }
 
-    protected ImmutableArray<IFeatureValueContributor> Contributors { get; private set; }
+    protected ImmutableArray<IFeatureValueContributor> Contributors { get; }
     protected IFeatureDefinitionStore FeatureDefinitionStore { get; }
     protected IFeatureValueStore FeatureValueStore { get; }
 
@@ -143,7 +144,7 @@ public class FeatureValueManager : IFeatureValueManager, ISingletonService
         return result.ToImmutable();
     }
 
-    public virtual async Task SetAsync<T>(
+    public async Task SetAsync<T>(
         string name,
         FeatureValueIdentifier identifier,
         T value,
@@ -153,64 +154,15 @@ public class FeatureValueManager : IFeatureValueManager, ISingletonService
         await SetAsync(definition, identifier, value, checkFallbackValue);
     }
 
-    public virtual async Task SetAsync<T>(
+    public abstract Task SetAsync<T>(
         FeatureDefinition definition,
         FeatureValueIdentifier identifier,
         T value,
-        bool checkFallbackValue = true)
-    {
-        CheckContributorAllowedToSet(definition, identifier);
+        bool checkFallbackValue = true);
 
-        var json = JsonSerializer.Serialize(value);
-        var element = JsonElement.Parse(json);
-
-        if (checkFallbackValue &&
-            await RemoveIfFallbackValueEqualsAsync(definition, identifier, element))
-        {
-            return;
-        }
-
-        await FeatureValueStore.SetAsync(definition.Name, identifier, new FeatureValue(element));
-    }
-
-    protected virtual void CheckContributorAllowedToSet(
-        FeatureDefinition definition,
-        FeatureValueIdentifier identifier)
-    {
-        if (identifier.Name is DefaultFeatureValueContributor.ContributorName)
-        {
-            throw new BusinessException(FeatureExceptionCodes.ContributorDoesNotSupportUpdates)
-                .AddData("ContributorName", identifier.Name);
-        }
-    }
-
-    protected virtual async ValueTask<bool> RemoveIfFallbackValueEqualsAsync(
-        FeatureDefinition definition,
-        FeatureValueIdentifier identifier,
-        JsonElement element)
-    {
-        foreach (var contributor in Contributors.SkipWhile(c => c.Name != identifier.Name).Skip(1))
-        {
-            var result = await contributor.FindAsync(definition, identifier);
-
-            if (result is null)
-            {
-                continue;
-            }
-
-            if (JsonElement.DeepEquals(result.Value, element))
-            {
-                await FeatureValueStore.RemoveAsync(definition.Name, identifier);
-                return true;
-            }
-
-            return false;
-        }
-
-        return false;
-    }
-
-    private void FillContributors(IServiceProvider serviceProvider, FeatureValueOptions options)
+    protected virtual ImmutableArray<IFeatureValueContributor> CreateContributors(
+        IServiceProvider serviceProvider,
+        FeatureValueOptions options)
     {
         var builder = ImmutableArray.CreateBuilder<IFeatureValueContributor>(options.Contributors.Count);
         foreach (var contributor in options.Contributors.Reverse())
@@ -220,9 +172,8 @@ public class FeatureValueManager : IFeatureValueManager, ISingletonService
         }
 
         builder.Add(Activator.CreateInstance<DefaultFeatureValueContributor>());
-        Contributors = builder.ToImmutable();
 
-        var duplicate = Contributors
+        var duplicate = builder
             .GroupBy(x => x.Name)
             .Where(x => x.Count() > 1)
             .Select(x => x.Key)
@@ -233,5 +184,7 @@ public class FeatureValueManager : IFeatureValueManager, ISingletonService
             throw new InvalidOperationException(
                 $"Duplicate feature value contributor names: {string.Join(", ", duplicate)}");
         }
+
+        return builder.ToImmutable();
     }
 }

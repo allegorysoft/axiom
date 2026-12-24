@@ -4,7 +4,7 @@ using System.Threading.Tasks;
 
 namespace Allegory.Axiom.Setting;
 
-internal sealed class DefaultSettingValueContributor : ISettingValueContributor
+public sealed class DefaultSettingValueContributor : ISettingValueContributor
 {
     public const string ContributorName = "D";
 

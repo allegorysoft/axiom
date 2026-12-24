@@ -4,7 +4,7 @@ using System.Threading.Tasks;
 
 namespace Allegory.Axiom.Feature;
 
-internal sealed class DefaultFeatureValueContributor : IFeatureValueContributor
+public sealed class DefaultFeatureValueContributor : IFeatureValueContributor
 {
     public const string ContributorName = "D";
 

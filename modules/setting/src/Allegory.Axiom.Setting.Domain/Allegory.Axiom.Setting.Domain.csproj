@@ -11,6 +11,7 @@
 
     <ItemGroup>
         <ProjectReference Include="..\..\..\..\framework\src\ddd\Allegory.Axiom.Domain\Allegory.Axiom.Domain.csproj"/>
+        <ProjectReference Include="..\Allegory.Axiom.Setting.Shared\Allegory.Axiom.Setting.Shared.csproj"/>
     </ItemGroup>
 
 </Project>
