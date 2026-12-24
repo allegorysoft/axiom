@@ -117,7 +117,10 @@ export function AxiomDataTable<D extends RowData>({
             <AppPageTitle title={pageTitle} />
           </div>
         )}
-        <DataTableFilter filterOptions={props.filterOptions!} />
+
+        {props.filterOptions && (
+          <DataTableFilter filterOptions={props.filterOptions} />
+        )}
 
         <ColumnVisibilitySettings
           columns={columns}

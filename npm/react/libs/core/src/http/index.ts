@@ -5,4 +5,7 @@ export {
   removeHttpClient,
 } from './http-client-factory';
 export { ApiClient, getApiClient } from './api-client';
-export { createKiotaAdapter } from './kiota-adapter';
+export {
+  createKiotaAdapter,
+  AbortSignalRequestOption,
+} from './kiota-adapter';

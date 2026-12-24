@@ -10,6 +10,8 @@ export const environment: Environment = {
     redirectUri: 'http://localhost:5173',
   },
   endpoints: {
-    Default: { url: 'http://localhost:5069' },
+    Default: { url: 'http://localhost:5175' },
+    // Setting: { url: 'http://localhost:5069' },
+    // Feature: { url: 'http://localhost:5175' },
   },
 };
