@@ -4,6 +4,7 @@ import { cn } from 'cn';
 import { getCookie } from '@axiomframework/react-core';
 
 import { SidebarInset, SidebarProvider } from '../ui/sidebar';
+import { Toaster } from '../ui/toast';
 import {
   useColorTheme,
   useFont,
@@ -80,6 +81,7 @@ export function AppLayout() {
         </SidebarInset>
 
         <SettingsDialogHost />
+        <Toaster />
       </SettingsDialogProvider>
     </SidebarProvider>
   );
