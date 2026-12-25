@@ -9,7 +9,17 @@
     "LanguageDescription": "Tercih ettiğiniz dili seçin",
     "Support": "Destek",
     "Documents": "Doküman",
-    "NoRecordFound": "Kayıt bulunamadı"
+    "NoRecordFound": "Kayıt bulunamadı",
+    "Save": "Kaydet",
+    "Create": "Oluştur",
+    "Cancel": "İptal",
+    "Delete": "Sil",
+    "Success": "İşlem Başarılı",
+    "AreYouSure": "Emin misin ?",
+    "CreatedSuccessfully": "Kayıt başarıyla oluşturuldu",
+    "UpdatedSuccessfully": "Kayıt başarıyla güncellendi",
+    "DeletedSuccessfully": "Kayıt başarıyla silindi",
+    "DeleteConfirmation": "\"{name}\" kaydını silmek istediğinizden emin misiniz? Bu işlem geri alınamaz."
   },
   "AxiomTheme": {
     "Theme": "Tema",
@@ -84,5 +94,13 @@
     "Email": "Email",
     "BirthDate": "Doğum tarihi",
     "Address": "Adres"
+  },
+  "AxiomFeature": {
+    "FeatureManagement": "Özellik yönetimi",
+    "CreateSet": "Özellik seti ekle",
+    "CreateSetDescription": "Yeni bir özellik seti ismi girin",
+    "EditSet": "Özellik seti düzenle",
+    "EditSetDescription": "Özellik seti ismi güncelleyin",
+    "Name": "Adı"
   }
 }

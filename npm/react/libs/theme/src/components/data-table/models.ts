@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type {
   RowData,
   TableFeatures,
@@ -18,6 +19,7 @@ export type DataTableProps<
   filterOptions?: FilterOptions;
   paginationOptions?: PaginationOptions;
   load?: (model: DataTableLoad) => void;
+  toolbar?: ReactNode;
 };
 
 export type DataTableLoad = {

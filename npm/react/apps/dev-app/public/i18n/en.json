@@ -9,7 +9,17 @@
     "LanguageDescription": "Choose your preferred language",
     "Support": "Support",
     "Documents": "Documents",
-    "NoRecordFound": "No record found"
+    "NoRecordFound": "No record found",
+    "Save": "Save",
+    "Create": "Create",
+    "Cancel": "Cancel",
+    "Delete": "Delete",
+    "Success": "Success",
+    "AreYouSure": "Are you sure?",
+    "CreatedSuccessfully": "Record created successfully",
+    "UpdatedSuccessfully": "Record updated successfully",
+    "DeletedSuccessfully": "Record deleted successfully",
+    "DeleteConfirmation": "Are you sure you want to delete \"{name}\"? This action cannot be undone."
   },
   "AxiomTheme": {
     "Theme": "Theme",
@@ -84,5 +94,13 @@
     "Email": "Email",
     "BirthDate": "Birth date",
     "Address": "Address"
+  },
+  "AxiomFeature": {
+    "FeatureManagement": "Feature Management",
+    "CreateSet": "Create Set",
+    "CreateSetDescription": "Enter a name for the new feature set",
+    "EditSet": "Edit set",
+    "EditSetDescription": "Update the feature set name",
+    "Name": "Name"
   }
 }

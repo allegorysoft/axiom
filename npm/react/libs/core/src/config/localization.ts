@@ -1,13 +1,16 @@
 import type { Provider } from '../models/common';
 import { provideInitializers } from '../initializer/registry';
 
-import type { Translations } from './localization';
-import { localizerStore, setCultureReloadHandler } from './localizer-store';
+import type { Translations } from '../localization/localization';
+import {
+  localizerStore,
+  setCultureReloadHandler,
+} from '../localization/localizer-store';
 import {
   clientLocalizationProvider,
   remoteLocalizationProvider,
-} from './localization-providers';
-import { seed } from './localization-utils';
+} from '../localization/localization-providers';
+import { seed } from '../localization/localization-utils';
 import { withGroupName } from '../menu/nav/nav-utils';
 
 export type LocalizationOptions = {
@@ -40,7 +43,7 @@ export type LocalizationOptions = {
   readonly translationProviders?: Record<string, Provider<Translations>>;
 };
 
-export function configureLocalization(options?: LocalizationOptions) {
+export function initializeLocalization(options?: LocalizationOptions) {
   provideInitializers({
     configure: () =>
       seed(buildProviders(options?.defaultCulture, options), localizerStore),

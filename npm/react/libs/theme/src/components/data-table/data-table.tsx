@@ -117,12 +117,16 @@ export function AxiomDataTable<D extends RowData>({
             <AppPageTitle title={pageTitle} />
           </div>
         )}
-        <DataTableFilter filterOptions={props.filterOptions!} />
+
+        {props.filterOptions && (
+          <DataTableFilter filterOptions={props.filterOptions} />
+        )}
 
         <ColumnVisibilitySettings
           columns={columns}
           resetColumnVisibility={table.resetColumnVisibility}
         />
+        {props.toolbar && props.toolbar}
       </div>
 
       <div className="@container">
@@ -180,7 +184,7 @@ export function AxiomDataTable<D extends RowData>({
                     }
                     className="h-24 text-center"
                   >
-                    {t('AxiomTheme:NoRecordFound')}
+                    {t('AxiomBase:NoRecordFound')}
                   </TableCell>
                 </TableRow>
               )}
