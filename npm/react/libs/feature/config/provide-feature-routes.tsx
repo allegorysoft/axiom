@@ -1,3 +1,5 @@
+import { Package2 } from '@hugeicons/core-free-icons';
+import { HugeiconsIcon } from '@hugeicons/react';
 import { navStore } from '@axiomframework/react-core';
 
 export function provideFeatureRoutes() {
@@ -6,6 +8,7 @@ export function provideFeatureRoutes() {
   navStore.addGroup(groupName, {
     children: [
       {
+        icon: <HugeiconsIcon icon={Package2} />,
         title: 'Sets',
         url: '/feature-management/sets',
       },
