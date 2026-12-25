@@ -70,7 +70,7 @@ export function Component() {
       <div className="mb-3 flex justify-end"></div>
 
       <AxiomDataTable<FeatureSetDto>
-        pageTitle="Sets"
+        pageTitle={t('AxiomFeature:Sets')}
         features={axiomDataTableFeatures}
         columns={columns}
         data={sets}

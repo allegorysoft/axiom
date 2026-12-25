@@ -9,7 +9,7 @@ export function provideFeatureRoutes() {
     children: [
       {
         icon: <HugeiconsIcon icon={Package2} />,
-        title: 'Sets',
+        title: 'AxiomFeature:Sets',
         url: '/feature-management/sets',
       },
     ],

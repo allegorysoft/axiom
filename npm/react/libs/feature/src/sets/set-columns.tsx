@@ -18,7 +18,7 @@ export function createFeatureSetColumns(
     columnHelper.accessor('name', {
       id: 'name',
       header: ({ column }) => (
-        <DataTableSortingHeader column={column} title="Name" />
+        <DataTableSortingHeader column={column} title="AxiomFeature:Name" />
       ),
     }),
     createDataTableActionsColumn<FeatureSetDto>([
