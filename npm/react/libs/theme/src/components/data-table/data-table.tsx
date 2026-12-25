@@ -184,7 +184,7 @@ export function AxiomDataTable<D extends RowData>({
                     }
                     className="h-24 text-center"
                   >
-                    {t('AxiomTheme:NoRecordFound')}
+                    {t('AxiomBase:NoRecordFound')}
                   </TableCell>
                 </TableRow>
               )}
