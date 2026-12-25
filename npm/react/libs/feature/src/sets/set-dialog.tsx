@@ -19,10 +19,11 @@ import {
   FieldGroup,
   FieldLabel,
   Input,
+  toast,
 } from '@axiomframework/react-theme/components';
 import {
-  FeatureSetCreateUpdateDto,
   type FeatureSetDto,
+  type FeatureSetCreateUpdateDto,
   createApiClient,
 } from '@axiomframework/react-feature-management/proxy';
 
@@ -85,8 +86,18 @@ export function FeatureSetDialog({
     try {
       if (featureSet?.id) {
         await updateFeatureSet(featureSet.id, values);
+        toast.add({
+          type: 'success',
+          title: t('AxiomBase:Success'),
+          description: t('AxiomBase:UpdatedSuccessfully'),
+        });
       } else {
         await createFeatureSet(values);
+        toast.add({
+          type: 'success',
+          title: t('AxiomBase:Success'),
+          description: t('AxiomBase:CreatedSuccessfully'),
+        });
       }
 
       onOpenChange(false);
@@ -126,9 +137,9 @@ export function FeatureSetDialog({
 
             <DialogFooter>
               <DialogClose render={<Button type="button" variant="outline" />}>
-                Cancel
+                {t('AxiomBase:Cancel')}
               </DialogClose>
-              <Button type="submit">Save</Button>
+              <Button type="submit">{t('AxiomBase:Save')}</Button>
             </DialogFooter>
           </form>
         </FormProvider>
@@ -137,17 +148,17 @@ export function FeatureSetDialog({
   );
 }
 
+let client: ReturnType<typeof createApiClient> | undefined;
+
+function getClient() {
+  return (client ??= createApiClient(createKiotaAdapter('Feature')));
+}
 function fetchFeatureSet(id: string) {
-  const client = createApiClient(createKiotaAdapter('Feature'));
-  return client.api.featureManagement.sets.byId(id).get();
+  return getClient().api.featureManagement.sets.byId(id).get();
 }
-
 function createFeatureSet(input: FeatureSetCreateUpdateDto) {
-  const client = createApiClient(createKiotaAdapter('Feature'));
-  return client.api.featureManagement.sets.post(input);
+  return getClient().api.featureManagement.sets.post(input);
 }
-
 function updateFeatureSet(id: string, input: FeatureSetCreateUpdateDto) {
-  const client = createApiClient(createKiotaAdapter('Feature'));
-  return client.api.featureManagement.sets.byId(id).put(input);
+  return getClient().api.featureManagement.sets.byId(id).put(input);
 }

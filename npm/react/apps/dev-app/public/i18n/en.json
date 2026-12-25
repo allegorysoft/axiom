@@ -10,7 +10,16 @@
     "Support": "Support",
     "Documents": "Documents",
     "NoRecordFound": "No record found",
-    "Create": "Create"
+    "Save": "Save",
+    "Create": "Create",
+    "Cancel": "Cancel",
+    "Delete": "Delete",
+    "Success": "Success",
+    "AreYouSure": "Are you sure?",
+    "CreatedSuccessfully": "Record created successfully",
+    "UpdatedSuccessfully": "Record updated successfully",
+    "DeletedSuccessfully": "Record deleted successfully",
+    "DeleteConfirmation": "Are you sure you want to delete \"{name}\"? This action cannot be undone."
   },
   "AxiomTheme": {
     "Theme": "Theme",

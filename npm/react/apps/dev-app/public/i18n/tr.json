@@ -10,7 +10,16 @@
     "Support": "Destek",
     "Documents": "Doküman",
     "NoRecordFound": "Kayıt bulunamadı",
-    "Create": "Oluştur"
+    "Save": "Kaydet",
+    "Create": "Oluştur",
+    "Cancel": "İptal",
+    "Delete": "Sil",
+    "Success": "İşlem Başarılı",
+    "AreYouSure": "Emin misin ?",
+    "CreatedSuccessfully": "Kayıt başarıyla oluşturuldu",
+    "UpdatedSuccessfully": "Kayıt başarıyla güncellendi",
+    "DeletedSuccessfully": "Kayıt başarıyla silindi",
+    "DeleteConfirmation": "\"{name}\" kaydını silmek istediğinizden emin misiniz? Bu işlem geri alınamaz."
   },
   "AxiomTheme": {
     "Theme": "Tema",

@@ -4,9 +4,11 @@ import { PlusIcon } from '@hugeicons/core-free-icons';
 
 import { createKiotaAdapter, useTranslation } from '@axiomframework/react-core';
 import {
+  AxiomDeleteAlertDialog,
   AxiomDataTable,
   axiomDataTableFeatures,
   Button,
+  toast,
 } from '@axiomframework/react-theme/components';
 import {
   type FeatureSetDto,
@@ -21,6 +23,7 @@ export function Component() {
   const [sets, setSets] = useState<FeatureSetDto[]>([]);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingSet, setEditingSet] = useState<FeatureSetDto | null>(null);
+  const [deletingSet, setDeletingSet] = useState<FeatureSetDto | null>(null);
 
   function loadSets() {
     fetchFeatureSets()
@@ -38,11 +41,29 @@ export function Component() {
     setDialogOpen(true);
   }
 
+  function openDeleteDialog(set: FeatureSetDto) {
+    setDeletingSet(set);
+  }
+
+  async function confirmDelete() {
+    if (!deletingSet?.id) {
+      return;
+    }
+
+    await deleteFeatureSet(deletingSet.id);
+    toast.add({
+      type: 'success',
+      title: t('AxiomBase:Success'),
+      description: t('AxiomBase:DeletedSuccessfully'),
+    });
+    loadSets();
+  }
+
   useEffect(() => {
     loadSets();
   }, []);
 
-  const columns = createFeatureSetColumns(openEditDialog);
+  const columns = createFeatureSetColumns(openEditDialog, openDeleteDialog);
 
   return (
     <>
@@ -69,11 +90,30 @@ export function Component() {
         onOpenChange={setDialogOpen}
         onSaved={loadSets}
       />
+
+      <AxiomDeleteAlertDialog
+        open={deletingSet !== null}
+        name={deletingSet?.name}
+        onOpenChange={(open: boolean) => {
+          if (!open) {
+            setDeletingSet(null);
+          }
+        }}
+        onDelete={confirmDelete}
+      />
     </>
   );
 }
 
+let client: ReturnType<typeof createApiClient> | undefined;
+function getClient() {
+  return (client ??= createApiClient(createKiotaAdapter('Feature')));
+}
+
 function fetchFeatureSets() {
-  const client = createApiClient(createKiotaAdapter('Feature'));
-  return client.api.featureManagement.sets.get();
+  return getClient().api.featureManagement.sets.get();
+}
+
+function deleteFeatureSet(id: string) {
+  return getClient().api.featureManagement.sets.byId(id).delete();
 }

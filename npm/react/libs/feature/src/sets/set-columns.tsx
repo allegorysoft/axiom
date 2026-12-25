@@ -8,7 +8,10 @@ import {
 } from '@axiomframework/react-theme/components';
 import type { FeatureSetDto } from '@axiomframework/react-feature-management/proxy';
 
-export function createFeatureSetColumns(onEdit: (set: FeatureSetDto) => void) {
+export function createFeatureSetColumns(
+  onEdit: (set: FeatureSetDto) => void,
+  onDelete: (set: FeatureSetDto) => void,
+) {
   const columnHelper = createDataTableColumnHelper<FeatureSetDto>();
 
   return columnHelper.columns([
@@ -28,7 +31,7 @@ export function createFeatureSetColumns(onEdit: (set: FeatureSetDto) => void) {
         icon: <HugeiconsIcon icon={Delete02Icon} aria-hidden="true" />,
         label: 'AxiomTheme:Delete',
         variant: 'destructive',
-        onClick: () => {},
+        onClick: onDelete,
       },
     ]),
   ]);
