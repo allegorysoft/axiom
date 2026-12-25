@@ -6,7 +6,7 @@ import {
   createDataTableColumnHelper,
   DataTableSortingHeader,
 } from '@axiomframework/react-theme/components';
-import { type FeatureSetDto } from '@axiomframework/react-feature-management/proxy';
+import type { FeatureSetDto } from '@axiomframework/react-feature-management/proxy';
 
 export function createFeatureSetColumns(onEdit: (set: FeatureSetDto) => void) {
   const columnHelper = createDataTableColumnHelper<FeatureSetDto>();

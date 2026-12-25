@@ -13,8 +13,8 @@ import {
   createApiClient,
 } from '@axiomframework/react-feature-management/proxy';
 
-import { createFeatureSetColumns } from './feature-set-columns';
-import { FeatureSetDialog } from './feature-set-dialog';
+import { createFeatureSetColumns } from './set-columns';
+import { FeatureSetDialog } from './set-dialog';
 
 export function Component() {
   const t = useTranslation();

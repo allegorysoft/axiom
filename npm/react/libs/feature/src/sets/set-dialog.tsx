@@ -27,7 +27,7 @@ import {
 } from '@axiomframework/react-feature-management/proxy';
 
 const schema = z.object({
-  name: z.string().trim().min(3),
+  name: z.string().trim().min(2),
 });
 
 type FormValues = z.infer<typeof schema>;
@@ -88,6 +88,7 @@ export function FeatureSetDialog({
       } else {
         await createFeatureSet(values);
       }
+
       onOpenChange(false);
       onSaved();
     } catch {}
@@ -118,6 +119,7 @@ export function FeatureSetDialog({
                   id="name"
                   placeholder="Name"
                   autoFocus
+                  autoComplete="off"
                 />
               </FormField>
             </FieldGroup>
