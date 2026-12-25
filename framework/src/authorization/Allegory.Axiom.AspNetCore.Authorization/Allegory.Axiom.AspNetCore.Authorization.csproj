@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>$(DotnetVersion)</TargetFramework>
+        <RootNamespace/>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\Allegory.Axiom.Authorization.Abstractions\Allegory.Axiom.Authorization.Abstractions.csproj"/>
+        <ProjectReference Include="..\..\feature\Allegory.Axiom.Feature.Abstractions\Allegory.Axiom.Feature.Abstractions.csproj"/>
+        <ProjectReference Include="..\..\modularity\Allegory.Axiom.Hosting.Abstractions\Allegory.Axiom.Hosting.Abstractions.csproj"/>
+    </ItemGroup>
+
+</Project>

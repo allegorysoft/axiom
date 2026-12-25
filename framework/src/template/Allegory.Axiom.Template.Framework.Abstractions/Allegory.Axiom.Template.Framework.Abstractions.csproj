@@ -6,6 +6,7 @@
     </PropertyGroup>
 
     <ItemGroup>
+        <ProjectReference Include="..\..\authorization\Allegory.Axiom.Authorization.Abstractions\Allegory.Axiom.Authorization.Abstractions.csproj"/>
         <ProjectReference Include="..\..\caching\Allegory.Axiom.Caching.Abstractions\Allegory.Axiom.Caching.Abstractions.csproj"/>
         <ProjectReference Include="..\..\core\Allegory.Axiom.Core\Allegory.Axiom.Core.csproj"/>
         <ProjectReference Include="..\..\data\Allegory.Axiom.Data.Abstractions\Allegory.Axiom.Data.Abstractions.csproj"/>

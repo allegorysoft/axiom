@@ -50,6 +50,7 @@
         <PackageVersion Include="Aspire.Hosting.PostgreSQL" Version="$(AspireVersion)"/>
         <PackageVersion Include="Aspire.Hosting.Redis" Version="$(AspireVersion)"/>
 
+        <PackageVersion Include="Microsoft.AspNetCore.Authorization" Version="$(RuntimePackageVersion)"/>
         <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="$(RuntimePackageVersion)"/>
         <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="$(RuntimePackageVersion)"/>
 

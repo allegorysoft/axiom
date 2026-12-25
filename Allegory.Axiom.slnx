@@ -10,6 +10,10 @@
     <Project Path="framework/src/aspnetcore/Allegory.Axiom.AspNetCore.OpenApi/Allegory.Axiom.AspNetCore.OpenApi.csproj" />
     <Project Path="framework/src/aspnetcore/Allegory.Axiom.AspNetCore/Allegory.Axiom.AspNetCore.csproj" />
   </Folder>
+  <Folder Name="/framework/src/authorization/">
+    <Project Path="framework/src/authorization/Allegory.Axiom.Authorization.Abstractions/Allegory.Axiom.Authorization.Abstractions.csproj" />
+    <Project Path="framework/src/authorization/Allegory.Axiom.AspNetCore.Authorization/Allegory.Axiom.AspNetCore.Authorization.csproj" />
+  </Folder>
   <Folder Name="/framework/src/caching/">
     <Project Path="framework/src/caching/Allegory.Axiom.Caching.Abstractions/Allegory.Axiom.Caching.Abstractions.csproj" />
     <Project Path="framework/src/caching/Allegory.Axiom.Caching.FusionCache/Allegory.Axiom.Caching.FusionCache.csproj" />
