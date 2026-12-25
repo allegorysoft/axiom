@@ -10,6 +10,7 @@
     </ItemGroup>
 
     <ItemGroup>
+        <ProjectReference Include="..\..\authorization\Allegory.Axiom.Authorization\Allegory.Axiom.Authorization.csproj"/>
         <ProjectReference Include="..\..\caching\Allegory.Axiom.Caching\Allegory.Axiom.Caching.csproj"/>
         <ProjectReference Include="..\..\data\Allegory.Axiom.Data\Allegory.Axiom.Data.csproj"/>
         <ProjectReference Include="..\..\distributed-locking\Allegory.Axiom.DistributedLocking\Allegory.Axiom.DistributedLocking.csproj"/>

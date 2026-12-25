@@ -11,8 +11,11 @@ internal sealed class AuthorizationPackage : IConfigureApplication
     public static Task ConfigureAsync(IHostApplicationBuilder builder)
     {
         builder.Services.AddAuthorizationCore();
+
         builder.Services.AddSingleton<IAuthorizationPolicyProvider, AxiomAuthorizationPolicyProvider>();
+
         builder.Services.AddSingleton<IAuthorizationHandler, FeatureAuthorizationHandler>();
+        builder.Services.AddSingleton<IAuthorizationHandler, PermissionAuthorizationHandler>();
 
         return Task.CompletedTask;
     }

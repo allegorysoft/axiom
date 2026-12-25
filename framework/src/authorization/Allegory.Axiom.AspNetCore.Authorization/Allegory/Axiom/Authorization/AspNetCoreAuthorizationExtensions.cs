@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Builder;
 
 namespace Allegory.Axiom.Authorization;
 
-public static class AuthorizationExtensions
+public static class AspNetCoreAuthorizationExtensions
 {
     extension<TBuilder>(TBuilder builder) where TBuilder : IEndpointConventionBuilder
     {
