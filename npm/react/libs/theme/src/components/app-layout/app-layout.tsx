@@ -81,7 +81,7 @@ export function AppLayout() {
         </SidebarInset>
 
         <SettingsDialogHost />
-        <Toaster />
+        <Toaster timeout={2_500} />
       </SettingsDialogProvider>
     </SidebarProvider>
   );
