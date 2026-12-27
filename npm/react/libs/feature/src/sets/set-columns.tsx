@@ -1,5 +1,9 @@
 import { HugeiconsIcon } from '@hugeicons/react';
-import { Delete02Icon, PencilEdit02Icon } from '@hugeicons/core-free-icons';
+import {
+  Delete02Icon,
+  Package01Icon,
+  PencilEdit02Icon,
+} from '@hugeicons/core-free-icons';
 
 import {
   createDataTableActionsColumn,
@@ -10,6 +14,7 @@ import type { FeatureSetDto } from '@axiomframework/react-feature-management/pro
 
 export function createFeatureSetColumns(
   onEdit: (set: FeatureSetDto) => void,
+  onManageFeatures: (set: FeatureSetDto) => void,
   onDelete: (set: FeatureSetDto) => void,
 ) {
   const columnHelper = createDataTableColumnHelper<FeatureSetDto>();
@@ -26,6 +31,11 @@ export function createFeatureSetColumns(
         icon: <HugeiconsIcon icon={PencilEdit02Icon} aria-hidden="true" />,
         label: 'AxiomTheme:Edit',
         onClick: onEdit,
+      },
+      {
+        icon: <HugeiconsIcon icon={Package01Icon} aria-hidden="true" />,
+        label: 'AxiomFeature:Features',
+        onClick: onManageFeatures,
       },
       {
         icon: <HugeiconsIcon icon={Delete02Icon} aria-hidden="true" />,

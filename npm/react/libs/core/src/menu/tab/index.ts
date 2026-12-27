@@ -15,3 +15,10 @@ export {
   useAppSettingsTabItems,
   useAppSettingsTabStore,
 } from './app-settings-tab-store';
+export {
+  featureTabStore,
+  useFeatureTabGroups,
+  useFeatureTabGroup,
+  useFeatureTabItems,
+  useFeatureTabStore,
+} from './feature-tab-store';
