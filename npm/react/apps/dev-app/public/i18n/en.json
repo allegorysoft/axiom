@@ -109,6 +109,8 @@
     "Limits": "Limits",
     "LimitsDescription": "Dummy limits content for this feature.",
     "Audit": "Audit",
-    "AuditDescription": "Dummy audit content for this feature."
+    "AuditDescription": "Dummy audit content for this feature.",
+    "AllowedExtensions": "Allowed extensions",
+    "MaxUserCount": "Max user count"
   }
 }
