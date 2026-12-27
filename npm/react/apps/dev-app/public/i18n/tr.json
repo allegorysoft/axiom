@@ -97,10 +97,18 @@
   },
   "AxiomFeature": {
     "FeatureManagement": "Özellik yönetimi",
+    "Sets": "Setler",
+    "Features": "Özellikler",
     "CreateSet": "Özellik seti ekle",
     "CreateSetDescription": "Yeni bir özellik seti ismi girin",
     "EditSet": "Özellik seti düzenle",
     "EditSetDescription": "Özellik seti ismi güncelleyin",
-    "Name": "Adı"
+    "Name": "Adı",
+    "Overview": "Genel Bakış",
+    "OverviewDescription": "Bu özellik için yer tutucu genel bakış içeriği.",
+    "Limits": "Limitler",
+    "LimitsDescription": "Bu özellik için yer tutucu limitler içeriği.",
+    "Audit": "Denetim",
+    "AuditDescription": "Bu özellik için yer tutucu denetim içeriği."
   }
 }
