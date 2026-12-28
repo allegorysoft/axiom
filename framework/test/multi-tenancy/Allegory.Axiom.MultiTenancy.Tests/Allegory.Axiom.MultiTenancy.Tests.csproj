@@ -6,7 +6,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\..\..\src\core\Allegory.Axiom.TestBase\Allegory.Axiom.TestBase.csproj"/>
+        <ProjectReference Include="..\..\..\src\testing\Allegory.Axiom.Testing.Xunit\Allegory.Axiom.Testing.Xunit.csproj" />
         <ProjectReference Include="..\..\..\src\multi-tenancy\Allegory.Axiom.MultiTenancy\Allegory.Axiom.MultiTenancy.csproj"/>
         <ProjectReference Include="..\..\..\src\multi-tenancy\Allegory.Axiom.MultiTenancy.DefaultStore\Allegory.Axiom.MultiTenancy.DefaultStore.csproj"/>
     </ItemGroup>

@@ -1,6 +1,9 @@
 <Solution>
   <Folder Name="/extensions/" />
   <Folder Name="/extensions/src/" />
+  <Folder Name="/extensions/src/aspnetcore/">
+    <Project Path="extensions/src/aspnetcore/Allegory.Axiom.AspNetCore.OpenApi/Allegory.Axiom.AspNetCore.OpenApi.csproj" />
+  </Folder>
   <Folder Name="/extensions/src/filter/">
     <Project Path="extensions/src/filter/Allegory.Axiom.Filter/Allegory.Axiom.Filter.csproj" />
   </Folder>
@@ -29,7 +32,6 @@
     <Project Path="framework/src/aspnetcore/Allegory.Axiom.AspNetCore.Http/Allegory.Axiom.AspNetCore.Http.csproj" />
     <Project Path="framework/src/aspnetcore/Allegory.Axiom.AspNetCore.Mvc.Abstractions/Allegory.Axiom.AspNetCore.Mvc.Abstractions.csproj" />
     <Project Path="framework/src/aspnetcore/Allegory.Axiom.AspNetCore.Mvc/Allegory.Axiom.AspNetCore.Mvc.csproj" />
-    <Project Path="framework/src/aspnetcore/Allegory.Axiom.AspNetCore.OpenApi/Allegory.Axiom.AspNetCore.OpenApi.csproj" />
     <Project Path="framework/src/aspnetcore/Allegory.Axiom.AspNetCore/Allegory.Axiom.AspNetCore.csproj" />
   </Folder>
   <Folder Name="/framework/src/authorization/">
@@ -38,9 +40,15 @@
     <Project Path="framework/src/authorization/Allegory.Axiom.AspNetCore.Authorization/Allegory.Axiom.AspNetCore.Authorization.csproj" />
   </Folder>
   <Folder Name="/framework/src/bundle/" />
+  <Folder Name="/framework/src/bundle/aspnetcore/">
+    <Project Path="framework/src/bundle/aspnetcore/Allegory.Axiom.Bundle.AspNetCore/Allegory.Axiom.Bundle.AspNetCore.csproj" />
+  </Folder>
   <Folder Name="/framework/src/bundle/framework/">
     <Project Path="framework/src/bundle/framework/Allegory.Axiom.Bundle.Framework.Abstractions/Allegory.Axiom.Bundle.Framework.Abstractions.csproj" />
     <Project Path="framework/src/bundle/framework/Allegory.Axiom.Bundle.Framework.Implementations/Allegory.Axiom.Bundle.Framework.Implementations.csproj" />
+  </Folder>
+  <Folder Name="/framework/src/bundle/infrastructure/">
+    <Project Path="framework/src/bundle/infrastructure/Allegory.Axiom.Bundle.Infrastructure/Allegory.Axiom.Bundle.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/framework/src/caching/">
     <Project Path="framework/src/caching/Allegory.Axiom.Caching.Abstractions/Allegory.Axiom.Caching.Abstractions.csproj" />
@@ -50,7 +58,6 @@
   </Folder>
   <Folder Name="/framework/src/core/">
     <Project Path="framework/src/core/Allegory.Axiom.Core/Allegory.Axiom.Core.csproj" />
-    <Project Path="framework/src/core/Allegory.Axiom.TestBase/Allegory.Axiom.TestBase.csproj" />
   </Folder>
   <Folder Name="/framework/src/feature/">
     <Project Path="framework/src/feature/Allegory.Axiom.AspNetCore.Feature/Allegory.Axiom.AspNetCore.Feature.csproj" />
@@ -112,6 +119,9 @@
     <Project Path="framework/src/setting/Allegory.Axiom.AspNetCore.Setting/Allegory.Axiom.AspNetCore.Setting.csproj" />
     <Project Path="framework/src/setting/Allegory.Axiom.Setting.Abstractions/Allegory.Axiom.Setting.Abstractions.csproj" />
     <Project Path="framework/src/setting/Allegory.Axiom.Setting/Allegory.Axiom.Setting.csproj" />
+  </Folder>
+  <Folder Name="/framework/src/testing/">
+    <Project Path="framework/src/testing/Allegory.Axiom.Testing.Xunit/Allegory.Axiom.Testing.Xunit.csproj" />
   </Folder>
   <Folder Name="/framework/src/unit-of-work/">
     <Project Path="framework/src/unit-of-work/Allegory.Axiom.UnitOfWork.Abstractions/Allegory.Axiom.UnitOfWork.Abstractions.csproj" />

@@ -7,7 +7,7 @@
 
     <ItemGroup>
         <ProjectReference Include="..\..\..\src\interception\Allegory.Axiom.Interception.Castle.Core\Allegory.Axiom.Interception.Castle.Core.csproj"/>
-        <ProjectReference Include="..\..\..\..\framework\src\core\Allegory.Axiom.TestBase\Allegory.Axiom.TestBase.csproj"/>
+        <ProjectReference Include="..\..\..\..\framework\src\testing\Allegory.Axiom.Testing.Xunit\Allegory.Axiom.Testing.Xunit.csproj" />
     </ItemGroup>
 
 </Project>

@@ -10,8 +10,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\..\..\..\framework\src\aspnetcore\Allegory.Axiom.AspNetCore.Mvc\Allegory.Axiom.AspNetCore.Mvc.csproj"/>
-        <ProjectReference Include="..\..\..\..\framework\src\bundle\framework\Allegory.Axiom.Bundle.Framework.Implementations\Allegory.Axiom.Bundle.Framework.Implementations.csproj"/>
+        <ProjectReference Include="..\..\..\..\framework\src\bundle\aspnetcore\Allegory.Axiom.Bundle.AspNetCore\Allegory.Axiom.Bundle.AspNetCore.csproj"/>
 
         <ProjectReference Include="..\..\..\..\framework\src\caching\Allegory.Axiom.Caching.FusionCache\Allegory.Axiom.Caching.FusionCache.csproj"/>
         <ProjectReference Include="..\..\..\..\framework\src\distributed-locking\Allegory.Axiom.DistributedLocking.Madelson\Allegory.Axiom.DistributedLocking.Madelson.csproj"/>

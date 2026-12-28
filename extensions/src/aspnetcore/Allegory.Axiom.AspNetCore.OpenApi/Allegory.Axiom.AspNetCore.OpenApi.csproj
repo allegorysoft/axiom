@@ -10,8 +10,8 @@
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\Allegory.Axiom.AspNetCore.Abstractions\Allegory.Axiom.AspNetCore.Abstractions.csproj"/>
-        <ProjectReference Include="..\..\modularity\Allegory.Axiom.Hosting.Abstractions\Allegory.Axiom.Hosting.Abstractions.csproj"/>
+        <ProjectReference Include="..\..\..\..\framework\src\aspnetcore\Allegory.Axiom.AspNetCore.Abstractions\Allegory.Axiom.AspNetCore.Abstractions.csproj"/>
+        <ProjectReference Include="..\..\..\..\framework\src\modularity\Allegory.Axiom.Hosting.Abstractions\Allegory.Axiom.Hosting.Abstractions.csproj"/>
     </ItemGroup>
 
     <ItemGroup>
