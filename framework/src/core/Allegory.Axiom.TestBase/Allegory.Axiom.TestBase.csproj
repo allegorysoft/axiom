@@ -12,7 +12,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\..\template\Allegory.Axiom.Template.Framework.Implementations\Allegory.Axiom.Template.Framework.Implementations.csproj"/>
+        <ProjectReference Include="..\..\bundle\framework\Allegory.Axiom.Bundle.Framework.Implementations\Allegory.Axiom.Bundle.Framework.Implementations.csproj"/>
     </ItemGroup>
 
 </Project>

@@ -37,6 +37,11 @@
     <Project Path="framework/src/authorization/Allegory.Axiom.Authorization/Allegory.Axiom.Authorization.csproj" />
     <Project Path="framework/src/authorization/Allegory.Axiom.AspNetCore.Authorization/Allegory.Axiom.AspNetCore.Authorization.csproj" />
   </Folder>
+  <Folder Name="/framework/src/bundle/" />
+  <Folder Name="/framework/src/bundle/framework/">
+    <Project Path="framework/src/bundle/framework/Allegory.Axiom.Bundle.Framework.Abstractions/Allegory.Axiom.Bundle.Framework.Abstractions.csproj" />
+    <Project Path="framework/src/bundle/framework/Allegory.Axiom.Bundle.Framework.Implementations/Allegory.Axiom.Bundle.Framework.Implementations.csproj" />
+  </Folder>
   <Folder Name="/framework/src/caching/">
     <Project Path="framework/src/caching/Allegory.Axiom.Caching.Abstractions/Allegory.Axiom.Caching.Abstractions.csproj" />
     <Project Path="framework/src/caching/Allegory.Axiom.Caching.FusionCache/Allegory.Axiom.Caching.FusionCache.csproj" />
@@ -108,10 +113,6 @@
     <Project Path="framework/src/setting/Allegory.Axiom.Setting.Abstractions/Allegory.Axiom.Setting.Abstractions.csproj" />
     <Project Path="framework/src/setting/Allegory.Axiom.Setting/Allegory.Axiom.Setting.csproj" />
   </Folder>
-  <Folder Name="/framework/src/template/">
-    <Project Path="framework/src/template/Allegory.Axiom.Template.Framework.Abstractions/Allegory.Axiom.Template.Framework.Abstractions.csproj" />
-    <Project Path="framework/src/template/Allegory.Axiom.Template.Framework.Implementations/Allegory.Axiom.Template.Framework.Implementations.csproj" />
-  </Folder>
   <Folder Name="/framework/src/unit-of-work/">
     <Project Path="framework/src/unit-of-work/Allegory.Axiom.UnitOfWork.Abstractions/Allegory.Axiom.UnitOfWork.Abstractions.csproj" />
     <Project Path="framework/src/unit-of-work/Allegory.Axiom.UnitOfWork/Allegory.Axiom.UnitOfWork.csproj" />
@@ -169,7 +170,6 @@
     <Project Path="framework/test/playground/Allegory.Axiom.Assembly1/Allegory.Axiom.Assembly1.csproj" />
     <Project Path="framework/test/playground/Allegory.Axiom.Assembly2/Allegory.Axiom.Assembly2.csproj" />
     <Project Path="framework/test/playground/Allegory.Axiom.Assembly3/Allegory.Axiom.Assembly3.csproj" />
-    <Project Path="framework/test/playground/Allegory.Axiom.ConsoleApp/Allegory.Axiom.ConsoleApp.csproj" />
     <Project Path="framework/test/playground/Allegory.Axiom.WebApp/Allegory.Axiom.WebApp.csproj" />
   </Folder>
   <Folder Name="/framework/test/security/">

@@ -6,7 +6,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\..\..\..\framework\src\template\Allegory.Axiom.Template.Framework.Abstractions\Allegory.Axiom.Template.Framework.Abstractions.csproj"/>
+        <ProjectReference Include="..\..\..\..\framework\src\bundle\framework\Allegory.Axiom.Bundle.Framework.Abstractions\Allegory.Axiom.Bundle.Framework.Abstractions.csproj"/>
     </ItemGroup>
 
 </Project>
