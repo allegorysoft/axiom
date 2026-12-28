@@ -109,8 +109,6 @@
     "Limits": "Limitler",
     "LimitsDescription": "Bu özellik için yer tutucu limitler içeriği.",
     "Audit": "Denetim",
-    "AuditDescription": "Bu özellik için yer tutucu denetim içeriği.",
-    "AllowedExtensions": "İzin verilen uzantılar",
-    "MaxUserCount": "Maksimum kullanıcı sayısı"
+    "AuditDescription": "Bu özellik için yer tutucu denetim içeriği."
   }
 }
