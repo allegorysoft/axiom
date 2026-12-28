@@ -4,8 +4,22 @@
         <DotnetVersion>net11.0</DotnetVersion>
         <LangVersion>latest</LangVersion>
         <Nullable>enable</Nullable>
+
+        <!-- Repository -->
         <RepositoryType>git</RepositoryType>
         <RepositoryUrl>https://github.com/allegorysoft/axiom</RepositoryUrl>
+        <PublishRepositoryUrl>true</PublishRepositoryUrl>
+
+        <!-- Source Link -->
+        <EmbedUntrackedSources>true</EmbedUntrackedSources>
+        <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+
+        <!-- Symbols -->
+        <IncludeSymbols>true</IncludeSymbols>
+        <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+        <DebugType>portable</DebugType>
+
+        <!-- Package metadata -->
         <Authors>Allegorysoft</Authors>
         <Version>0.1.9</Version>
         <PackageIcon>axiom-logo.png</PackageIcon>
