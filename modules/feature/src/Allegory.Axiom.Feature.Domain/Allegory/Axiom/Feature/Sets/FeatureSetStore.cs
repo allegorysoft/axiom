@@ -55,6 +55,9 @@ public class FeatureSetStore(
             (instance: this, tenantId),
             static async (state, ct) =>
             {
+                using var activity = FeatureActivity.Source.StartActivity("Feature.Sets.FindAssignment.LoadFromDb");
+                activity?.AddTag("tenant.id", state.tenantId);
+
                 await using var uow = state.instance.UnitOfWorkManager.Begin(
                     UnitOfWorkOptions.Suppress, cancellationToken: ct);
 

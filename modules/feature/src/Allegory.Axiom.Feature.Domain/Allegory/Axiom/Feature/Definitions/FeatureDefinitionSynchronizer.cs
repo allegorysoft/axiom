@@ -45,7 +45,7 @@ public class FeatureDefinitionSynchronizer(
 
     public virtual async Task SynchronizeAsync(CancellationToken cancellationToken = default)
     {
-        using var activity = FeatureActivity.Source.StartActivity("Feature.Synchronize.Definitions");
+        using var activity = FeatureActivity.Source.StartActivity("Feature.Definitions.Synchronize");
 
         try
         {

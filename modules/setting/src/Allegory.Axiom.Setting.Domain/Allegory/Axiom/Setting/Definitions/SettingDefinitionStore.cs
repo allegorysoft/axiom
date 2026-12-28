@@ -45,6 +45,8 @@ public class SettingDefinitionStore(
             this,
             static async (instance, ct) =>
             {
+                using var activity = SettingActivity.Source.StartActivity("Setting.Definitions.LoadFromDb");
+
                 await using var uow = instance.UnitOfWorkManager.Begin(
                     cancellationToken: ct,
                     options: UnitOfWorkOptions.Suppress);

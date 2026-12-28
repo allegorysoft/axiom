@@ -45,6 +45,8 @@ public class FeatureDefinitionStore(
             this,
             static async (instance, ct) =>
             {
+                using var activity = FeatureActivity.Source.StartActivity("Feature.Definitions.LoadFromDb");
+
                 await using var uow = instance.UnitOfWorkManager.Begin(
                     cancellationToken: ct,
                     options: UnitOfWorkOptions.Suppress);
