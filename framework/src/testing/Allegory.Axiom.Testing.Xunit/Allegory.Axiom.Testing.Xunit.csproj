@@ -1,0 +1,18 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>$(DotnetVersion)</TargetFramework>
+        <RootNamespace/>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="xunit.v3.extensibility.core"/>
+        <PackageReference Include="Microsoft.Extensions.Hosting"/>
+        <PackageReference Include="Testcontainers"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\bundle\framework\Allegory.Axiom.Bundle.Framework.Implementations\Allegory.Axiom.Bundle.Framework.Implementations.csproj"/>
+    </ItemGroup>
+
+</Project>

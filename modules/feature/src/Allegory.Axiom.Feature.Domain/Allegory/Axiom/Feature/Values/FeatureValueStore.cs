@@ -37,6 +37,14 @@ public class FeatureValueStore(
             (instance: this, name, identifier),
             static async (state, ct) =>
             {
+                using var activity = FeatureActivity.Source.StartActivity("Feature.Values.Find.LoadFromDb");
+                if (activity is not null)
+                {
+                    activity.AddTag("name", state.name);
+                    activity.AddTag("identifier.name", state.identifier.Name);
+                    activity.AddTag("identifier.key", state.identifier.Key);
+                }
+
                 await using var uow = state.instance.UnitOfWorkManager.Begin(
                     UnitOfWorkOptions.Suppress, cancellationToken: ct);
 
@@ -91,6 +99,14 @@ public class FeatureValueStore(
         if (missingCaches.Count == 0)
         {
             return;
+        }
+
+        using var activity = FeatureActivity.Source.StartActivity("Feature.Values.FindMissing.LoadFromDb");
+        if (activity is not null)
+        {
+            activity.AddTag("count", missingCaches.Count);
+            activity.AddTag("identifier.name", identifier.Name);
+            activity.AddTag("identifier.key", identifier.Key);
         }
 
         await using var uow = UnitOfWorkManager.Begin(UnitOfWorkOptions.Suppress);

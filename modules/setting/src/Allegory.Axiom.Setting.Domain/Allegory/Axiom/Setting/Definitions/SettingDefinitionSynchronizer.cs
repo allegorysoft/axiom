@@ -45,7 +45,7 @@ public class SettingDefinitionSynchronizer(
 
     public virtual async Task SynchronizeAsync(CancellationToken cancellationToken = default)
     {
-        using var activity = SettingActivity.Source.StartActivity("Setting.Synchronize.Definitions");
+        using var activity = SettingActivity.Source.StartActivity("Setting.Definitions.Synchronize");
 
         try
         {

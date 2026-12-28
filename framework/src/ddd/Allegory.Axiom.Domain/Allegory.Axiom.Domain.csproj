@@ -11,7 +11,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\..\template\Allegory.Axiom.Template.Framework.Abstractions\Allegory.Axiom.Template.Framework.Abstractions.csproj"/>
+        <ProjectReference Include="..\..\bundle\framework\Allegory.Axiom.Bundle.Framework.Abstractions\Allegory.Axiom.Bundle.Framework.Abstractions.csproj"/>
     </ItemGroup>
 
     <ItemGroup>

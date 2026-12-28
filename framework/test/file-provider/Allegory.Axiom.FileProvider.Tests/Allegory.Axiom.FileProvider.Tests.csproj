@@ -11,7 +11,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\..\..\src\core\Allegory.Axiom.TestBase\Allegory.Axiom.TestBase.csproj"/>
+        <ProjectReference Include="..\..\..\src\testing\Allegory.Axiom.Testing.Xunit\Allegory.Axiom.Testing.Xunit.csproj" />
         <ProjectReference Include="..\..\..\src\file-provider\Allegory.Axiom.FileProvider\Allegory.Axiom.FileProvider.csproj"/>
     </ItemGroup>
     

@@ -57,9 +57,14 @@ public class ConnectionStringProvider : IConnectionStringProvider, ISingletonSer
 
     protected virtual string? FindByContext(ConnectionStringContextOptions context)
     {
+        if (context.IsTenantAgnostic)
+        {
+            return FindByConfiguration(context.Name);
+        }
+
         var tenant = TenantContextAccessor.Current;
 
-        if (context.IsTenantAgnostic || tenant == null || tenant.ConnectionStrings.Count == 0)
+        if (tenant == null || tenant.ConnectionStrings.Count == 0)
         {
             return FindByConfiguration(context.Name);
         }

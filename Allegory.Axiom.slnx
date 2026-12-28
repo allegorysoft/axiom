@@ -1,4 +1,29 @@
 <Solution>
+  <Folder Name="/extensions/" />
+  <Folder Name="/extensions/src/" />
+  <Folder Name="/extensions/src/aspnetcore/">
+    <Project Path="extensions/src/aspnetcore/Allegory.Axiom.AspNetCore.OpenApi/Allegory.Axiom.AspNetCore.OpenApi.csproj" />
+  </Folder>
+  <Folder Name="/extensions/src/filter/">
+    <Project Path="extensions/src/filter/Allegory.Axiom.Filter/Allegory.Axiom.Filter.csproj" />
+  </Folder>
+  <Folder Name="/extensions/src/interception/">
+    <Project Path="extensions/src/interception/Allegory.Axiom.Interception.Abstractions/Allegory.Axiom.Interception.Abstractions.csproj" />
+    <Project Path="extensions/src/interception/Allegory.Axiom.Interception.Castle.Core/Allegory.Axiom.Interception.Castle.Core.csproj" />
+    <Project Path="extensions/src/interception/Allegory.Axiom.Interception/Allegory.Axiom.Interception.csproj" />
+  </Folder>
+  <Folder Name="/extensions/src/open-telemetry/">
+    <Project Path="extensions/src/open-telemetry/Allegory.Axiom.OpenTelemetry/Allegory.Axiom.OpenTelemetry.csproj" />
+  </Folder>
+  <Folder Name="/extensions/test/" />
+  <Folder Name="/extensions/test/filter/">
+    <Project Path="extensions/test/filter/Allegory.Axiom.Filter.Tests/Allegory.Axiom.Filter.Tests.csproj" />
+  </Folder>
+  <Folder Name="/extensions/test/interception/">
+    <Project Path="extensions/test/interception/Allegory.Axiom.Interception.Abstractions.Tests/Allegory.Axiom.Interception.Abstractions.Tests.csproj" />
+    <Project Path="extensions/test/interception/Allegory.Axiom.Interception.Castle.Core.Tests/Allegory.Axiom.Interception.Castle.Core.Tests.csproj" />
+    <Project Path="extensions/test/interception/Allegory.Axiom.Interception.Tests/Allegory.Axiom.Interception.Tests.csproj" />
+  </Folder>
   <Folder Name="/framework/" />
   <Folder Name="/framework/src/" />
   <Folder Name="/framework/src/aspnetcore/">
@@ -7,8 +32,23 @@
     <Project Path="framework/src/aspnetcore/Allegory.Axiom.AspNetCore.Http/Allegory.Axiom.AspNetCore.Http.csproj" />
     <Project Path="framework/src/aspnetcore/Allegory.Axiom.AspNetCore.Mvc.Abstractions/Allegory.Axiom.AspNetCore.Mvc.Abstractions.csproj" />
     <Project Path="framework/src/aspnetcore/Allegory.Axiom.AspNetCore.Mvc/Allegory.Axiom.AspNetCore.Mvc.csproj" />
-    <Project Path="framework/src/aspnetcore/Allegory.Axiom.AspNetCore.OpenApi/Allegory.Axiom.AspNetCore.OpenApi.csproj" />
     <Project Path="framework/src/aspnetcore/Allegory.Axiom.AspNetCore/Allegory.Axiom.AspNetCore.csproj" />
+  </Folder>
+  <Folder Name="/framework/src/authorization/">
+    <Project Path="framework/src/authorization/Allegory.Axiom.Authorization.Abstractions/Allegory.Axiom.Authorization.Abstractions.csproj" />
+    <Project Path="framework/src/authorization/Allegory.Axiom.Authorization/Allegory.Axiom.Authorization.csproj" />
+    <Project Path="framework/src/authorization/Allegory.Axiom.AspNetCore.Authorization/Allegory.Axiom.AspNetCore.Authorization.csproj" />
+  </Folder>
+  <Folder Name="/framework/src/bundle/" />
+  <Folder Name="/framework/src/bundle/aspnetcore/">
+    <Project Path="framework/src/bundle/aspnetcore/Allegory.Axiom.Bundle.AspNetCore/Allegory.Axiom.Bundle.AspNetCore.csproj" />
+  </Folder>
+  <Folder Name="/framework/src/bundle/framework/">
+    <Project Path="framework/src/bundle/framework/Allegory.Axiom.Bundle.Framework.Abstractions/Allegory.Axiom.Bundle.Framework.Abstractions.csproj" />
+    <Project Path="framework/src/bundle/framework/Allegory.Axiom.Bundle.Framework.Implementations/Allegory.Axiom.Bundle.Framework.Implementations.csproj" />
+  </Folder>
+  <Folder Name="/framework/src/bundle/infrastructure/">
+    <Project Path="framework/src/bundle/infrastructure/Allegory.Axiom.Bundle.Infrastructure/Allegory.Axiom.Bundle.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/framework/src/caching/">
     <Project Path="framework/src/caching/Allegory.Axiom.Caching.Abstractions/Allegory.Axiom.Caching.Abstractions.csproj" />
@@ -18,9 +58,6 @@
   </Folder>
   <Folder Name="/framework/src/core/">
     <Project Path="framework/src/core/Allegory.Axiom.Core/Allegory.Axiom.Core.csproj" />
-    <Project Path="framework/src/core/Allegory.Axiom.Filter/Allegory.Axiom.Filter.csproj" />
-    <Project Path="framework/src/core/Allegory.Axiom.OpenTelemetry/Allegory.Axiom.OpenTelemetry.csproj" />
-    <Project Path="framework/src/core/Allegory.Axiom.TestBase/Allegory.Axiom.TestBase.csproj" />
   </Folder>
   <Folder Name="/framework/src/feature/">
     <Project Path="framework/src/feature/Allegory.Axiom.AspNetCore.Feature/Allegory.Axiom.AspNetCore.Feature.csproj" />
@@ -58,11 +95,6 @@
     <Project Path="framework/src/integration/Allegory.Axiom.RabbitMQ/Allegory.Axiom.RabbitMQ.csproj" />
     <Project Path="framework/src/integration/Allegory.Axiom.Redis/Allegory.Axiom.Redis.csproj" />
   </Folder>
-  <Folder Name="/framework/src/interception/">
-    <Project Path="framework/src/interception/Allegory.Axiom.Interception.Abstractions/Allegory.Axiom.Interception.Abstractions.csproj" />
-    <Project Path="framework/src/interception/Allegory.Axiom.Interception.Castle.Core/Allegory.Axiom.Interception.Castle.Core.csproj" />
-    <Project Path="framework/src/interception/Allegory.Axiom.Interception/Allegory.Axiom.Interception.csproj" />
-  </Folder>
   <Folder Name="/framework/src/localization/">
     <Project Path="framework/src/localization/Allegory.Axiom.AspNetCore.Localization/Allegory.Axiom.AspNetCore.Localization.csproj" />
     <Project Path="framework/src/localization/Allegory.Axiom.Localization.Abstractions/Allegory.Axiom.Localization.Abstractions.csproj" />
@@ -88,9 +120,8 @@
     <Project Path="framework/src/setting/Allegory.Axiom.Setting.Abstractions/Allegory.Axiom.Setting.Abstractions.csproj" />
     <Project Path="framework/src/setting/Allegory.Axiom.Setting/Allegory.Axiom.Setting.csproj" />
   </Folder>
-  <Folder Name="/framework/src/template/">
-    <Project Path="framework/src/template/Allegory.Axiom.Template.Framework.Abstractions/Allegory.Axiom.Template.Framework.Abstractions.csproj" />
-    <Project Path="framework/src/template/Allegory.Axiom.Template.Framework.Implementations/Allegory.Axiom.Template.Framework.Implementations.csproj" />
+  <Folder Name="/framework/src/testing/">
+    <Project Path="framework/src/testing/Allegory.Axiom.Testing.Xunit/Allegory.Axiom.Testing.Xunit.csproj" />
   </Folder>
   <Folder Name="/framework/src/unit-of-work/">
     <Project Path="framework/src/unit-of-work/Allegory.Axiom.UnitOfWork.Abstractions/Allegory.Axiom.UnitOfWork.Abstractions.csproj" />
@@ -106,7 +137,6 @@
   </Folder>
   <Folder Name="/framework/test/core/">
     <Project Path="framework/test/core/Allegory.Axiom.Core.Tests/Allegory.Axiom.Core.Tests.csproj" />
-    <Project Path="framework/test/core/Allegory.Axiom.Filter.Tests/Allegory.Axiom.Filter.Tests.csproj" />
   </Folder>
   <Folder Name="/framework/test/data/">
     <Project Path="framework/test/data/Allegory.Axiom.Data.Tests/Allegory.Axiom.Data.Tests.csproj" />
@@ -133,11 +163,6 @@
     <Project Path="framework/test/integration/Allegory.Axiom.RabbitMQ.Tests/Allegory.Axiom.RabbitMQ.Tests.csproj" />
     <Project Path="framework/test/integration/Allegory.Axiom.Redis.Tests/Allegory.Axiom.Redis.Tests.csproj" />
   </Folder>
-  <Folder Name="/framework/test/interception/">
-    <Project Path="framework/test/interception/Allegory.Axiom.Interception.Abstractions.Tests/Allegory.Axiom.Interception.Abstractions.Tests.csproj" />
-    <Project Path="framework/test/interception/Allegory.Axiom.Interception.Castle.Core.Tests/Allegory.Axiom.Interception.Castle.Core.Tests.csproj" />
-    <Project Path="framework/test/interception/Allegory.Axiom.Interception.Tests/Allegory.Axiom.Interception.Tests.csproj" />
-  </Folder>
   <Folder Name="/framework/test/localization/">
     <Project Path="framework/test/localization/Allegory.Axiom.Localization.Abstractions.Tests/Allegory.Axiom.Localization.Abstractions.Tests.csproj" />
     <Project Path="framework/test/localization/Allegory.Axiom.Localization.Tests/Allegory.Axiom.Localization.Tests.csproj" />
@@ -155,7 +180,6 @@
     <Project Path="framework/test/playground/Allegory.Axiom.Assembly1/Allegory.Axiom.Assembly1.csproj" />
     <Project Path="framework/test/playground/Allegory.Axiom.Assembly2/Allegory.Axiom.Assembly2.csproj" />
     <Project Path="framework/test/playground/Allegory.Axiom.Assembly3/Allegory.Axiom.Assembly3.csproj" />
-    <Project Path="framework/test/playground/Allegory.Axiom.ConsoleApp/Allegory.Axiom.ConsoleApp.csproj" />
     <Project Path="framework/test/playground/Allegory.Axiom.WebApp/Allegory.Axiom.WebApp.csproj" />
   </Folder>
   <Folder Name="/framework/test/security/">

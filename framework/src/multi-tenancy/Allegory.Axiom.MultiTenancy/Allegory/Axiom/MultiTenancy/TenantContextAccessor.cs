@@ -28,7 +28,7 @@ public class TenantContextAccessor : ITenantContextAccessor, ISingletonService
         CurrentTenantContext.Value = current;
 
         Activity.Current?.AddEvent(new ActivityEvent(
-            "Tenant switched",
+            "tenant.switched",
             tags: new ActivityTagsCollection
             {
                 {"tenant.id", current?.Id.ToString() ?? "<host>"}

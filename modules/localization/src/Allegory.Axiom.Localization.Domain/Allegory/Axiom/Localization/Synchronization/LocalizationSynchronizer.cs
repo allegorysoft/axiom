@@ -48,7 +48,7 @@ public class LocalizationSynchronizer(
 
     public virtual async Task SynchronizeAsync(CancellationToken cancellationToken = default)
     {
-        using var activity = LocalizationActivity.Source.StartActivity("Localization.Synchronize.Resources");
+        using var activity = LocalizationActivity.Source.StartActivity("Localization.Resources.Synchronize");
 
         try
         {
@@ -149,7 +149,7 @@ public class LocalizationSynchronizer(
 
     public virtual async Task ReloadAsync(CancellationToken cancellationToken = default)
     {
-        using var activity = LocalizationActivity.Source.StartActivity("Localization.Reload.Resources");
+        using var activity = LocalizationActivity.Source.StartActivity("Localization.Resources.Reload");
 
         try
         {
@@ -192,6 +192,8 @@ public class LocalizationSynchronizer(
             this,
             static async (instance, ct) =>
             {
+                using var activity = LocalizationActivity.Source.StartActivity("Localization.Resources.LoadFromDb");
+
                 await using var uow = instance.UnitOfWorkManager.Begin(
                     cancellationToken: ct,
                     options: UnitOfWorkOptions.Suppress);
@@ -220,6 +222,13 @@ public class LocalizationSynchronizer(
             (instance: this, resource, culture),
             static async (state, ct) =>
             {
+                using var activity = LocalizationActivity.Source.StartActivity("Localization.Resources.FindTranslation.LoadFromDb");
+                if (activity is not null)
+                {
+                    activity.AddTag("name", state.resource.Name);
+                    activity.AddTag("culture", state.culture);
+                }
+
                 await using var uow = state.instance.UnitOfWorkManager.Begin(
                     cancellationToken: ct,
                     options: UnitOfWorkOptions.Suppress);

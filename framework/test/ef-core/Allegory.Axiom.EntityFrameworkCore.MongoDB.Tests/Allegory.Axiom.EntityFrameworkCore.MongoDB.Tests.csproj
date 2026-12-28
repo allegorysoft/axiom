@@ -10,7 +10,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\..\..\src\core\Allegory.Axiom.TestBase\Allegory.Axiom.TestBase.csproj"/>
+        <ProjectReference Include="..\..\..\src\testing\Allegory.Axiom.Testing.Xunit\Allegory.Axiom.Testing.Xunit.csproj" />
         <ProjectReference Include="..\..\..\src\ef-core\Allegory.Axiom.EntityFrameworkCore.MongoDB\Allegory.Axiom.EntityFrameworkCore.MongoDB.csproj"/>
     </ItemGroup>
 

@@ -109,7 +109,7 @@ public class UnitOfWorkManager(
         if (unitOfWork.Activity is not null)
         {
             unitOfWork.Activity.SetTag("uow.id", unitOfWork.Id);
-            unitOfWork.Activity.SetTag("uow.transaction_behaviour", options.TransactionBehavior.ToString());
+            unitOfWork.Activity.SetTag("uow.transaction_behavior", options.TransactionBehavior.ToString());
             unitOfWork.Activity.SetTag("tenant.id", TenantContextAccessor.Current?.Id);
         }
 
