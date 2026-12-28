@@ -5,6 +5,9 @@ on:
 jobs:
   publish:
     runs-on: ubuntu-latest
+  permissions:
+    id-token: write
+    contents: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -27,8 +30,14 @@ jobs:
         run: ./etc/scripts/pack.ps1 -c Release
         shell: pwsh
 
+      - name: NuGet login
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
       - name: Push
-        run: ./etc/scripts/push.ps1 -s https://api.nuget.org/v3/index.json -k ${{ secrets.NUGET_API_KEY }}
+        run: ./etc/scripts/push.ps1 -s https://api.nuget.org/v3/index.json -k "${{ steps.login.outputs.NUGET_API_KEY }}"
         shell: pwsh
 
       - name: Extract deployment version
