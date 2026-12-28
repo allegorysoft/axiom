@@ -23,7 +23,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\..\..\src\core\Allegory.Axiom.OpenTelemetry\Allegory.Axiom.OpenTelemetry.csproj"/>
+        <ProjectReference Include="..\..\..\..\extensions\src\open-telemetry\Allegory.Axiom.OpenTelemetry\Allegory.Axiom.OpenTelemetry.csproj"/>
 <!--        <ProjectReference Include="..\..\..\src\caching\Allegory.Axiom.Caching.FusionCache\Allegory.Axiom.Caching.FusionCache.csproj"/>-->
 <!--        <ProjectReference Include="..\..\..\src\event-bus\Allegory.Axiom.EventBus.RabbitMQ\Allegory.Axiom.EventBus.RabbitMQ.csproj"/>-->
     </ItemGroup>

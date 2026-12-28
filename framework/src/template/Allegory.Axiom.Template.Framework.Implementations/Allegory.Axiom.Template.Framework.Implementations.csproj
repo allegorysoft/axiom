@@ -17,7 +17,6 @@
         <ProjectReference Include="..\..\event-bus\Allegory.Axiom.EventBus\Allegory.Axiom.EventBus.csproj"/>
         <ProjectReference Include="..\..\feature\Allegory.Axiom.Feature\Allegory.Axiom.Feature.csproj"/>
         <ProjectReference Include="..\..\file-provider\Allegory.Axiom.FileProvider\Allegory.Axiom.FileProvider.csproj"/>
-        <ProjectReference Include="..\..\interception\Allegory.Axiom.Interception\Allegory.Axiom.Interception.csproj"/>
         <ProjectReference Include="..\..\localization\Allegory.Axiom.Localization\Allegory.Axiom.Localization.csproj"/>
         <ProjectReference Include="..\..\multi-tenancy\Allegory.Axiom.MultiTenancy\Allegory.Axiom.MultiTenancy.csproj"/>
         <ProjectReference Include="..\..\security\Allegory.Axiom.Security\Allegory.Axiom.Security.csproj"/>
