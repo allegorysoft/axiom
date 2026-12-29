@@ -39,7 +39,7 @@ type Props = {
   onSaved: () => void;
 };
 
-export function FeatureSetDialog({
+export default function FeatureSetDialog({
   open,
   featureSet,
   onOpenChange,

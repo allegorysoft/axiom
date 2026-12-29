@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { PlusIcon } from '@hugeicons/core-free-icons';
 
@@ -16,19 +16,25 @@ import {
 } from '@axiomframework/react-feature-management/proxy';
 
 import { createFeatureSetColumns } from './set-columns';
-import { FeatureSetDialog } from './set-dialog';
+
+const identifierName = 'F';
+const FeaturesDialog = lazy(() =>
+  import('../feature/feature-dialog').then((c) => ({
+    default: c.FeaturesDialog,
+  })),
+);
+const FeatureSetDialog = lazy(() => import('./set-dialog'));
 
 export function Component() {
   const t = useTranslation();
   const [sets, setSets] = useState<FeatureSetDto[]>([]);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingSet, setEditingSet] = useState<FeatureSetDto | null>(null);
+  const [featureSet, setFeatureSet] = useState<FeatureSetDto | null>(null);
   const [deletingSet, setDeletingSet] = useState<FeatureSetDto | null>(null);
 
   function loadSets() {
-    fetchFeatureSets()
-      .then((response) => setSets(response ?? []))
-      .catch(() => {});
+    fetchFeatureSets().then((response) => setSets(response ?? []));
   }
 
   function openCreateDialog() {
@@ -39,6 +45,10 @@ export function Component() {
   function openEditDialog(set: FeatureSetDto) {
     setEditingSet(set);
     setDialogOpen(true);
+  }
+
+  function openFeaturesDialog(set: FeatureSetDto) {
+    setFeatureSet(set);
   }
 
   function openDeleteDialog(set: FeatureSetDto) {
@@ -63,7 +73,11 @@ export function Component() {
     loadSets();
   }, []);
 
-  const columns = createFeatureSetColumns(openEditDialog, openDeleteDialog);
+  const columns = createFeatureSetColumns(
+    openEditDialog,
+    openFeaturesDialog,
+    openDeleteDialog,
+  );
 
   return (
     <>
@@ -84,12 +98,30 @@ export function Component() {
         }
       />
 
-      <FeatureSetDialog
-        open={dialogOpen}
-        featureSet={editingSet}
-        onOpenChange={setDialogOpen}
-        onSaved={loadSets}
-      />
+      <Suspense fallback={null}>
+        <FeatureSetDialog
+          open={dialogOpen}
+          featureSet={editingSet}
+          onOpenChange={setDialogOpen}
+          onSaved={loadSets}
+        />
+      </Suspense>
+
+      {featureSet?.id && (
+        <Suspense fallback={null}>
+          <FeaturesDialog
+            open={featureSet !== null}
+            onOpenChange={(open: boolean) => {
+              if (!open) {
+                setFeatureSet(null);
+              }
+            }}
+            identifierTitle={featureSet.name!}
+            identifierName={identifierName}
+            identifierKey={featureSet.id}
+          />
+        </Suspense>
+      )}
 
       <AxiomDeleteAlertDialog
         open={deletingSet !== null}
@@ -106,14 +138,12 @@ export function Component() {
 }
 
 let client: ReturnType<typeof createApiClient> | undefined;
-function getClient() {
-  return (client ??= createApiClient(createKiotaAdapter('Feature')));
-}
 
 function fetchFeatureSets() {
-  return getClient().api.featureManagement.sets.get();
+  client ??= createApiClient(createKiotaAdapter('Feature'));
+  return client.api.featureManagement.sets.get();
 }
-
 function deleteFeatureSet(id: string) {
-  return getClient().api.featureManagement.sets.byId(id).delete();
+  client ??= createApiClient(createKiotaAdapter('Feature'));
+  return client.api.featureManagement.sets.byId(id).delete();
 }
