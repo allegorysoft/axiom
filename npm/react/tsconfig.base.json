@@ -23,12 +23,13 @@
       "@axiomframework/react-shared": ["./libs/shared/src/index.ts"],
       "@axiomframework/react-oauth": ["./libs/oauth/src/index.ts"],
       "@axiomframework/react-components": ["./libs/components/src/index.ts"],
+      "@axiomframework/react-feature-management": ["./libs/feature/src/index.ts"],
+      "@axiomframework/react-feature-management/config": ["./libs/feature/config/index.ts"],
+      "@axiomframework/react-feature-management/proxy": ["./libs/feature/proxy/index.ts"],
       "@axiomframework/react-account": ["./libs/account/src/index.ts"],
       "@axiomframework/react-account/config": ["./libs/account/config/index.ts"],
       "@axiomframework/react-theme": ["./libs/theme/src/index.ts"],
-      "@axiomframework/react-theme/components": [
-        "./libs/theme/src/components/index.ts"
-      ]
+      "@axiomframework/react-theme/components": ["./libs/theme/src/components/index.ts"]
     }
   }
 }

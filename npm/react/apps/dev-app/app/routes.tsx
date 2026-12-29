@@ -4,6 +4,7 @@ import {
   AppLayout,
   ErrorBoundary,
 } from '@axiomframework/react-theme/components';
+import { featureRoutes } from '@axiomframework/react-feature-management';
 
 export const routes = createBrowserRouter([
   {
@@ -84,6 +85,10 @@ export const routes = createBrowserRouter([
                 ],
               },
             ],
+          },
+          {
+            path: 'feature-management',
+            children: featureRoutes(),
           },
         ],
       },

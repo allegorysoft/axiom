@@ -526,6 +526,39 @@ importers:
         specifier: 'catalog:'
         version: 19.3.1
 
+  libs/feature:
+    dependencies:
+      '@hookform/resolvers':
+        specifier: 'catalog:'
+        version: 7.0.3(ajv-formats@2.1.1(ajv@8.20.0))(ajv@8.20.0)(react-hook-form@7.91.0(@types/react@19.3.0)(react@19.3.1))(zod@4.6.7)
+      '@hugeicons/core-free-icons':
+        specifier: 'catalog:'
+        version: 4.4.0
+      '@hugeicons/react':
+        specifier: 'catalog:'
+        version: 1.1.10(react@19.3.1)
+      '@microsoft/kiota-abstractions':
+        specifier: 'catalog:'
+        version: 1.0.0-preview.115
+      '@microsoft/kiota-http-fetchlibrary':
+        specifier: 'catalog:'
+        version: 1.0.0-preview.115
+      '@tanstack/react-table':
+        specifier: 'catalog:'
+        version: 9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+      react-hook-form:
+        specifier: 'catalog:'
+        version: 7.91.0(@types/react@19.3.0)(react@19.3.1)
+      react-router:
+        specifier: 'catalog:'
+        version: 8.5.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
+
   libs/oauth:
     dependencies:
       openid-client:

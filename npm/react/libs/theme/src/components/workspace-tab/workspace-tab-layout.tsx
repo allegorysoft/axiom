@@ -22,10 +22,11 @@ export function WorkspaceTabLayout() {
   const groups = useNavGroups();
   const items = groups.flatMap((group) => group.children);
 
-  const outlet = useOutlet();
-
   if (!tabs.length) {
-    return outlet;
+    // Tabs are seeded by WorkspaceTabs in its mount effect. Rendering the
+    // raw outlet here would mount the page once here and again inside the
+    // first tab panel, remounting it (and refetching its data).
+    return <WorkspaceTabEmpty />;
   }
 
   return tabs.map((tab) => (

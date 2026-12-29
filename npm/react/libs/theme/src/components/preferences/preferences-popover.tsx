@@ -63,7 +63,11 @@ export function PreferencesPopover() {
         }
       />
 
-      <PopoverContent align="start" data-preferences-panel className="p-3">
+      <PopoverContent
+        align="end"
+        data-preferences-panel
+        className="max-h-(--available-height) w-[min(18rem,calc(100vw-2rem))] p-3"
+      >
         <PopoverHeader>
           <PopoverTitle>{t('AxiomTheme:Preferences')}</PopoverTitle>
           <PopoverDescription>
@@ -71,7 +75,7 @@ export function PreferencesPopover() {
           </PopoverDescription>
         </PopoverHeader>
 
-        <div className="flex flex-col gap-3">
+        <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain">
           <ColorTheme preferences={preferences} />
 
           <Font preferences={preferences} />

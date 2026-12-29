@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { useLocation } from 'react-router';
 import { HugeiconsIcon } from '@hugeicons/react';
 import {
   ChevronDownIcon,
@@ -40,15 +41,24 @@ export function WorkspaceTabs() {
   const t = useTranslation();
   const tabs = useWorkspaceTabs();
   const { isMobile } = useSidebar();
+  const location = useLocation();
   const initialMount = useRef(true);
 
   useEffect(() => {
     if (tabs.length === 0 && workspaceTabStore.get().tabs.length === 0) {
-      addEmptyTab(!initialMount.current);
+      if (initialMount.current) {
+        workspaceTabStore.add({
+          url: location.pathname + location.search + location.hash,
+          title: location.pathname,
+          active: true,
+        });
+      } else {
+        addEmptyTab();
+      }
     }
 
     initialMount.current = false;
-  }, [tabs.length]);
+  }, [tabs.length, location]);
 
   return (
     <div className="flex min-w-0 flex-1 items-center gap-1">

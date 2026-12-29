@@ -6,9 +6,10 @@ import type { HttpClientOptions } from '../http/http-client-factory';
 import { provideHttpClient } from '../http/provider';
 import {
   type LocalizationOptions,
-  configureLocalization,
-} from '../localization/config';
-import { initializeSettings } from './settings';
+  initializeLocalization,
+} from './localization';
+import { initializeFeature } from './feature';
+import { initializeSetting } from './setting';
 
 type CoreOptions = {
   errorHandler?: ErrorHandlerOptions;
@@ -19,7 +20,8 @@ type CoreOptions = {
 export function configureCore(options?: CoreOptions) {
   provideErrorHandler(options?.errorHandler);
   provideHttpClient(options?.httpClient);
-  configureLocalization(options?.localization);
 
-  initializeSettings();
+  initializeLocalization(options?.localization);
+  initializeSetting();
+  initializeFeature();
 }

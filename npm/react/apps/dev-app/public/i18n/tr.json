@@ -9,7 +9,17 @@
     "LanguageDescription": "Tercih ettiğiniz dili seçin",
     "Support": "Destek",
     "Documents": "Doküman",
-    "NoRecordFound": "Kayıt bulunamadı"
+    "NoRecordFound": "Kayıt bulunamadı",
+    "Save": "Kaydet",
+    "Create": "Oluştur",
+    "Cancel": "İptal",
+    "Delete": "Sil",
+    "Success": "İşlem Başarılı",
+    "AreYouSure": "Emin misin ?",
+    "CreatedSuccessfully": "Kayıt başarıyla oluşturuldu",
+    "UpdatedSuccessfully": "Kayıt başarıyla güncellendi",
+    "DeletedSuccessfully": "Kayıt başarıyla silindi",
+    "DeleteConfirmation": "\"{name}\" kaydını silmek istediğinizden emin misiniz? Bu işlem geri alınamaz."
   },
   "AxiomTheme": {
     "Theme": "Tema",
@@ -84,5 +94,23 @@
     "Email": "Email",
     "BirthDate": "Doğum tarihi",
     "Address": "Adres"
+  },
+  "AxiomFeature": {
+    "FeatureManagement": "Özellik yönetimi",
+    "Sets": "Setler",
+    "Set": "Özellik Seti",
+    "Tenant": "Kiracı",
+    "Features": "Özellikler",
+    "CreateSet": "Özellik seti ekle",
+    "CreateSetDescription": "Yeni bir özellik seti ismi girin",
+    "EditSet": "Özellik seti düzenle",
+    "EditSetDescription": "Özellik seti ismi güncelleyin",
+    "Name": "Adı",
+    "Overview": "Genel Bakış",
+    "OverviewDescription": "Bu özellik için yer tutucu genel bakış içeriği.",
+    "Limits": "Limitler",
+    "LimitsDescription": "Bu özellik için yer tutucu limitler içeriği.",
+    "Audit": "Denetim",
+    "AuditDescription": "Bu özellik için yer tutucu denetim içeriği."
   }
 }

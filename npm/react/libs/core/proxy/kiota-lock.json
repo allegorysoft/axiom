@@ -1,11 +1,11 @@
 {
-  "descriptionHash": "7AAEFD743149D4065645BAA7EAAF803A8198F92A5377FE191752D747236D386B3D65B4A15489B3F8340D85B5085A10F6B1C1763303DCC3B274422C4C62D2CEF8",
-  "descriptionLocation": "http://localhost:5069/openapi/v1.json",
+  "descriptionHash": "880348FB66980ACBEB6A79F4557C649C0BED706CF738191DF83BFDA384B7777F2B6EAE813E67058177E96A947A99F3460AFD7645B3FF520E8210E1C95A331574",
+  "descriptionLocation": "http://localhost:5175/openapi/v1.json",
   "lockFileVersion": "1.0.0",
   "kiotaVersion": "1.39.0",
   "clientClassName": "ApiClient",
   "typeAccessModifier": "Public",
-  "clientNamespaceName": "AxiomSetting",
+  "clientNamespaceName": "Axiom.Application",
   "language": "TypeScript",
   "usesBackingStore": false,
   "excludeBackwardCompatible": false,
@@ -28,7 +28,9 @@
     "application/x-www-form-urlencoded;q=0.2",
     "multipart/form-data;q=0.1"
   ],
-  "includePatterns": [],
+  "includePatterns": [
+    "/api/axiom/**"
+  ],
   "excludePatterns": [],
   "disabledValidationRules": [],
   "allowedExternalOrigins": []

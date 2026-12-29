@@ -3,10 +3,10 @@ import { createKiotaAdapter } from '../http/kiota-adapter';
 import { applicationStore } from '../application/application-store';
 import { provideInitializers } from '../initializer/registry';
 
-export function initializeSettings() {
+export function initializeSetting() {
   provideInitializers({
     configure: () => {
-      const client = createApiClient(createKiotaAdapter());
+      const client = createApiClient(createKiotaAdapter('Setting'));
       client.api.axiom.application.settings
         .get()
         .then((settings) => {
