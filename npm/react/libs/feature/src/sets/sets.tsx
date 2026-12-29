@@ -83,20 +83,22 @@ export function Component() {
     <>
       <div className="mb-3 flex justify-end"></div>
 
-      <AxiomDataTable<FeatureSetDto>
-        pageTitle={t('AxiomFeature:Sets')}
-        features={axiomDataTableFeatures}
-        columns={columns}
-        data={sets}
-        columnResizing={true}
-        paginationOptions={{ showNavigationButtons: true }}
-        toolbar={
-          <Button variant="outline" onClick={openCreateDialog}>
-            <HugeiconsIcon icon={PlusIcon} />
-            {t('AxiomBase:Create')}
-          </Button>
-        }
-      />
+      <div className="mx-auto w-full max-w-5xl">
+        <AxiomDataTable<FeatureSetDto>
+          pageTitle={t('AxiomFeature:Sets')}
+          features={axiomDataTableFeatures}
+          columns={columns}
+          data={sets}
+          columnResizing={true}
+          paginationOptions={{ showNavigationButtons: true }}
+          toolbar={
+            <Button variant="outline" onClick={openCreateDialog}>
+              <HugeiconsIcon icon={PlusIcon} />
+              {t('AxiomBase:Create')}
+            </Button>
+          }
+        />
+      </div>
 
       <Suspense fallback={null}>
         <FeatureSetDialog

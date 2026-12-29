@@ -5,7 +5,6 @@ import { isUntypedNode } from '@microsoft/kiota-abstractions';
 
 import {
   createKiotaAdapter,
-  featureTabStore,
   useFeatureTabItems,
   useTranslation,
 } from '@axiomframework/react-core';
@@ -18,6 +17,11 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
   Skeleton,
   Tabs,
   TabsContent,
@@ -122,8 +126,8 @@ export function FeaturesDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="content-start sm:max-w-2xl">
-        <DialogHeader>
+      <DialogContent className="flex h-dvh flex-col max-sm:max-w-none sm:h-auto sm:max-w-2xl">
+        <DialogHeader className="shrink-0">
           <DialogTitle>
             {t('AxiomFeature:Features')} - {identifierTitle}
           </DialogTitle>
@@ -140,9 +144,38 @@ export function FeaturesDialog({
               orientation="vertical"
               value={activeTab}
               onValueChange={(active) => setActiveTab(active)}
-              className="items-start gap-4"
+              className="min-h-0 flex-1 items-start gap-2 max-sm:flex-col max-sm:items-stretch"
             >
-              <TabsList className="w-50 overflow-y-auto">
+              <div className="w-full sm:hidden">
+                <Select
+                  items={tabs.map((tab) => ({
+                    label: t(tab.title),
+                    value: tab.title,
+                  }))}
+                  value={activeTab}
+                  onValueChange={(value) => {
+                    if (value) {
+                      setActiveTab(value);
+                    }
+                  }}
+                >
+                  <SelectTrigger
+                    aria-label={t('AxiomFeature:Features')}
+                    className="w-full"
+                  >
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {tabs.map((tab) => (
+                      <SelectItem key={tab.title} value={tab.title}>
+                        {t(tab.title)}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <TabsList className="max-h-full w-50 overflow-y-auto max-sm:hidden">
                 {tabs.map((tab) => (
                   <TabsTrigger key={tab.title} value={tab.title}>
                     {tab.icon}
@@ -161,7 +194,7 @@ export function FeaturesDialog({
                   <TabsContent
                     key={tab.title}
                     value={tab.title}
-                    className="sm:h-[30rem]"
+                    className="min-h-0 min-w-0 flex-1 overflow-y-auto rounded border border-dashed px-2 py-2 sm:h-[min(30rem,calc(100dvh-10rem))]"
                   >
                     <Suspense
                       fallback={
@@ -184,7 +217,7 @@ export function FeaturesDialog({
               })}
             </Tabs>
 
-            <DialogFooter>
+            <DialogFooter className="shrink-0">
               <DialogClose render={<Button type="button" variant="outline" />}>
                 {t('AxiomBase:Cancel')}
               </DialogClose>
