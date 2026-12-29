@@ -52,7 +52,7 @@ export function SettingsSidebar({
   return (
     <Sidebar
       collapsible={isMobile ? 'offcanvas' : 'none'}
-      className="h-auto w-full shrink-0 border-b md:h-full md:w-60 md:border-r md:border-b-0"
+      className="h-auto w-full shrink-0 md:h-full md:w-60 border-b md:border-r md:border-b-0"
     >
       <SidebarHeader className="gap-3 p-3">
         <div className="hidden items-center gap-3 md:flex">

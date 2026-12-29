@@ -15,24 +15,31 @@ import {
   DialogContent,
   DialogDescription,
   DialogFooter,
-  DialogHeader,
   DialogTitle,
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
+  Sidebar,
+  SidebarContent,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarProvider,
   Skeleton,
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
   toast,
 } from '@axiomframework/react-theme/components';
 import {
   createApiClient,
   type FeatureValueOutputDto,
 } from '@axiomframework/react-feature-management/proxy';
+import { HugeiconsIcon } from '@hugeicons/react';
+import { SearchIcon, XIcon } from '@hugeicons/core-free-icons';
 
 type FormValues = Record<string, unknown>;
 type Props = {
@@ -59,6 +66,7 @@ export function FeaturesDialog({
   const [featureValues, setFeatureValues] = useState<
     FeatureValueOutputDto | undefined
   >();
+  const [query, setQuery] = useState('');
 
   const form = useForm<FormValues>({ defaultValues: {} });
 
@@ -132,28 +140,32 @@ export function FeaturesDialog({
 
   const isEmpty = tabs.length === 0 || featureValues?.values?.length === 0;
 
+  const activeTabItem = tabs.find((tab) => tab.title === activeTab);
+  const Content = activeTabItem?.component
+    ? (activeTabItem.component as unknown as ComponentType<{ name: string }>)
+    : undefined;
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="flex h-dvh flex-col max-sm:max-w-none sm:h-auto sm:max-w-2xl">
-        <DialogHeader className="shrink-0">
-          <DialogTitle>
-            {t('Axiom.Feature:Features')} - {identifierTitle}
-          </DialogTitle>
-          <DialogDescription>
-            {identifierName === 'F'
-              ? t('Axiom.Feature:Set')
-              : t('Axiom.Feature:Tenant')}
-          </DialogDescription>
-        </DialogHeader>
+      <DialogContent
+        className="flex h-[min(760px,90dvh)] flex-col max-w-[calc(100%-1rem)] gap-0 overflow-hidden bg-background p-0 sm:max-w-5xl"
+        showCloseButton={false}
+      >
+        <DialogTitle className="sr-only">
+          {t('Axiom.Feature:Features')} - {identifierTitle}
+        </DialogTitle>
+        <DialogDescription className="sr-only">
+          {identifierName === 'F'
+            ? t('Axiom.Feature:Set')
+            : t('Axiom.Feature:Tenant')}
+        </DialogDescription>
 
         <FormProvider {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="contents">
-            <Tabs
-              orientation="vertical"
-              value={activeTab ?? ''}
-              onValueChange={(active) => setActiveTab(active)}
-              className="min-h-0 flex-1 items-start gap-2 max-sm:flex-col max-sm:items-stretch"
-            >
+          <form
+            onSubmit={form.handleSubmit(onSubmit)}
+            className="flex min-h-0 flex-1 flex-col"
+          >
+            <SidebarProvider className="min-h-0 flex-1 flex-col items-stretch md:flex-row">
               <div className={isEmpty ? 'hidden' : 'w-full sm:hidden'}>
                 <Select
                   items={tabs.map((tab) => ({
@@ -183,70 +195,116 @@ export function FeaturesDialog({
                 </Select>
               </div>
 
-              <TabsList className="max-h-full w-50 overflow-y-auto max-sm:hidden">
-                {tabs.length === 0 ? (
-                  <span className="px-2 py-1 text-muted-foreground">
-                    {t('AxiomBase:NoRecordFound')}
-                  </span>
-                ) : (
-                  tabs.map((tab) => (
-                    <TabsTrigger key={tab.title} value={tab.title}>
-                      {tab.icon}
-                      {t(tab.title)}
-                      {tab.badge}
-                    </TabsTrigger>
-                  ))
-                )}
-              </TabsList>
+              <Sidebar
+                collapsible="none"
+                className="h-auto w-full shrink-0 md:h-full md:w-60 border-b md:border-r md:border-b-0"
+              >
+                <SidebarHeader className="gap-1 p-3">
+                  <div className="-mx-3 hidden items-center gap-3 border-b px-3 pb-1 md:flex">
+                    <div className="min-w-0">
+                      <p className="truncate text-base font-semibold">
+                        {identifierName === 'F'
+                          ? t('Axiom.Feature:Set')
+                          : t('Axiom.Feature:Tenant')}
+                      </p>
+                      <p className="mt-0.5 truncate text-sm text-muted-foreground">
+                        {identifierTitle}
+                      </p>
+                    </div>
+                  </div>
 
-              {isEmpty ? (
-                <TabsContent
-                  value={activeTab ?? ''}
-                  className="min-h-0 min-w-0 flex-1 overflow-y-auto rounded border border-dashed px-2 py-2 sm:h-[min(30rem,calc(100dvh-10rem))]"
+                  <InputGroup className="mt-2">
+                    <InputGroupInput
+                      aria-label="Search features"
+                      placeholder={t('AxiomBase:Search')}
+                      value={query}
+                      onChange={(event) => setQuery(event.target.value)}
+                    />
+                    <InputGroupAddon>
+                      <HugeiconsIcon icon={SearchIcon} strokeWidth={2} />
+                    </InputGroupAddon>
+                  </InputGroup>
+                </SidebarHeader>
+
+                <SidebarContent className="max-h-[40dvh] px-3 pb-3 pt-0 [scrollbar-color:var(--muted-foreground)_transparent] [scrollbar-width:thin] md:max-h-none">
+                  {tabs.length === 0 ? (
+                    <p className="px-2 py-1 text-muted-foreground">
+                      {t('AxiomBase:NoRecordFound')}
+                    </p>
+                  ) : (
+                    <SidebarMenu className="gap-1">
+                      {tabs.map((tab) => {
+                        const isActive = tab.title === activeTab;
+
+                        return (
+                          <SidebarMenuItem key={tab.title}>
+                            <SidebarMenuButton
+                              type="button"
+                              isActive={isActive}
+                              aria-current={isActive}
+                              onClick={() => setActiveTab(tab.title)}
+                              className="h-10 gap-3 px-3"
+                            >
+                              {tab.icon}
+                              <span>{t(tab.title)}</span>
+                              {tab.badge}
+                            </SidebarMenuButton>
+                          </SidebarMenuItem>
+                        );
+                      })}
+                    </SidebarMenu>
+                  )}
+                </SidebarContent>
+              </Sidebar>
+
+              <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+                <DialogContentHeader />
+
+                <section
+                  key={activeTabItem?.title ?? 'empty'}
+                  aria-label={activeTabItem?.title}
+                  className="min-h-0 min-w-0 flex-1 overflow-y-auto px-4 py-4 md:px-4 md:py-4"
                 >
-                  <p className="flex h-full items-center justify-center text-center text-muted-foreground">
-                    {t('AxiomBase:NoRecordFound')}
-                  </p>
-                </TabsContent>
-              ) : (
-                tabs.map((tab) => {
-                  const Content = tab.component as unknown as ComponentType<{
-                    name: string;
-                  }>;
-
-                  return (
-                    <TabsContent
-                      key={tab.title}
-                      value={tab.title}
-                      className="min-h-0 min-w-0 flex-1 overflow-y-auto rounded border border-dashed px-2 py-2 sm:h-[min(30rem,calc(100dvh-10rem))]"
+                  {isEmpty || !activeTabItem || !Content ? (
+                    <p className="flex h-full items-center justify-center text-center text-muted-foreground">
+                      {t('AxiomBase:NoRecordFound')}
+                    </p>
+                  ) : (
+                    <Suspense
+                      fallback={
+                        <div
+                          role="status"
+                          aria-live="polite"
+                          className="space-y-3"
+                        >
+                          <span className="sr-only">Loading…</span>
+                          <Skeleton className="h-4 w-1/3" />
+                          <Skeleton className="h-3 w-2/3 bg-muted/70" />
+                          <Skeleton className="h-20 w-full rounded-lg border bg-muted/40" />
+                        </div>
+                      }
                     >
-                      <Suspense
-                        fallback={
-                          <div
-                            role="status"
-                            aria-live="polite"
-                            className="space-y-3"
-                          >
-                            <span className="sr-only">Loading…</span>
-                            <Skeleton className="h-4 w-1/3" />
-                            <Skeleton className="h-3 w-2/3 bg-muted/70" />
-                            <Skeleton className="h-20 w-full rounded-lg border bg-muted/40" />
-                          </div>
-                        }
-                      >
-                        <Content key={tab.title} name={tab.title} />
-                      </Suspense>
-                    </TabsContent>
-                  );
-                })
-              )}
-            </Tabs>
+                      <Content
+                        key={activeTabItem.title}
+                        name={activeTabItem.title}
+                      />
+                    </Suspense>
+                  )}
+                </section>
+              </div>
+            </SidebarProvider>
 
-            <DialogFooter className="shrink-0">
-              <DialogClose render={<Button type="button" variant="outline" />}>
+            <DialogFooter className="mx-0 mb-0 shrink-0 flex-row items-center justify-end p-2">
+              <DialogClose
+                render={
+                  <Button type="button" variant="outline" className="h-9" />
+                }
+              >
                 {t('AxiomBase:Cancel')}
               </DialogClose>
-              <Button type="submit">{t('AxiomBase:Save')}</Button>
+              <Button type="submit" className="h-9">
+                {t('AxiomBase:Save')}
+              </Button>
             </DialogFooter>
           </form>
         </FormProvider>
@@ -315,4 +373,26 @@ export function unwrapUntypedNode(value: unknown): unknown {
   }
 
   return value;
+}
+function DialogContentHeader() {
+  const t = useTranslation();
+  // const { isMobile } = useSidebar();
+  // const { activeGroup, activeTab } = useSettingsDialog();
+
+  return (
+    <header className="flex shrink-0 items-center border-b px-3 py-4">
+      {/* {isMobile && <SidebarTrigger />} */}
+
+      <span className="text-lg">{t('Axiom.Feature:Features')}</span>
+
+      <DialogClose
+        aria-label="Close settings"
+        render={
+          <Button variant="ghost" size="icon" className="ml-auto shrink-0" />
+        }
+      >
+        <HugeiconsIcon icon={XIcon} strokeWidth={2} />
+      </DialogClose>
+    </header>
+  );
 }
