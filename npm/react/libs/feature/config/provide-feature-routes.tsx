@@ -3,13 +3,13 @@ import { HugeiconsIcon } from '@hugeicons/react';
 import { navStore } from '@axiomframework/react-core';
 
 export function provideFeatureRoutes() {
-  const groupName = 'AxiomFeature:FeatureManagement';
+  const groupName = 'Axiom.Feature:FeatureManagement';
 
   navStore.addGroup(groupName, {
     children: [
       {
         icon: <HugeiconsIcon icon={Package2} />,
-        title: 'AxiomFeature:Sets',
+        title: 'Axiom.Feature:Sets',
         url: '/feature-management/sets',
       },
     ],

@@ -1,4 +1,4 @@
-import { HttpError } from '@axiomframework/react-core';
+import { HttpError, localizerStore } from '@axiomframework/react-core';
 import { toast } from '../ui/toast';
 
 export async function handleConflictEror(error: HttpError) {
@@ -8,9 +8,16 @@ export async function handleConflictEror(error: HttpError) {
     problem = await error.response.clone().json();
   } catch {}
 
+  let title = problem?.title;
+  if (title) {
+    title = localizerStore.localize(title);
+  } else {
+    title = error.statusText ?? 'Conflict';
+  }
+
   toast.add({
     type: 'error',
-    title: problem?.title ?? error.statusText ?? 'Conflict',
+    title,
     description: problem?.detail ?? undefined,
   });
 }

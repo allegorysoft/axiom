@@ -110,12 +110,12 @@ export default function FeatureSetDialog({
       <DialogContent>
         <DialogHeader>
           <DialogTitle>
-            {isEdit ? t('AxiomFeature:EditSet') : t('AxiomFeature:CreateSet')}
+            {isEdit ? t('Axiom.Feature:EditSet') : t('Axiom.Feature:CreateSet')}
           </DialogTitle>
           <DialogDescription>
             {isEdit
-              ? t('AxiomFeature:EditSetDescription')
-              : t('AxiomFeature:EditSetDescription')}
+              ? t('Axiom.Feature:EditSetDescription')
+              : t('Axiom.Feature:EditSetDescription')}
             .
           </DialogDescription>
         </DialogHeader>
@@ -124,7 +124,7 @@ export default function FeatureSetDialog({
           <form onSubmit={handleSubmit(onSubmit)} className="grid gap-4">
             <FieldGroup>
               <FormField<FormValues> name="name" Container={Field}>
-                <FieldLabel htmlFor="name">{t('AxiomFeature:Name')}</FieldLabel>
+                <FieldLabel htmlFor="name">{t('Axiom.Feature:Name')}</FieldLabel>
                 <Input
                   {...register('name')}
                   id="name"

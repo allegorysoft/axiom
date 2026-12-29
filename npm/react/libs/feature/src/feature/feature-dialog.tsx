@@ -137,12 +137,12 @@ export function FeaturesDialog({
       <DialogContent className="flex h-dvh flex-col max-sm:max-w-none sm:h-auto sm:max-w-2xl">
         <DialogHeader className="shrink-0">
           <DialogTitle>
-            {t('AxiomFeature:Features')} - {identifierTitle}
+            {t('Axiom.Feature:Features')} - {identifierTitle}
           </DialogTitle>
           <DialogDescription>
             {identifierName === 'F'
-              ? t('AxiomFeature:Set')
-              : t('AxiomFeature:Tenant')}
+              ? t('Axiom.Feature:Set')
+              : t('Axiom.Feature:Tenant')}
           </DialogDescription>
         </DialogHeader>
 
@@ -168,7 +168,7 @@ export function FeaturesDialog({
                   }}
                 >
                   <SelectTrigger
-                    aria-label={t('AxiomFeature:Features')}
+                    aria-label={t('Axiom.Feature:Features')}
                     className="w-full"
                   >
                     <SelectValue />
