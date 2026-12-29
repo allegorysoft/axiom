@@ -98,6 +98,8 @@
   "AxiomFeature": {
     "FeatureManagement": "Özellik yönetimi",
     "Sets": "Setler",
+    "Set": "Özellik Seti",
+    "Tenant": "Kiracı",
     "Features": "Özellikler",
     "CreateSet": "Özellik seti ekle",
     "CreateSetDescription": "Yeni bir özellik seti ismi girin",

@@ -98,6 +98,8 @@
   "AxiomFeature": {
     "FeatureManagement": "Feature Management",
     "Sets": "Sets",
+    "Set": "Feature Set",
+    "Tenant": "Tenant",
     "Features": "Features",
     "CreateSet": "Create Set",
     "CreateSetDescription": "Enter a name for the new feature set",
