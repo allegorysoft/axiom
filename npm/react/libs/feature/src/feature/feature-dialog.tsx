@@ -73,11 +73,17 @@ export function FeaturesDialog({
       tabs.find((tab) => tab.title === activeTab)?.title ?? tabs[0]?.title,
     );
 
-    fetchFeatureValues(identifierName, identifierKey).then((response) => {
-      if (!cancelled && response?.values) {
-        setFeatureValues(response);
-      }
-    });
+    fetchFeatureValues(identifierName, identifierKey)
+      .then((response) => {
+        if (!cancelled) {
+          setFeatureValues(response ?? { values: [] });
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setFeatureValues({ values: [] });
+        }
+      });
 
     return () => {
       cancelled = true;
@@ -124,6 +130,8 @@ export function FeaturesDialog({
     } catch {}
   }
 
+  const isEmpty = tabs.length === 0 || featureValues?.values?.length === 0;
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="flex h-dvh flex-col max-sm:max-w-none sm:h-auto sm:max-w-2xl">
@@ -142,11 +150,11 @@ export function FeaturesDialog({
           <form onSubmit={form.handleSubmit(onSubmit)} className="contents">
             <Tabs
               orientation="vertical"
-              value={activeTab}
+              value={activeTab ?? ''}
               onValueChange={(active) => setActiveTab(active)}
               className="min-h-0 flex-1 items-start gap-2 max-sm:flex-col max-sm:items-stretch"
             >
-              <div className="w-full sm:hidden">
+              <div className={isEmpty ? 'hidden' : 'w-full sm:hidden'}>
                 <Select
                   items={tabs.map((tab) => ({
                     label: t(tab.title),
@@ -176,45 +184,62 @@ export function FeaturesDialog({
               </div>
 
               <TabsList className="max-h-full w-50 overflow-y-auto max-sm:hidden">
-                {tabs.map((tab) => (
-                  <TabsTrigger key={tab.title} value={tab.title}>
-                    {tab.icon}
-                    {t(tab.title)}
-                    {tab.badge}
-                  </TabsTrigger>
-                ))}
+                {tabs.length === 0 ? (
+                  <span className="px-2 py-1 text-muted-foreground">
+                    {t('AxiomBase:NoRecordFound')}
+                  </span>
+                ) : (
+                  tabs.map((tab) => (
+                    <TabsTrigger key={tab.title} value={tab.title}>
+                      {tab.icon}
+                      {t(tab.title)}
+                      {tab.badge}
+                    </TabsTrigger>
+                  ))
+                )}
               </TabsList>
 
-              {tabs.map((tab) => {
-                const Content = tab.component as unknown as ComponentType<{
-                  name: string;
-                }>;
+              {isEmpty ? (
+                <TabsContent
+                  value={activeTab ?? ''}
+                  className="min-h-0 min-w-0 flex-1 overflow-y-auto rounded border border-dashed px-2 py-2 sm:h-[min(30rem,calc(100dvh-10rem))]"
+                >
+                  <p className="flex h-full items-center justify-center text-center text-muted-foreground">
+                    {t('AxiomBase:NoRecordFound')}
+                  </p>
+                </TabsContent>
+              ) : (
+                tabs.map((tab) => {
+                  const Content = tab.component as unknown as ComponentType<{
+                    name: string;
+                  }>;
 
-                return (
-                  <TabsContent
-                    key={tab.title}
-                    value={tab.title}
-                    className="min-h-0 min-w-0 flex-1 overflow-y-auto rounded border border-dashed px-2 py-2 sm:h-[min(30rem,calc(100dvh-10rem))]"
-                  >
-                    <Suspense
-                      fallback={
-                        <div
-                          role="status"
-                          aria-live="polite"
-                          className="space-y-3"
-                        >
-                          <span className="sr-only">Loading…</span>
-                          <Skeleton className="h-4 w-1/3" />
-                          <Skeleton className="h-3 w-2/3 bg-muted/70" />
-                          <Skeleton className="h-20 w-full rounded-lg border bg-muted/40" />
-                        </div>
-                      }
+                  return (
+                    <TabsContent
+                      key={tab.title}
+                      value={tab.title}
+                      className="min-h-0 min-w-0 flex-1 overflow-y-auto rounded border border-dashed px-2 py-2 sm:h-[min(30rem,calc(100dvh-10rem))]"
                     >
-                      <Content key={tab.title} name={tab.title} />
-                    </Suspense>
-                  </TabsContent>
-                );
-              })}
+                      <Suspense
+                        fallback={
+                          <div
+                            role="status"
+                            aria-live="polite"
+                            className="space-y-3"
+                          >
+                            <span className="sr-only">Loading…</span>
+                            <Skeleton className="h-4 w-1/3" />
+                            <Skeleton className="h-3 w-2/3 bg-muted/70" />
+                            <Skeleton className="h-20 w-full rounded-lg border bg-muted/40" />
+                          </div>
+                        }
+                      >
+                        <Content key={tab.title} name={tab.title} />
+                      </Suspense>
+                    </TabsContent>
+                  );
+                })
+              )}
             </Tabs>
 
             <DialogFooter className="shrink-0">
