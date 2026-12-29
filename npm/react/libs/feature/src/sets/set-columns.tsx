@@ -23,7 +23,7 @@ export function createFeatureSetColumns(
     columnHelper.accessor('name', {
       id: 'name',
       header: ({ column }) => (
-        <DataTableSortingHeader column={column} title="AxiomFeature:Name" />
+        <DataTableSortingHeader column={column} title="Axiom.Feature:Name" />
       ),
     }),
     createDataTableActionsColumn<FeatureSetDto>([
@@ -34,7 +34,7 @@ export function createFeatureSetColumns(
       },
       {
         icon: <HugeiconsIcon icon={Package01Icon} aria-hidden="true" />,
-        label: 'AxiomFeature:Features',
+        label: 'Axiom.Feature:Features',
         onClick: onManageFeatures,
       },
       {

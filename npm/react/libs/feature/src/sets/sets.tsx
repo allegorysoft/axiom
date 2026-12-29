@@ -85,7 +85,7 @@ export function Component() {
 
       <div className="mx-auto w-full max-w-5xl">
         <AxiomDataTable<FeatureSetDto>
-          pageTitle={t('AxiomFeature:Sets')}
+          pageTitle={t('Axiom.Feature:Sets')}
           features={axiomDataTableFeatures}
           columns={columns}
           data={sets}
