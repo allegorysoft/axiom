@@ -110,6 +110,11 @@
     <Project Path="framework/src/multi-tenancy/Allegory.Axiom.MultiTenancy.DefaultStore/Allegory.Axiom.MultiTenancy.DefaultStore.csproj" />
     <Project Path="framework/src/multi-tenancy/Allegory.Axiom.MultiTenancy/Allegory.Axiom.MultiTenancy.csproj" />
   </Folder>
+  <Folder Name="/framework/src/permission/">
+    <Project Path="framework/src/permission/Allegory.Axiom.AspNetCore.Permission/Allegory.Axiom.AspNetCore.Permission.csproj" />
+    <Project Path="framework/src/permission/Allegory.Axiom.Permission.Abstractions/Allegory.Axiom.Permission.Abstractions.csproj" />
+    <Project Path="framework/src/permission/Allegory.Axiom.Permission/Allegory.Axiom.Permission.csproj" />
+  </Folder>
   <Folder Name="/framework/src/security/">
     <Project Path="framework/src/security/Allegory.Axiom.Security.Abstractions/Allegory.Axiom.Security.Abstractions.csproj" />
     <Project Path="framework/src/security/Allegory.Axiom.Security/Allegory.Axiom.Security.csproj" />
@@ -174,6 +179,9 @@
   <Folder Name="/framework/test/multi-tenancy/">
     <Project Path="framework/test/multi-tenancy/Allegory.Axiom.AspNetCore.MultiTenancy.Tests/Allegory.Axiom.AspNetCore.MultiTenancy.Tests.csproj" />
     <Project Path="framework/test/multi-tenancy/Allegory.Axiom.MultiTenancy.Tests/Allegory.Axiom.MultiTenancy.Tests.csproj" />
+  </Folder>
+  <Folder Name="/framework/test/permission/">
+    <Project Path="framework/test/permission/Allegory.Axiom.Permission.Tests/Allegory.Axiom.Permission.Tests.csproj" />
   </Folder>
   <Folder Name="/framework/test/playground/">
     <Project Path="framework/test/playground/Allegory.Axiom.Aspire.ServiceDefaults/Allegory.Axiom.Aspire.ServiceDefaults.csproj" />

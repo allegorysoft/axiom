@@ -126,7 +126,7 @@ public class ExtraPropertiesTests(
     }
 
     [Fact]
-    public async Task ShouldNotDetectChangeWhenEntityStateIsNotExplicitlySettedToModified()
+    public async Task ShouldNotDetectChangeWhenEntityStateIsNotExplicitlySetToModified()
     {
         // ExtraProperties is persisted as a JSON column. Without a custom ValueComparer,
         // EF Core cannot compare the contents of the dictionary — it falls back to reference

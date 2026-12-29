@@ -1,0 +1,13 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>$(DotnetVersion)</TargetFramework>
+        <RootNamespace/>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\..\src\testing\Allegory.Axiom.Testing.Xunit\Allegory.Axiom.Testing.Xunit.csproj"/>
+        <ProjectReference Include="..\..\..\src\permission\Allegory.Axiom.Permission\Allegory.Axiom.Permission.csproj"/>
+    </ItemGroup>
+
+</Project>
