@@ -82,7 +82,7 @@ export function SettingsSidebar({
         </InputGroup>
       </SidebarHeader>
 
-      <SidebarContent className="max-h-[40dvh] px-3 pb-3 pt-0 [scrollbar-color:var(--muted-foreground)_transparent] [scrollbar-width:thin] md:max-h-none">
+      <SidebarContent className="px-3 pb-3 pt-0 md:max-h-none">
         <SidebarTab key={query} groups={groups} />
       </SidebarContent>
     </Sidebar>
@@ -93,6 +93,7 @@ function SidebarTab({ groups }: Pick<SettingsDialogProps, 'groups'>) {
   const t = useTranslation();
   const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
   const { setActiveGroup, activeTab, setActiveTab } = useSettingsDialog();
+  const { isMobile, setOpenMobile } = useSidebar();
 
   const setGroupOpen = (groupTitle: string, open: boolean) => {
     setCollapsed((current) => {
@@ -124,6 +125,7 @@ function SidebarTab({ groups }: Pick<SettingsDialogProps, 'groups'>) {
                       onClick={() => {
                         setActiveGroup(group);
                         setActiveTab(item);
+                        if (isMobile) setOpenMobile(false);
                       }}
                       className="h-9 gap-3 px-3 transition-colors"
                     >
@@ -177,7 +179,7 @@ function SidebarTab({ groups }: Pick<SettingsDialogProps, 'groups'>) {
 
       {groups.length === 0 && (
         <p role="status" className="px-3 py-4 text-sm text-muted-foreground">
-          {t("AxiomBase:NoSettingsFound")}.
+          {t('AxiomBase:NoSettingsFound')}.
         </p>
       )}
     </aside>

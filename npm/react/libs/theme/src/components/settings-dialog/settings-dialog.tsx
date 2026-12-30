@@ -64,7 +64,7 @@ export function SettingsDialog({
         initialFocus={dialogRef}
         tabIndex={-1}
         showCloseButton={false}
-        className="h-[min(760px,90dvh)] max-w-[calc(100%-1rem)] gap-0 overflow-hidden bg-background p-0 sm:max-w-5xl"
+        className="h-full sm:h-[min(760px,90dvh)] max-w-full sm:max-w-5xl gap-0 overflow-hidden bg-background p-0"
       >
         <DialogTitle className="sr-only">{t(title)}</DialogTitle>
         <DialogDescription className="sr-only">
