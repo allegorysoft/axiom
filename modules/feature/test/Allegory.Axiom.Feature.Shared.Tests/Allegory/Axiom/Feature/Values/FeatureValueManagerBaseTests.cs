@@ -1,6 +1,5 @@
 using System;
 using System.Threading.Tasks;
-using Allegory.Axiom.DependencyInjection;
 using Allegory.Axiom.Exceptions;
 using Allegory.Axiom.MultiTenancy;
 using Shouldly;
@@ -346,8 +345,7 @@ public class FeatureValueManagerBaseTests : IntegrationTest
     }
 }
 
-[Dependency<IFeatureDefinitionContributor>]
-file class TestContributor : IFeatureDefinitionContributor, ISingletonService
+file class TestContributor : IFeatureDefinitionContributor
 {
     public const string Feature1 = "Feature1";
     public const string Feature2 = "Feature2";

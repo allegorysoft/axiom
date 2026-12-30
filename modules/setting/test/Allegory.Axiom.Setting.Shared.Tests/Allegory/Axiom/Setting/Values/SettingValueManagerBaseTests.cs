@@ -3,7 +3,6 @@ using System.Security.Claims;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using Allegory.Axiom.DependencyInjection;
 using Allegory.Axiom.Exceptions;
 using Allegory.Axiom.MultiTenancy;
 using Allegory.Axiom.Security.Encryption;
@@ -411,8 +410,7 @@ public class SettingValueManagerBaseTests : IntegrationTest
     }
 }
 
-[Dependency<ISettingDefinitionContributor>]
-file class TestContributor : ISettingDefinitionContributor, ISingletonService
+file class TestContributor : ISettingDefinitionContributor
 {
     public const string Setting1 = "Setting1";
     public const string Setting2 = "Setting2";

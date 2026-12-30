@@ -1,10 +1,9 @@
 using System;
-using Allegory.Axiom.DependencyInjection;
 using Allegory.Axiom.Feature;
 
 namespace DefaultNamespace;
 
-public class WebApp1FeatureDefinitionContributor : IFeatureDefinitionContributor, ISingletonService
+public class WebApp1FeatureDefinitionContributor : IFeatureDefinitionContributor
 {
     public void Contribute(FeatureDefinitionContext context)
     {

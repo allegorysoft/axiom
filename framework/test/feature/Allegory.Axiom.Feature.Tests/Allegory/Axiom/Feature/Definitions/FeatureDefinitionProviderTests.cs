@@ -1,6 +1,3 @@
-using System.Threading.Tasks;
-using Allegory.Axiom.DependencyInjection;
-using Microsoft.Extensions.DependencyInjection;
 using Shouldly;
 using Xunit;
 
@@ -24,26 +21,18 @@ public class FeatureDefinitionProviderTests(
         feature2.IsPublic.ShouldBeFalse();
 
         feature3.DefaultValue.ShouldNotBeNull();
-        feature3.DefaultValue!.Value.GetString().ShouldBe("default-value");
+        feature3.DefaultValue!.Value.GetString().ShouldBe("override-value");
     }
 
     [Fact]
-    public async Task ShouldCallContributeThenPostContribute()
+    public void ShouldCallContributeThenPostContribute()
     {
-        var service = await Fixture.CreateServiceProviderAsync(c =>
-        {
-            c.Services.AddSingleton<IFeatureDefinitionContributor, OverrideContributor>();
-        });
-
-        var provider = service.GetRequiredService<IFeatureDefinitionProvider>();
-
-        var feature3 = provider.Definitions[TestContributor.Feature3];
+        var feature3 = Provider.Definitions[TestContributor.Feature3];
         feature3.DefaultValue!.Value.GetString().ShouldBe("override-value");
     }
 }
 
-[Dependency<IFeatureDefinitionContributor>]
-file class TestContributor : IFeatureDefinitionContributor, ISingletonService
+file class TestContributor : IFeatureDefinitionContributor
 {
     public const string Feature1 = "TestFeature1";
     public const string Feature2 = "TestFeature2";

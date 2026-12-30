@@ -1,8 +1,6 @@
-using Allegory.Axiom.DependencyInjection;
-
 namespace Allegory.Axiom.Feature;
 
-public class TestFeatureDefinitionContributor : IFeatureDefinitionContributor, ISingletonService
+public class TestFeatureDefinitionContributor : IFeatureDefinitionContributor
 {
     public const string Feature1 = "Feature1";
     public const string Feature2 = "Feature2";

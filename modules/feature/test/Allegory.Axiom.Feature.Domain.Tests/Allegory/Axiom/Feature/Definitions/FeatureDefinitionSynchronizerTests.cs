@@ -1,6 +1,7 @@
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Shouldly;
 using Xunit;
 
@@ -48,29 +49,29 @@ public class FeatureDefinitionSynchronizerTests(
     [Fact]
     public async Task ShouldReSynchronize()
     {
-        await Fixture.RunInUnitOfWorkAsync(async _ =>
+        var provider = await Fixture.CreateServiceProviderAsync(postConfigure: b =>
         {
-            var result = await Repository.GetListAsync();
-            var definitions = result.Select(d => d.Name).ToList();
-
-            definitions.ShouldNotContain(FeatureDefinitionContributor.Feature1);
-            result.Single(d => d.Name == TestFeatureDefinitionContributor.Feature2).IsPublic.ShouldBeFalse();
+            b.Services.RemoveAll<IFeatureDefinitionContributor>();
         });
-
-        var provider = await Fixture.CreateServiceProviderAsync(b =>
-        {
-            b.Services.AddSingleton<IFeatureDefinitionContributor, FeatureDefinitionContributor>();
-        });
-        var repository = provider.GetRequiredService<IFeatureDefinitionRecordRepository>();
         var synchronizer = provider.GetRequiredService<FeatureDefinitionSynchronizer>();
+        var repository = provider.GetRequiredService<IFeatureDefinitionRecordRepository>();
         await synchronizer.SynchronizeAsync(TestContext.Current.CancellationToken);
 
         await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var result = await repository.GetListAsync();
-            var definitions = result.Select(d => d.Name).ToList();
 
-            definitions.ShouldContain(FeatureDefinitionContributor.Feature1);
+            result.Select(d => d.Name).ShouldNotContain(FeatureDefinitionContributor.Feature1);
+            result.Select(d => d.Name).ShouldNotContain(TestFeatureDefinitionContributor.Feature2);
+        });
+
+        await Synchronizer.SynchronizeAsync(TestContext.Current.CancellationToken);
+
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
+        {
+            var result = await Repository.GetListAsync();
+
+            result.Select(d => d.Name).ShouldContain(FeatureDefinitionContributor.Feature1);
             result.Single(d => d.Name == TestFeatureDefinitionContributor.Feature2).IsPublic.ShouldBeTrue();
         });
     }

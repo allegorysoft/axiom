@@ -1,10 +1,9 @@
 using System;
-using Allegory.Axiom.DependencyInjection;
 using Allegory.Axiom.Setting;
 
 namespace DefaultNamespace;
 
-public class ConsoleAppSettingDefinitionContributor : ISettingDefinitionContributor, ISingletonService
+public class ConsoleAppSettingDefinitionContributor : ISettingDefinitionContributor
 {
     public void Contribute(SettingDefinitionContext context)
     {

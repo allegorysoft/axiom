@@ -1,7 +1,6 @@
 using System;
 using System.Text.Json;
 using System.Threading.Tasks;
-using Allegory.Axiom.DependencyInjection;
 using Allegory.Axiom.Exceptions;
 using Allegory.Axiom.MultiTenancy;
 using Allegory.Axiom.Security.Encryption;
@@ -205,8 +204,7 @@ public class SettingValueManagerTests : IntegrationTest
     }
 }
 
-[Dependency<ISettingDefinitionContributor>]
-file class TestContributor : ISettingDefinitionContributor, ISingletonService
+file class TestContributor : ISettingDefinitionContributor
 {
     public const string Setting1 = "ValueManager.Setting1";
     public const string Setting2 = "ValueManager.Setting2";

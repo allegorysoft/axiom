@@ -1,10 +1,9 @@
 using System;
-using Allegory.Axiom.DependencyInjection;
 using Allegory.Axiom.Setting;
 
 namespace Settings;
 
-public class WebAppSettingDefinitionContributor : ISettingDefinitionContributor, ISingletonService
+public class WebAppSettingDefinitionContributor : ISettingDefinitionContributor
 {
     public void Contribute(SettingDefinitionContext context)
     {

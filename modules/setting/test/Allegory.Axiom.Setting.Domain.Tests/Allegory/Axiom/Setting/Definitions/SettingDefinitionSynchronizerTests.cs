@@ -1,6 +1,7 @@
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Shouldly;
 using Xunit;
 
@@ -48,29 +49,29 @@ public class SettingDefinitionSynchronizerTests(
     [Fact]
     public async Task ShouldReSynchronize()
     {
-        await Fixture.RunInUnitOfWorkAsync(async _ =>
+        var provider = await Fixture.CreateServiceProviderAsync(postConfigure: b =>
         {
-            var result = await Repository.GetListAsync();
-            var definitions = result.Select(d => d.Name).ToList();
-
-            definitions.ShouldNotContain(SettingDefinitionContributor.Setting1);
-            result.Single(d => d.Name == TestSettingDefinitionContributor.Setting2).IsPublic.ShouldBeFalse();
+            b.Services.RemoveAll<ISettingDefinitionContributor>();
         });
-
-        var provider = await Fixture.CreateServiceProviderAsync(b =>
-        {
-            b.Services.AddSingleton<ISettingDefinitionContributor, SettingDefinitionContributor>();
-        });
-        var repository = provider.GetRequiredService<ISettingDefinitionRecordRepository>();
         var synchronizer = provider.GetRequiredService<SettingDefinitionSynchronizer>();
+        var repository = provider.GetRequiredService<ISettingDefinitionRecordRepository>();
         await synchronizer.SynchronizeAsync(TestContext.Current.CancellationToken);
 
         await Fixture.RunInUnitOfWorkAsync(async _ =>
         {
             var result = await repository.GetListAsync();
-            var definitions = result.Select(d => d.Name).ToList();
 
-            definitions.ShouldContain(SettingDefinitionContributor.Setting1);
+            result.Select(d => d.Name).ShouldNotContain(SettingDefinitionContributor.Setting1);
+            result.Select(d => d.Name).ShouldNotContain(TestSettingDefinitionContributor.Setting2);
+        });
+
+        await Synchronizer.SynchronizeAsync(TestContext.Current.CancellationToken);
+
+        await Fixture.RunInUnitOfWorkAsync(async _ =>
+        {
+            var result = await Repository.GetListAsync();
+
+            result.Select(d => d.Name).ShouldContain(SettingDefinitionContributor.Setting1);
             result.Single(d => d.Name == TestSettingDefinitionContributor.Setting2).IsPublic.ShouldBeTrue();
         });
     }

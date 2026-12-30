@@ -1,8 +1,6 @@
-using Allegory.Axiom.DependencyInjection;
-
 namespace Allegory.Axiom.Setting;
 
-public class TestSettingDefinitionContributor : ISettingDefinitionContributor, ISingletonService
+public class TestSettingDefinitionContributor : ISettingDefinitionContributor
 {
     public const string Setting1 = "Setting1";
     public const string Setting2 = "Setting2";

@@ -1,5 +1,4 @@
 using System.Threading.Tasks;
-using Allegory.Axiom.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection;
 using Shouldly;
 using Xunit;
@@ -26,26 +25,18 @@ public class SettingDefinitionProviderTests(
         setting2.IsEncrypted.ShouldBeTrue();
 
         setting3.DefaultValue.ShouldNotBeNull();
-        setting3.DefaultValue!.Value.GetString().ShouldBe("default-value");
+        setting3.DefaultValue!.Value.GetString().ShouldBe("override-value");
     }
 
     [Fact]
-    public async Task ShouldCallContributeThenPostContribute()
+    public void ShouldCallContributeThenPostContribute()
     {
-        var service = await Fixture.CreateServiceProviderAsync(c =>
-        {
-            c.Services.AddSingleton<ISettingDefinitionContributor, OverrideContributor>();
-        });
-
-        var provider = service.GetRequiredService<ISettingDefinitionProvider>();
-
-        var setting3 = provider.Definitions[TestContributor.Setting3];
+        var setting3 = Provider.Definitions[TestContributor.Setting3];
         setting3.DefaultValue!.Value.GetString().ShouldBe("override-value");
     }
 }
 
-[Dependency<ISettingDefinitionContributor>]
-file class TestContributor : ISettingDefinitionContributor, ISingletonService
+file class TestContributor : ISettingDefinitionContributor
 {
     public const string Setting1 = "TestSetting1";
     public const string Setting2 = "TestSetting2";

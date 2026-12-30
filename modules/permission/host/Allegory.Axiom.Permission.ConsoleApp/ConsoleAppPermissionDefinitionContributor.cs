@@ -1,9 +1,8 @@
-using Allegory.Axiom.DependencyInjection;
 using Allegory.Axiom.Permission;
 
 namespace DefaultNamespace;
 
-public class ConsoleAppPermissionDefinitionContributor : IPermissionDefinitionContributor, ISingletonService
+public class ConsoleAppPermissionDefinitionContributor : IPermissionDefinitionContributor
 {
     public void Contribute(PermissionDefinitionContext context)
     {
