@@ -235,6 +235,20 @@
   <Folder Name="/modules/localization/test/">
     <Project Path="modules/localization/test/Allegory.Axiom.Localization.Domain.Tests/Allegory.Axiom.Localization.Domain.Tests.csproj" />
   </Folder>
+  <Folder Name="/modules/permission/" />
+  <Folder Name="/modules/permission/host/">
+    <Project Path="modules/permission/host/Allegory.Axiom.Permission.AppHost/Allegory.Axiom.Permission.AppHost.csproj" />
+    <Project Path="modules/permission/host/Allegory.Axiom.Permission.ConsoleApp/Allegory.Axiom.Permission.ConsoleApp.csproj" />
+    <Project Path="modules/permission/host/Allegory.Axiom.Permission.WebApp1/Allegory.Axiom.Permission.WebApp1.csproj" />
+    <Project Path="modules/permission/host/Allegory.Axiom.Permission.WebApp2/Allegory.Axiom.Permission.WebApp2.csproj" />
+  </Folder>
+  <Folder Name="/modules/permission/src/">
+    <Project Path="modules/permission/src/Allegory.Axiom.Permission.Application/Allegory.Axiom.Permission.Application.csproj" />
+    <Project Path="modules/permission/src/Allegory.Axiom.Permission.Domain/Allegory.Axiom.Permission.Domain.csproj" />
+    <Project Path="modules/permission/src/Allegory.Axiom.Permission.EntityFrameworkCore/Allegory.Axiom.Permission.EntityFrameworkCore.csproj" />
+    <Project Path="modules/permission/src/Allegory.Axiom.Permission.HttpApi/Allegory.Axiom.Permission.HttpApi.csproj" />
+  </Folder>
+  <Folder Name="/modules/permission/test/" />
   <Folder Name="/modules/setting/" />
   <Folder Name="/modules/setting/host/">
     <Project Path="modules/setting/host/Allegory.Axiom.Setting.AppHost/Allegory.Axiom.Setting.AppHost.csproj" />

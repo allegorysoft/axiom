@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup>
+        <TargetFramework>$(DotnetVersion)</TargetFramework>
+        <RootNamespace/>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Scalar.AspNetCore"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\..\..\extensions\src\aspnetcore\Allegory.Axiom.AspNetCore.OpenApi\Allegory.Axiom.AspNetCore.OpenApi.csproj"/>
+        <ProjectReference Include="..\..\..\..\framework\src\bundle\aspnetcore\Allegory.Axiom.Bundle.AspNetCore\Allegory.Axiom.Bundle.AspNetCore.csproj"/>
+
+        <ProjectReference Include="..\..\..\..\framework\src\caching\Allegory.Axiom.Caching.FusionCache\Allegory.Axiom.Caching.FusionCache.csproj"/>
+        <ProjectReference Include="..\..\..\..\framework\src\distributed-locking\Allegory.Axiom.DistributedLocking.Madelson\Allegory.Axiom.DistributedLocking.Madelson.csproj"/>
+
+        <ProjectReference Include="..\..\..\..\framework\test\playground\Allegory.Axiom.Aspire.ServiceDefaults\Allegory.Axiom.Aspire.ServiceDefaults.csproj"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\src\Allegory.Axiom.Permission.EntityFrameworkCore\Allegory.Axiom.Permission.EntityFrameworkCore.csproj"/>
+        <ProjectReference Include="..\..\src\Allegory.Axiom.Permission.HttpApi\Allegory.Axiom.Permission.HttpApi.csproj"/>
+    </ItemGroup>
+
+</Project>

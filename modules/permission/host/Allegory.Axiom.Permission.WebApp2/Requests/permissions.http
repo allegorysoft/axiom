@@ -1,0 +1,6 @@
+@permission = {{api}}/axiom/application/permissions
+
+### Permissions
+
+GET {{permission}}
+Accept: application/json

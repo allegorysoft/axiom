@@ -30,7 +30,7 @@ public class PermissionDefinition
     public PermissionDefinition? Parent { get; internal set; }
     public IReadOnlyList<PermissionDefinition> Children { get; }
     public KeyValuePair<string, string>? DisplayName { get; set; }
-    public TenancySide TenancySide { get; }
+    public TenancySide TenancySide { get; set; }
     public ImmutableSortedSet<string> Policies { get; set; }
     public bool IsEnabled { get; set; }
 
