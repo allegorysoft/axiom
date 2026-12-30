@@ -1,7 +1,8 @@
 import { Suspense, useEffect, useState, type ComponentType } from 'react';
 
 import { FormProvider, useForm } from 'react-hook-form';
-import { isUntypedNode } from '@microsoft/kiota-abstractions';
+import { HugeiconsIcon } from '@hugeicons/react';
+import { SearchIcon, XIcon } from '@hugeicons/core-free-icons';
 
 import {
   createKiotaAdapter,
@@ -19,11 +20,6 @@ import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
   Sidebar,
   SidebarContent,
   SidebarHeader,
@@ -33,13 +29,14 @@ import {
   SidebarProvider,
   Skeleton,
   toast,
+  useSidebar,
 } from '@axiomframework/react-theme/components';
 import {
   createApiClient,
   type FeatureValueOutputDto,
 } from '@axiomframework/react-feature-management/proxy';
-import { HugeiconsIcon } from '@hugeicons/react';
-import { SearchIcon, XIcon } from '@hugeicons/core-free-icons';
+
+import { unwrapUntypedNode } from './utils';
 
 type FormValues = Record<string, unknown>;
 type Props = {
@@ -61,6 +58,7 @@ export function FeaturesDialog({
 }: Props) {
   const t = useTranslation();
   const tabs = useFeatureTabItems();
+  const { isMobile } = useSidebar();
 
   const [activeTab, setActiveTab] = useState<string>();
   const [featureValues, setFeatureValues] = useState<
@@ -148,72 +146,29 @@ export function FeaturesDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
-        className="flex h-[min(760px,90dvh)] flex-col max-w-[calc(100%-1rem)] gap-0 overflow-hidden bg-background p-0 sm:max-w-5xl"
+        className="bg-background h-full sm:h-[min(760px,90dvh)] max-w-full sm:max-w-5xl flex flex-col overflow-hidden p-0"
         showCloseButton={false}
       >
-        <DialogTitle className="sr-only">
-          {t('Axiom.Feature:Features')} - {identifierTitle}
-        </DialogTitle>
-        <DialogDescription className="sr-only">
-          {identifierName === 'F'
-            ? t('Axiom.Feature:Set')
-            : t('Axiom.Feature:Tenant')}
-        </DialogDescription>
-
         <FormProvider {...form}>
           <form
             onSubmit={form.handleSubmit(onSubmit)}
             className="flex min-h-0 flex-1 flex-col"
           >
             <SidebarProvider className="min-h-0 flex-1 flex-col items-stretch md:flex-row">
-              <div className={isEmpty ? 'hidden' : 'w-full sm:hidden'}>
-                <Select
-                  items={tabs.map((tab) => ({
-                    label: t(tab.title),
-                    value: tab.title,
-                  }))}
-                  value={activeTab}
-                  onValueChange={(value) => {
-                    if (value) {
-                      setActiveTab(value);
-                    }
-                  }}
-                >
-                  <SelectTrigger
-                    aria-label={t('Axiom.Feature:Features')}
-                    className="w-full"
-                  >
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {tabs.map((tab) => (
-                      <SelectItem key={tab.title} value={tab.title}>
-                        {t(tab.title)}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-
               <Sidebar
-                collapsible="none"
-                className="h-auto w-full shrink-0 md:h-full md:w-60 border-b md:border-r md:border-b-0"
+                collapsible={isMobile ? 'offcanvas' : 'none'}
+                className="shrink-0 h-full md:h-full w-full md:w-60 border-b md:border-r md:border-b-0"
               >
-                <SidebarHeader className="gap-1 p-3">
-                  <div className="-mx-3 hidden items-center gap-3 border-b px-3 pb-1 md:flex">
-                    <div className="min-w-0">
-                      <p className="truncate text-base font-semibold">
-                        {identifierName === 'F'
-                          ? t('Axiom.Feature:Set')
-                          : t('Axiom.Feature:Tenant')}
-                      </p>
-                      <p className="mt-0.5 truncate text-sm text-muted-foreground">
-                        {identifierTitle}
-                      </p>
-                    </div>
+                <SidebarHeader>
+                  <div className="border-b">
+                    <span className="text-lg">
+                      {identifierName === 'F'
+                        ? t('Axiom.Feature:Set')
+                        : t('Axiom.Feature:Tenant')}
+                    </span>
                   </div>
 
-                  <InputGroup className="mt-2">
+                  <InputGroup className="mt-1">
                     <InputGroupInput
                       aria-label="Search features"
                       placeholder={t('AxiomBase:Search')}
@@ -226,12 +181,14 @@ export function FeaturesDialog({
                   </InputGroup>
                 </SidebarHeader>
 
-                <SidebarContent className="max-h-[40dvh] px-3 pb-3 pt-0 [scrollbar-color:var(--muted-foreground)_transparent] [scrollbar-width:thin] md:max-h-none">
-                  {tabs.length === 0 ? (
+                <SidebarContent className="px-2 py-1">
+                  {tabs.length === 0 && (
                     <p className="px-2 py-1 text-muted-foreground">
                       {t('AxiomBase:NoRecordFound')}
                     </p>
-                  ) : (
+                  )}
+
+                  {tabs.length > 0 && (
                     <SidebarMenu className="gap-1">
                       {tabs.map((tab) => {
                         const isActive = tab.title === activeTab;
@@ -257,8 +214,8 @@ export function FeaturesDialog({
                 </SidebarContent>
               </Sidebar>
 
-              <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-                <DialogContentHeader />
+              <div className="flex flex-1 flex-col min-h-0 min-w-0">
+                <DialogContentHeader title={identifierTitle} />
 
                 <section
                   key={activeTabItem?.title ?? 'empty'}
@@ -294,7 +251,7 @@ export function FeaturesDialog({
               </div>
             </SidebarProvider>
 
-            <DialogFooter className="mx-0 mb-0 shrink-0 flex-row items-center justify-end p-2">
+            <DialogFooter className="mx-0 my-0 shrink-0 flex-row items-center justify-end p-2">
               <DialogClose
                 render={
                   <Button type="button" variant="outline" className="h-9" />
@@ -354,39 +311,13 @@ function getFeatureClient() {
   return { adapter, client };
 }
 
-export function unwrapUntypedNode(value: unknown): unknown {
-  if (isUntypedNode(value)) {
-    return unwrapUntypedNode(value.getValue());
-  }
-
-  if (Array.isArray(value)) {
-    return value.map((item) => unwrapUntypedNode(item));
-  }
-
-  if (value !== null && typeof value === 'object') {
-    return Object.fromEntries(
-      Object.entries(value).map(([key, item]) => [
-        key,
-        unwrapUntypedNode(item),
-      ]),
-    );
-  }
-
-  return value;
-}
-function DialogContentHeader() {
-  const t = useTranslation();
-  // const { isMobile } = useSidebar();
-  // const { activeGroup, activeTab } = useSettingsDialog();
-
+function DialogContentHeader({ title }: { title: string }) {
   return (
-    <header className="flex shrink-0 items-center border-b px-3 py-4">
-      {/* {isMobile && <SidebarTrigger />} */}
-
-      <span className="text-lg">{t('Axiom.Feature:Features')}</span>
+    <header className="flex shrink-0 items-center border-b px-3 py-2">
+      <span className="text-lg">{title}</span>
 
       <DialogClose
-        aria-label="Close settings"
+        aria-label="Close features"
         render={
           <Button variant="ghost" size="icon" className="ml-auto shrink-0" />
         }
