@@ -3,14 +3,19 @@ using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Allegory.Axiom.DependencyInjection;
+using Microsoft.Extensions.Caching.Hybrid;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Allegory.Axiom.Caching.Converters;
 
+[Dependency<JsonConverter>(ServiceLifetime.Singleton, ServiceKey = typeof(IHybridCacheSerializer<>))]
 public sealed class FrozenDictionaryJsonConverterFactory : JsonConverterFactory
 {
     public override bool CanConvert(Type typeToConvert)
     {
-        return typeToConvert.IsGenericType && typeToConvert.GetGenericTypeDefinition() == typeof(FrozenDictionary<,>);
+        return typeToConvert.IsGenericType &&
+               typeToConvert.GetGenericTypeDefinition() == typeof(FrozenDictionary<,>);
     }
 
     public override JsonConverter CreateConverter(

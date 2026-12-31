@@ -22,13 +22,15 @@ public class Tests(IntegrationTestFixture fixture) : SharedIntegrationTest(fixtu
     {
         var cache = Fixture.Service<HybridCache>();
 
-        var group1 = new PermissionGroupDefinition("group1");
-        var group1Permission1 = group1.AddPermission("Group1.Permission1");
-        var group1Permission1Child1 = group1Permission1.AddChild("Group1.Permission1.Child1");
-        var group1Permission2 = group1.AddPermission("Group1.Permission2");
+        var group1Builder = new PermissionGroupDefinitionBuilder("group1");
+        group1Builder.AddPermission("Group1.Permission1").AddChild("Group1.Permission1.Child1");
+        group1Builder.AddPermission("Group1.Permission2");
 
-        var group2 = new PermissionGroupDefinition("group2");
-        var group2Permission1 = group2.AddPermission("Group2.Permission1");
+        var group2Builder = new PermissionGroupDefinitionBuilder("group2");
+        group2Builder.AddPermission("Group2.Permission1");
+
+        var group1 = group1Builder.ToDefinition();
+        var group2 = group2Builder.ToDefinition();
 
         var groups = new Dictionary<string, PermissionGroupDefinition>
         {
@@ -37,11 +39,11 @@ public class Tests(IntegrationTestFixture fixture) : SharedIntegrationTest(fixtu
         };
         var permissions = new Dictionary<string, PermissionDefinition>()
         {
-            ["Group1.Permission1"] = group1Permission1,
-            ["Group1.Permission1.Child1"] = group1Permission1Child1,
-            ["Group1.Permission2"] = group1Permission2,
+            ["Group1.Permission1"] = group1.Permissions[0],
+            ["Group1.Permission1.Child1"] = group1.Permissions[0].Children[0],
+            ["Group1.Permission2"] = group1.Permissions[1],
 
-            ["Group2.Permission1"] = group2Permission1,
+            ["Group2.Permission1"] = group2.Permissions[0],
         };
     }
 }

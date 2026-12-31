@@ -1,6 +1,6 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using System.Threading.Tasks;
-using Allegory.Axiom.Caching.Converters;
 using Allegory.Axiom.Hosting;
 using Microsoft.Extensions.Caching.Hybrid;
 using Microsoft.Extensions.Configuration;
@@ -25,13 +25,19 @@ internal sealed class CachingPackage : IConfigureApplication
 
     private static void AddCacheSerializerOption(IServiceCollection collection)
     {
-        var options = new JsonSerializerOptions
-        {
-            IncludeFields = true,
-            Converters = {new FrozenDictionaryJsonConverterFactory()}
-        };
+        collection.AddKeyedSingleton<JsonSerializerOptions>(
+            typeof(IHybridCacheSerializer<>),
+            (sp, _) =>
+            {
+                var options = new JsonSerializerOptions {IncludeFields = true};
 
-        collection.AddKeyedSingleton<JsonSerializerOptions>(typeof(IHybridCacheSerializer<>), options);
+                foreach (var converter in sp.GetKeyedServices<JsonConverter>(typeof(IHybridCacheSerializer<>)))
+                {
+                    options.Converters.Add(converter);
+                }
+
+                return options;
+            });
     }
 
     private static void ConfigureOptions(IHostApplicationBuilder builder)

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Collections.Immutable;
+using System.Linq;
 using System.Threading;
 using Allegory.Axiom.DependencyInjection;
 
@@ -12,18 +13,16 @@ public class PermissionDefinitionProvider : IPermissionDefinitionProvider, ISing
     public PermissionDefinitionProvider(IEnumerable<IPermissionDefinitionContributor> contributors)
     {
         Contributors = contributors.ToImmutableList();
-
-        LazySettings = new Lazy<FrozenDictionary<string, PermissionGroupDefinition>>(
-            Initialize,
-            LazyThreadSafetyMode.ExecutionAndPublication);
+        LazyDefinitions = new Lazy<Definitions>(Initialize, LazyThreadSafetyMode.ExecutionAndPublication);
     }
 
-    public FrozenDictionary<string, PermissionGroupDefinition> Groups => LazySettings.Value;
+    public FrozenDictionary<string, PermissionGroupDefinition> Groups => LazyDefinitions.Value.Groups;
+    public FrozenDictionary<string, PermissionDefinition> Permissions => LazyDefinitions.Value.Permissions;
 
     protected ImmutableList<IPermissionDefinitionContributor> Contributors { get; }
-    protected Lazy<FrozenDictionary<string, PermissionGroupDefinition>> LazySettings { get; }
+    protected Lazy<Definitions> LazyDefinitions { get; }
 
-    protected virtual FrozenDictionary<string, PermissionGroupDefinition> Initialize()
+    protected virtual Definitions Initialize()
     {
         var context = new PermissionDefinitionContext();
 
@@ -37,6 +36,16 @@ public class PermissionDefinitionProvider : IPermissionDefinitionProvider, ISing
             contributor.PostContribute(context);
         }
 
-        return context.Groups.ToFrozenDictionary();
+        var groups = context.ToDefinition();
+        var permissions = groups.Values
+            .SelectMany(group => group.Permissions)
+            .Flatten()
+            .ToFrozenDictionary(permission => permission.Name);
+
+        return new Definitions(groups, permissions);
     }
+
+    protected sealed record Definitions(
+        FrozenDictionary<string, PermissionGroupDefinition> Groups,
+        FrozenDictionary<string, PermissionDefinition> Permissions);
 }
