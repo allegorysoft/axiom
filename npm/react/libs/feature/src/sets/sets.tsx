@@ -93,7 +93,7 @@ export function Component() {
     <>
       <div className="mb-3 flex justify-end"></div>
 
-      <div className="mx-auto w-full max-w-5xl">
+      <div className="mx-auto w-full max-w-7xl">
         <AxiomDataTable<FeatureSetDto>
           pageTitle={t('Axiom.Feature:Sets')}
           features={axiomDataTableFeatures}
