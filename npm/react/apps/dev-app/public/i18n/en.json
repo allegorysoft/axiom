@@ -107,7 +107,7 @@
     "CreateSetDescription": "Enter a name for the new feature set",
     "EditSet": "Edit set",
     "MoveAssignments": "Move assignments",
-    "MoveAssignmentsDescription": "Move features in \"{0}\" to destination set",
+    "MoveAssignmentsDescription": "Move assignments from \"{0}\" to destination set",
     "DestinationFeatureSet": "Destination feature set",
     "ChoiceDestinationFeatureSet": "Choose a destination feature set",
     "MoveAssignmentsConfirmation": "Are you sure you want to move assignments from \"{0}\" to \"{1}\"?",

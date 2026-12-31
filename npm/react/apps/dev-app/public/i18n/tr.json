@@ -107,7 +107,7 @@
     "CreateSetDescription": "Yeni bir özellik seti ismi girin",
     "EditSet": "Özellik seti düzenle",
     "MoveAssignments": "Atamaları taşı",
-    "MoveAssignmentsDescription": "\"{0}\" setindeki özellikleri hedef set'e taşı",
+    "MoveAssignmentsDescription": "\"{0}\" setindeki atamaları hedef özellik setine taşı",
     "DestinationFeatureSet": "Hedef özellik seti",
     "ChoiceDestinationFeatureSet": "Hedef özellik seti seçin",
     "MoveAssignmentsConfirmation": "\"{0}\" setindeki atamaları \"{1}\" setine taşımak istediğinizden emin misiniz?",
