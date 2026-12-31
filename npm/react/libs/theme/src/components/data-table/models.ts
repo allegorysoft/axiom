@@ -16,6 +16,7 @@ export type DataTableProps<
   pageTitle?: string;
   columnResizing?: boolean;
   showColumnDividers?: boolean;
+  showColumnVisibilitySettings?: boolean;
   filterOptions?: FilterOptions;
   paginationOptions?: PaginationOptions;
   load?: (model: DataTableLoad) => void;

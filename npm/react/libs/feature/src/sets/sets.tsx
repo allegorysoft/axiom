@@ -100,6 +100,7 @@ export function Component() {
           columns={columns}
           data={sets}
           columnResizing={true}
+          showColumnVisibilitySettings={false}
           paginationOptions={{ showNavigationButtons: true }}
           toolbar={
             <Button variant="outline" onClick={openCreateDialog}>

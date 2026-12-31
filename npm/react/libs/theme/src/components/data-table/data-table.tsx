@@ -39,6 +39,7 @@ import { AppPageTitle } from '../app-layout/app-page-title';
 export function AxiomDataTable<D extends RowData>({
   pageTitle,
   showColumnDividers = true,
+  showColumnVisibilitySettings = true,
   ...props
 }: DataTableProps<D>) {
   const t = useTranslation();
@@ -122,10 +123,12 @@ export function AxiomDataTable<D extends RowData>({
           <DataTableFilter filterOptions={props.filterOptions} />
         )}
 
-        <ColumnVisibilitySettings
-          columns={columns}
-          resetColumnVisibility={table.resetColumnVisibility}
-        />
+        {showColumnVisibilitySettings && (
+          <ColumnVisibilitySettings
+            columns={columns}
+            resetColumnVisibility={table.resetColumnVisibility}
+          />
+        )}
         {props.toolbar && props.toolbar}
       </div>
 
