@@ -1,5 +1,6 @@
 import { HugeiconsIcon } from '@hugeicons/react';
 import {
+  ArrowLeftRight,
   Delete02Icon,
   Package01Icon,
   PencilEdit02Icon,
@@ -15,6 +16,7 @@ import type { FeatureSetDto } from '@axiomframework/react-feature-management/pro
 export function createFeatureSetColumns(
   onEdit: (set: FeatureSetDto) => void,
   onManageFeatures: (set: FeatureSetDto) => void,
+  onMoveAssigments: (set: FeatureSetDto) => void,
   onDelete: (set: FeatureSetDto) => void,
 ) {
   const columnHelper = createDataTableColumnHelper<FeatureSetDto>();
@@ -26,23 +28,33 @@ export function createFeatureSetColumns(
         <DataTableSortingHeader column={column} title="Axiom.Feature:Name" />
       ),
     }),
-    createDataTableActionsColumn<FeatureSetDto>([
-      {
-        icon: <HugeiconsIcon icon={PencilEdit02Icon} aria-hidden="true" />,
-        label: 'AxiomTheme:Edit',
-        onClick: onEdit,
-      },
-      {
-        icon: <HugeiconsIcon icon={Package01Icon} aria-hidden="true" />,
-        label: 'Axiom.Feature:Features',
-        onClick: onManageFeatures,
-      },
-      {
-        icon: <HugeiconsIcon icon={Delete02Icon} aria-hidden="true" />,
-        label: 'AxiomTheme:Delete',
-        variant: 'destructive',
-        onClick: onDelete,
-      },
-    ]),
+    createDataTableActionsColumn<FeatureSetDto>(
+      [
+        {
+          icon: <HugeiconsIcon icon={PencilEdit02Icon} aria-hidden="true" />,
+          label: 'AxiomBase:Edit',
+          onClick: onEdit,
+        },
+        {
+          icon: <HugeiconsIcon icon={Package01Icon} aria-hidden="true" />,
+          label: 'Axiom.Feature:Features',
+          onClick: onManageFeatures,
+        },
+        {
+          icon: <HugeiconsIcon icon={ArrowLeftRight} aria-hidden="true" />,
+          label: 'Axiom.Feature:MoveAssignments',
+          onClick: onMoveAssigments,
+        },
+        {
+          icon: <HugeiconsIcon icon={Delete02Icon} aria-hidden="true" />,
+          label: 'AxiomBase:Delete',
+          variant: 'destructive',
+          separatorBefore: true,
+          onClick: onDelete,
+        },
+      ],
+      [],
+      { menuClassName: 'min-w-42' },
+    ),
   ]);
 }

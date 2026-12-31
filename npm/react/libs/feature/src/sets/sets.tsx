@@ -24,6 +24,7 @@ const FeaturesDialog = lazy(() =>
   })),
 );
 const FeatureSetDialog = lazy(() => import('./set-dialog'));
+const MoveAssigmentsDialog = lazy(() => import('./move-assigments-dialog'));
 
 export function Component() {
   const t = useTranslation();
@@ -31,6 +32,10 @@ export function Component() {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingSet, setEditingSet] = useState<FeatureSetDto | null>(null);
   const [featureSet, setFeatureSet] = useState<FeatureSetDto | null>(null);
+  const [mDialogOpen, setMdialogOpen] = useState(false);
+  const [moveAssigments, setMoveAssigments] = useState<FeatureSetDto | null>(
+    null,
+  );
   const [deletingSet, setDeletingSet] = useState<FeatureSetDto | null>(null);
 
   function loadSets() {
@@ -51,10 +56,14 @@ export function Component() {
     setFeatureSet(set);
   }
 
+  function openMoveAssigmentsDialog(set: FeatureSetDto) {
+    setMoveAssigments(set);
+    setMdialogOpen(true);
+  }
+
   function openDeleteDialog(set: FeatureSetDto) {
     setDeletingSet(set);
   }
-
   async function confirmDelete() {
     if (!deletingSet?.id) {
       return;
@@ -76,6 +85,7 @@ export function Component() {
   const columns = createFeatureSetColumns(
     openEditDialog,
     openFeaturesDialog,
+    openMoveAssigmentsDialog,
     openDeleteDialog,
   );
 
@@ -124,6 +134,15 @@ export function Component() {
           />
         </Suspense>
       )}
+
+      <Suspense fallback={null}>
+        <MoveAssigmentsDialog
+          open={mDialogOpen}
+          featureSet={moveAssigments}
+          onOpenChange={setMdialogOpen}
+          onSaved={loadSets}
+        />
+      </Suspense>
 
       <AxiomDeleteAlertDialog
         open={deletingSet !== null}
