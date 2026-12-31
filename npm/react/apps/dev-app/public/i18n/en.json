@@ -109,6 +109,8 @@
     "MoveAssignments": "Move assignments",
     "MoveAssignmentsDescription": "Move features in \"{0}\" to destination set",
     "DestinationFeatureSet": "Destination feature set",
+    "ChoiceDestinationFeatureSet": "Choose a destination feature set",
+    "MoveAssignmentsConfirmation": "Are you sure you want to move assignments from \"{0}\" to \"{1}\"?",
     "EditSetDescription": "Update the feature set name",
     "Name": "Name",
     "Overview": "Overview",
