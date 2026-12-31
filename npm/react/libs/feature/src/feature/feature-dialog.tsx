@@ -277,6 +277,9 @@ function FeatureSidebar({
 }) {
   const t = useTranslation();
   const { isMobile, setOpenMobile } = useSidebar();
+  const filteredTabs = tabs.filter((tab) =>
+    t(tab.title).toLowerCase().includes(query.trim().toLowerCase()),
+  );
 
   return (
     <Sidebar
@@ -309,13 +312,13 @@ function FeatureSidebar({
       </SidebarHeader>
 
       <SidebarContent className="px-2 py-1">
-        {tabs.length === 0 ? (
+        {filteredTabs.length === 0 ? (
           <p className="px-2 py-1 text-muted-foreground">
             {t('AxiomBase:NoRecordFound')}
           </p>
         ) : (
           <SidebarMenu className="gap-1">
-            {tabs.map((tab) => (
+            {filteredTabs.map((tab) => (
               <SidebarMenuItem key={tab.title}>
                 <SidebarMenuButton
                   type="button"
