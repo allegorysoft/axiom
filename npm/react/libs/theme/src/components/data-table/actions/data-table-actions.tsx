@@ -1,4 +1,5 @@
 import { Fragment, type ReactNode } from 'react';
+import { cn } from 'cn';
 import { HugeiconsIcon } from '@hugeicons/react';
 import {
   MoreHorizontalIcon,
@@ -32,7 +33,10 @@ type DataTableAction<D extends RowData> = {
 export function createDataTableActionsColumn<D extends RowData>(
   actions: DataTableAction<D>[],
   inlineActions: DataTableAction<D>[] = [],
-  { align = 'start' }: { align?: 'start' | 'end' } = {},
+  {
+    align = 'start',
+    menuClassName,
+  }: { align?: 'start' | 'end'; menuClassName?: string } = {},
 ) {
   const columnHelper = createDataTableColumnHelper<D>();
 
@@ -46,6 +50,7 @@ export function createDataTableActionsColumn<D extends RowData>(
         actions={actions}
         inlineActions={inlineActions}
         align={align}
+        menuClassName={menuClassName}
         data={row.original}
       />
     ),
@@ -65,12 +70,14 @@ type Props<D extends RowData> = {
   actions: DataTableAction<D>[];
   inlineActions: DataTableAction<D>[];
   align: 'start' | 'end';
+  menuClassName?: string;
   data: D;
 };
 function DataTableActionsCell<D extends RowData>({
   actions,
   inlineActions,
   align,
+  menuClassName,
   data,
 }: Props<D>) {
   const t = useTranslation();
@@ -120,11 +127,10 @@ function DataTableActionsCell<D extends RowData>({
         />
         <DropdownMenuContent
           align="end"
-          className={
-            inlineActions.length || align === 'end'
-              ? 'flex w-max flex-col gap-1 p-2 whitespace-nowrap'
-              : undefined
-          }
+          className={cn(
+            'flex w-max max-w-(--available-width) flex-col gap-0.5 p-1',
+            menuClassName,
+          )}
         >
           {actions.map((action) => (
             <Fragment key={action.label}>

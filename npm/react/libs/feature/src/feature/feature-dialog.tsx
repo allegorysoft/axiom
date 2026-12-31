@@ -70,7 +70,7 @@ export function FeaturesDialog({
       return;
     }
 
-    let cancelled = false;
+    const controller = new AbortController();
 
     setActiveTab(
       tabs.find((tab) => tab.title === activeTab)?.title ?? tabs[0]?.title,
@@ -78,18 +78,18 @@ export function FeaturesDialog({
 
     fetchFeatureValues(identifierName, identifierKey)
       .then((response) => {
-        if (!cancelled) {
+        if (!controller.signal.aborted) {
           setFeatureValues(response ?? { values: [] });
         }
       })
       .catch(() => {
-        if (!cancelled) {
+        if (!controller.signal.aborted) {
           setFeatureValues({ values: [] });
         }
       });
 
     return () => {
-      cancelled = true;
+      controller.abort();
     };
   }, [open, identifierName, identifierKey]);
 
