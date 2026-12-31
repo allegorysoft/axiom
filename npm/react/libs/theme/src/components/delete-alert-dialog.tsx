@@ -3,17 +3,7 @@ import { Delete02Icon } from '@hugeicons/core-free-icons';
 
 import { useTranslation } from '@axiomframework/react-core';
 
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogMedia,
-  AlertDialogTitle,
-} from './ui/alert-dialog';
+import { AxiomAlertDialog } from './axiom-alert-dialog';
 
 export function AxiomDeleteAlertDialog({
   open,
@@ -28,38 +18,16 @@ export function AxiomDeleteAlertDialog({
 }) {
   const t = useTranslation();
 
-  async function handleDelete() {
-    try {
-      await onDelete();
-      onOpenChange(false);
-    } catch {}
-  }
-
   return (
-    <AlertDialog
+    <AxiomAlertDialog
       open={open}
-      onOpenChange={(open: boolean) => onOpenChange(open)}
-    >
-      <AlertDialogContent size="sm">
-        <AlertDialogHeader>
-          <AlertDialogMedia className="bg-destructive/10 text-destructive dark:bg-destructive/20 dark:text-destructive">
-            <HugeiconsIcon icon={Delete02Icon} aria-hidden="true" />
-          </AlertDialogMedia>
-          <AlertDialogTitle>{t('AxiomBase:AreYouSure')}</AlertDialogTitle>
-          <AlertDialogDescription>
-            {t('AxiomBase:DeleteConfirmation', { name: name ?? '' })}
-          </AlertDialogDescription>
-        </AlertDialogHeader>
-
-        <AlertDialogFooter>
-          <AlertDialogCancel variant="outline">
-            {t('AxiomBase:Cancel')}
-          </AlertDialogCancel>
-          <AlertDialogAction variant="destructive" onClick={handleDelete}>
-            {t('AxiomBase:Delete')}
-          </AlertDialogAction>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
+      onOpenChange={onOpenChange}
+      onConfirm={onDelete}
+      icon={<HugeiconsIcon icon={Delete02Icon} aria-hidden="true" />}
+      mediaClassName="bg-destructive/10 text-destructive dark:bg-destructive/20 dark:text-destructive"
+      description={t('AxiomBase:DeleteConfirmation', { name: name ?? '' })}
+      confirmText={t('AxiomBase:Delete')}
+      confirmVariant="destructive"
+    />
   );
 }

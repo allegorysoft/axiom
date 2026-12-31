@@ -26,4 +26,5 @@ export * from './preferences/index';
 export * from './app-layout/index';
 export * from './data-table/index';
 export * from './config';
+export * from './axiom-alert-dialog';
 export * from './delete-alert-dialog';
