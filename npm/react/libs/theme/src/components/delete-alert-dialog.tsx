@@ -3,7 +3,7 @@ import { Delete02Icon } from '@hugeicons/core-free-icons';
 
 import { useTranslation } from '@axiomframework/react-core';
 
-import { AxiomAlertDialog } from './axiom-alert-dialog';
+import { AxiomAlertDialog } from './alert-dialog';
 
 export function AxiomDeleteAlertDialog({
   open,

@@ -37,7 +37,7 @@ const schema = z.object({
   destinationId: z
     .string()
     .trim()
-    .length(36, 'Axiom.Feature:ChoiceDestinationFeatureSet'),
+    .length(36, 'Axiom.Feature:SelectDestinationFeatureSet'),
 });
 
 type FormValues = z.infer<typeof schema>;
