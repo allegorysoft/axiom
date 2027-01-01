@@ -3,7 +3,7 @@ using Allegory.Axiom.Permission;
 
 namespace DefaultNamespace;
 
-public class WebApp2PermissionDefinitionContributor : IPermissionDefinitionContributor, ISingletonService
+public class WebApp2PermissionDefinitionContributor : IPermissionDefinitionContributor
 {
     public void Contribute(PermissionDefinitionContext context)
     {

@@ -1,8 +1,14 @@
 using System.Threading.Tasks;
 using Allegory.Axiom.AspNetCore;
+using Allegory.Axiom.EntityFrameworkCore;
 using Allegory.Axiom.Hosting;
 using Allegory.Axiom.MultiTenancy;
+using Allegory.Axiom.Permission;
+using Allegory.Axiom.UnitOfWork;
 using Microsoft.AspNetCore.Builder;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 
 internal sealed class WebApp2Package : IConfigureApplication, IInitializeApplication
@@ -10,12 +16,23 @@ internal sealed class WebApp2Package : IConfigureApplication, IInitializeApplica
     public static Task ConfigureAsync(IHostApplicationBuilder builder)
     {
         builder.AddAspNetCoreServiceDefaults();
+        ConfigureAxiom(builder);
 
         return Task.CompletedTask;
     }
 
-    public static Task InitializeAsync(IHost host)
+    private static void ConfigureAxiom(IHostApplicationBuilder builder)
     {
+        builder.Services.ConfigureAxiomDbContext<PermissionDbContext>(o =>
+        {
+            o.Configure(b => b.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
+        });
+    }
+
+    public static async Task InitializeAsync(IHost host)
+    {
+        await TryCreateDatabaseAsync(host);
+
         var app = host.GetWebApplication();
 
         app.MapDefaultEndpoints();
@@ -25,7 +42,18 @@ internal sealed class WebApp2Package : IConfigureApplication, IInitializeApplica
         app.UseAuthentication();
         app.UseMultiTenancy();
         app.UseAuthorization();
+    }
 
-        return Task.CompletedTask;
+    private static async Task TryCreateDatabaseAsync(IHost host)
+    {
+        var manager = host.Services.GetRequiredService<IUnitOfWorkManager>();
+        var provider = host.Services.GetRequiredService<IDbContextProvider<PermissionDbContext>>();
+
+        await using var uow = manager.Begin();
+
+        var context = await provider.GetAsync();
+        await context.Database.EnsureCreatedAsync();
+
+        await uow.CompleteAsync();
     }
 }

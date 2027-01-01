@@ -6,6 +6,10 @@
     </PropertyGroup>
 
     <ItemGroup>
+        <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL"/>
+    </ItemGroup>
+
+    <ItemGroup>
         <ProjectReference Include="..\..\..\..\framework\src\bundle\aspnetcore\Allegory.Axiom.Bundle.AspNetCore\Allegory.Axiom.Bundle.AspNetCore.csproj"/>
 
         <ProjectReference Include="..\..\..\..\framework\src\caching\Allegory.Axiom.Caching.FusionCache\Allegory.Axiom.Caching.FusionCache.csproj"/>

@@ -12,7 +12,7 @@ public class FeatureDefinitionSynchronizerWorker(
     BackgroundService
 {
     protected ILogger<FeatureDefinitionSynchronizerWorker> Logger { get; } = logger;
-    public FeatureDefinitionSynchronizer Synchronizer { get; } = synchronizer;
+    protected FeatureDefinitionSynchronizer Synchronizer { get; } = synchronizer;
 
     protected override async Task ExecuteAsync(CancellationToken cancellationToken)
     {

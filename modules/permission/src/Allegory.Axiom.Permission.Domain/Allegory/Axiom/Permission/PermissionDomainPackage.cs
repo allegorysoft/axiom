@@ -11,6 +11,7 @@ internal sealed class PermissionDomainPackage : IConfigureApplication
     {
         if (PermissionDefaults.IsSynchronizationEnabled)
         {
+            builder.Services.AddHostedService<PermissionDefinitionSynchronizerWorker>();
             builder.Services.AddSingleton<IPermissionDefinitionStore, PermissionDefinitionStore>();
         }
 

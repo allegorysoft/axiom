@@ -12,7 +12,7 @@ public class SettingDefinitionSynchronizerWorker(
     BackgroundService
 {
     protected ILogger<SettingDefinitionSynchronizerWorker> Logger { get; } = logger;
-    public SettingDefinitionSynchronizer Synchronizer { get; } = synchronizer;
+    protected SettingDefinitionSynchronizer Synchronizer { get; } = synchronizer;
 
     protected override async Task ExecuteAsync(CancellationToken cancellationToken)
     {

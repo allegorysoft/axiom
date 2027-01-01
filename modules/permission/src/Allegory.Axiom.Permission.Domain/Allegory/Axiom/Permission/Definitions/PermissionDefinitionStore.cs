@@ -79,7 +79,7 @@ public class PermissionDefinitionStore(
                 var groups = await instance.Repository.GetDefinitionListAsync(
                     cancellationToken: CancellationToken.None);
 
-                //instance.Logger.LogPermissionsLoadedFromDatabase();
+                instance.Logger.LogPermissionsLoadedFromDatabase();
 
                 return new PermissionDefinitionCacheItem(groups.ToDictionary(x => x.Name));
             },
