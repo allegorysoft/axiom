@@ -13,6 +13,7 @@
         <ProjectReference Include="..\..\..\..\framework\src\event-bus\Allegory.Axiom.EventBus.Abstractions\Allegory.Axiom.EventBus.Abstractions.csproj"/>
         <ProjectReference Include="..\..\..\..\framework\src\feature\Allegory.Axiom.Feature.Abstractions\Allegory.Axiom.Feature.Abstractions.csproj"/>
         <ProjectReference Include="..\..\..\..\framework\src\localization\Allegory.Axiom.Localization.Abstractions\Allegory.Axiom.Localization.Abstractions.csproj"/>
+        <ProjectReference Include="..\..\..\..\framework\src\permission\Allegory.Axiom.Permission.Abstractions\Allegory.Axiom.Permission.Abstractions.csproj"/>
         <ProjectReference Include="..\..\..\..\framework\src\setting\Allegory.Axiom.Setting.Abstractions\Allegory.Axiom.Setting.Abstractions.csproj"/>
         <ProjectReference Include="..\..\..\..\framework\src\unit-of-work\Allegory.Axiom.UnitOfWork.Abstractions\Allegory.Axiom.UnitOfWork.Abstractions.csproj"/>
     </ItemGroup>
