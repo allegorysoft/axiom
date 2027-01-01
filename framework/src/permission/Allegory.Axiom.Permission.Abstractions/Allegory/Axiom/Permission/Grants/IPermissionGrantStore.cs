@@ -1,6 +1,6 @@
 using System;
 
-namespace Allegory.Axiom.Permission.Grants;
+namespace Allegory.Axiom.Permission;
 
 public interface IPermissionGrantStore
 {

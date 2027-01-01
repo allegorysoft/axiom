@@ -1,4 +1,4 @@
-﻿namespace Allegory.Axiom.Permission.HttpApi;
+﻿namespace Allegory.Axiom.Permission;
 
 public class Class1
 {
