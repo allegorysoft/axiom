@@ -48,6 +48,9 @@
     "@dnd-kit/core": "catalog:",
     "@dnd-kit/utilities": "catalog:",
     "@dnd-kit/modifiers": "catalog:",
-    "@dnd-kit/sortable": "catalog:"
+    "@dnd-kit/sortable": "catalog:",
+    "@maskito/core": "catalog:",
+    "@maskito/react": "catalog:",
+    "react-day-picker": "catalog:"
   }
 }

@@ -69,6 +69,7 @@ export default defineConfig(() => ({
         /^react\/jsx-runtime$/,
         /^@floating-ui/,
         /^@base-ui/,
+        /^@maskito\//,
         /^@dnd-kit/,
         '@tanstack/react-table',
         '@axiomframework/react-core',
@@ -77,6 +78,7 @@ export default defineConfig(() => ({
         'class-variance-authority',
         'cmdk',
         'cn',
+        'react-day-picker',
         'shadcn',
       ],
       output: {
