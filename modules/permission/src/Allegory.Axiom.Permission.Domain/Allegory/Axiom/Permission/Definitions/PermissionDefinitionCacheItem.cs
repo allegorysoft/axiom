@@ -71,5 +71,4 @@ public sealed class PermissionDefinitionCacheItem
 
         return permissions.ToFrozenDictionary();
     }
-
 }
