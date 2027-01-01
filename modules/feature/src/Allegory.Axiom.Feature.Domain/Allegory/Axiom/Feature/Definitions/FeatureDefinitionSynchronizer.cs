@@ -5,7 +5,6 @@ using System.Text;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using Allegory.Axiom.Caching;
 using Allegory.Axiom.DependencyInjection;
 using Allegory.Axiom.DistributedLocking;
 using Allegory.Axiom.UnitOfWork;
@@ -18,7 +17,7 @@ public class FeatureDefinitionSynchronizer(
     ILogger<FeatureDefinitionSynchronizer> logger,
     IFeatureDefinitionProvider featureDefinitionProvider,
     IDistributedLock distributedLock,
-    ICacheKeyNormalizer cacheKeyNormalizer,
+    FeatureDefinitionCacheKeyNormalizer cacheKeyNormalizer,
     HybridCache hybridCache,
     IUnitOfWorkManager unitOfWorkManager,
     IFeatureDefinitionRecordRepository repository) :
@@ -27,7 +26,7 @@ public class FeatureDefinitionSynchronizer(
     protected ILogger<FeatureDefinitionSynchronizer> Logger { get; } = logger;
     protected IFeatureDefinitionProvider FeatureDefinitionProvider { get; } = featureDefinitionProvider;
     protected IDistributedLock DistributedLock { get; } = distributedLock;
-    protected ICacheKeyNormalizer CacheKeyNormalizer { get; } = cacheKeyNormalizer;
+    protected FeatureDefinitionCacheKeyNormalizer CacheKeyNormalizer { get; } = cacheKeyNormalizer;
     protected HybridCache HybridCache { get; } = hybridCache;
     protected IUnitOfWorkManager UnitOfWorkManager { get; } = unitOfWorkManager;
     protected IFeatureDefinitionRecordRepository Repository { get; } = repository;
@@ -80,7 +79,7 @@ public class FeatureDefinitionSynchronizer(
             return;
         }
 
-        var cacheKey = CacheKeyNormalizer.Normalize($"features:sync:{definition.Name}");
+        var cacheKey = CacheKeyNormalizer.NormalizeSync(definition.Name);
         var cachedHash = await HybridCache.GetOrCreateAsync(
             cacheKey,
             static _ => ValueTask.FromResult<ulong>(0), // Never called because DisableUnderlyingData flag

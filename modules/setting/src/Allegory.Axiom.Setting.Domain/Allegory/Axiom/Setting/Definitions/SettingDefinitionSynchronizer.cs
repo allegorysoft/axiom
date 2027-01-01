@@ -5,7 +5,6 @@ using System.Text;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using Allegory.Axiom.Caching;
 using Allegory.Axiom.DependencyInjection;
 using Allegory.Axiom.DistributedLocking;
 using Allegory.Axiom.UnitOfWork;
@@ -18,7 +17,7 @@ public class SettingDefinitionSynchronizer(
     ILogger<SettingDefinitionSynchronizer> logger,
     ISettingDefinitionProvider settingDefinitionProvider,
     IDistributedLock distributedLock,
-    ICacheKeyNormalizer cacheKeyNormalizer,
+    SettingDefinitionCacheKeyNormalizer cacheKeyNormalizer,
     HybridCache hybridCache,
     IUnitOfWorkManager unitOfWorkManager,
     ISettingDefinitionRecordRepository repository) :
@@ -27,7 +26,7 @@ public class SettingDefinitionSynchronizer(
     protected ILogger<SettingDefinitionSynchronizer> Logger { get; } = logger;
     protected ISettingDefinitionProvider SettingDefinitionProvider { get; } = settingDefinitionProvider;
     protected IDistributedLock DistributedLock { get; } = distributedLock;
-    protected ICacheKeyNormalizer CacheKeyNormalizer { get; } = cacheKeyNormalizer;
+    protected SettingDefinitionCacheKeyNormalizer CacheKeyNormalizer { get; } = cacheKeyNormalizer;
     protected HybridCache HybridCache { get; } = hybridCache;
     protected IUnitOfWorkManager UnitOfWorkManager { get; } = unitOfWorkManager;
     protected ISettingDefinitionRecordRepository Repository { get; } = repository;
@@ -80,7 +79,7 @@ public class SettingDefinitionSynchronizer(
             return;
         }
 
-        var cacheKey = CacheKeyNormalizer.Normalize($"settings:sync:{definition.Name}");
+        var cacheKey = CacheKeyNormalizer.NormalizeSync(definition.Name);
         var cachedHash = await HybridCache.GetOrCreateAsync(
             cacheKey,
             static _ => ValueTask.FromResult<ulong>(0), // Never called because DisableUnderlyingData flag

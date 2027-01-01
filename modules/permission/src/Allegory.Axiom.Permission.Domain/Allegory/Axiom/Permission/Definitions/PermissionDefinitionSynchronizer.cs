@@ -5,7 +5,6 @@ using System.Text;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using Allegory.Axiom.Caching;
 using Allegory.Axiom.DependencyInjection;
 using Allegory.Axiom.DistributedLocking;
 using Allegory.Axiom.UnitOfWork;
@@ -18,7 +17,7 @@ public class PermissionDefinitionSynchronizer(
     ILogger<PermissionDefinitionSynchronizer> logger,
     IPermissionDefinitionProvider permissionDefinitionProvider,
     IDistributedLock distributedLock,
-    ICacheKeyNormalizer cacheKeyNormalizer,
+    PermissionDefinitionCacheKeyNormalizer cacheKeyNormalizer,
     HybridCache hybridCache,
     IUnitOfWorkManager unitOfWorkManager,
     IPermissionGroupDefinitionRecordRepository groupRepository,
@@ -28,7 +27,7 @@ public class PermissionDefinitionSynchronizer(
     protected ILogger<PermissionDefinitionSynchronizer> Logger { get; } = logger;
     protected IPermissionDefinitionProvider PermissionDefinitionProvider { get; } = permissionDefinitionProvider;
     protected IDistributedLock DistributedLock { get; } = distributedLock;
-    protected ICacheKeyNormalizer CacheKeyNormalizer { get; } = cacheKeyNormalizer;
+    protected PermissionDefinitionCacheKeyNormalizer CacheKeyNormalizer { get; } = cacheKeyNormalizer;
     protected HybridCache HybridCache { get; } = hybridCache;
     protected IUnitOfWorkManager UnitOfWorkManager { get; } = unitOfWorkManager;
     protected IPermissionGroupDefinitionRecordRepository GroupRepository { get; } = groupRepository;
@@ -78,7 +77,7 @@ public class PermissionDefinitionSynchronizer(
         CancellationToken cancellationToken = default)
     {
         await using var handle = await DistributedLock.TryAcquireAsync(
-            $"permissions:groups:syncing:{definition.Name}",
+            $"permissions:syncing:groups:{definition.Name}",
             cancellationToken: cancellationToken);
 
         if (handle is null)
@@ -87,7 +86,7 @@ public class PermissionDefinitionSynchronizer(
             return;
         }
 
-        var cacheKey = CacheKeyNormalizer.Normalize($"permissions:groups:sync:{definition.Name}");
+        var cacheKey = CacheKeyNormalizer.NormalizeGroupSync(definition.Name);
         var cachedHash = await HybridCache.GetOrCreateAsync(
             cacheKey,
             static _ => ValueTask.FromResult<ulong>(0),
@@ -141,7 +140,7 @@ public class PermissionDefinitionSynchronizer(
         CancellationToken cancellationToken = default)
     {
         await using var handle = await DistributedLock.TryAcquireAsync(
-            $"permissions:syncing:{definition.Name}",
+            $"permissions:syncing:definitions:{definition.Name}",
             cancellationToken: cancellationToken);
 
         if (handle is null)
@@ -150,7 +149,7 @@ public class PermissionDefinitionSynchronizer(
             return;
         }
 
-        var cacheKey = CacheKeyNormalizer.Normalize($"permissions:sync:{definition.Name}");
+        var cacheKey = CacheKeyNormalizer.NormalizePermissionSync(definition.Name);
         var cachedHash = await HybridCache.GetOrCreateAsync(
             cacheKey,
             static _ => ValueTask.FromResult<ulong>(0), // Never called because DisableUnderlyingData flag
