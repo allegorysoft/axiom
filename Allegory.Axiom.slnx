@@ -248,7 +248,9 @@
     <Project Path="modules/permission/src/Allegory.Axiom.Permission.EntityFrameworkCore/Allegory.Axiom.Permission.EntityFrameworkCore.csproj" />
     <Project Path="modules/permission/src/Allegory.Axiom.Permission.HttpApi/Allegory.Axiom.Permission.HttpApi.csproj" />
   </Folder>
-  <Folder Name="/modules/permission/test/" />
+  <Folder Name="/modules/permission/test/">
+    <Project Path="modules/permission/test/Allegory.Axiom.Permission.Domain.Tests/Allegory.Axiom.Permission.Domain.Tests.csproj" />
+  </Folder>
   <Folder Name="/modules/setting/" />
   <Folder Name="/modules/setting/host/">
     <Project Path="modules/setting/host/Allegory.Axiom.Setting.AppHost/Allegory.Axiom.Setting.AppHost.csproj" />

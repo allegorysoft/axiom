@@ -1,0 +1,4 @@
+{
+  "Axiom.Permission:DefinitionNotFound": "Permission definition was not found.",
+  "Axiom.Permission:GroupDefinitionNotFound": "Permission group definition was not found."
+}

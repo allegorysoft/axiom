@@ -1,6 +1,8 @@
 using System.Linq;
 using System.Threading.Tasks;
+using Allegory.Axiom.FileProvider;
 using Allegory.Axiom.Hosting;
+using Allegory.Axiom.Localization;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Hosting;
@@ -11,6 +13,17 @@ internal sealed class PermissionPackage : IConfigureApplication
 {
     public static Task ConfigureAsync(IHostApplicationBuilder builder)
     {
+        builder.Services.Configure<FileProviderOptions>(options => { options.AddEmbedded<PermissionPackage>(); });
+
+        builder.Services.Configure<LocalizationOptions>(options =>
+        {
+            options.Resources.Add<LocalizationResource>(
+                defaultCulture: "en",
+                paths: ["Allegory/Axiom/Permission/Localization/Resources"]);
+
+            options.MapExceptionCode<LocalizationResource>(PermissionExceptionCodes.Resource);
+        });
+
         RegisterContributors(builder);
 
         return Task.CompletedTask;
