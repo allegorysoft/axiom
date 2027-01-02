@@ -41,16 +41,39 @@ export function formatDateValue(
   return new Intl.DateTimeFormat(locale, DATE_FORMAT).format(date);
 }
 
+export function getDatePlaceholder(locale?: string): string {
+  const parts = new Intl.DateTimeFormat(locale, DATE_FORMAT).formatToParts(
+    new Date(Date.UTC(2001, 10, 22)),
+  );
+
+  return parts
+    .map((part) => {
+      if (part.type === 'day') {
+        return 'dd';
+      }
+      if (part.type === 'month') {
+        return 'mm';
+      }
+      if (part.type === 'year') {
+        return 'yyyy';
+      }
+
+      return part.value;
+    })
+    .join('');
+}
+
 export function parseDisplayDate(
   value: string,
   locale?: string,
 ): string | undefined {
+  const numbers = value.match(/\d+/g);
   const sample = new Date(Date.UTC(2001, 10, 22));
   const fields = new Intl.DateTimeFormat(locale, DATE_FORMAT)
     .formatToParts(sample)
     .filter((part) => ['day', 'month', 'year'].includes(part.type))
     .map((part) => part.type);
-  const numbers = value.match(/\d+/g);
+
   if (!numbers || numbers.length !== fields.length) {
     return undefined;
   }
