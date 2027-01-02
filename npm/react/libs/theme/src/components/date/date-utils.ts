@@ -5,110 +5,181 @@ export const DATE_FORMAT: Intl.DateTimeFormatOptions = {
   timeZone: 'UTC',
 };
 
+const SAMPLE_DATE = new Date(Date.UTC(2001, 10, 22, 17, 8, 9));
+const TIME_FIELDS: readonly string[] = ['hour', 'minute', 'second'];
+
+export function getDateFormat(showTime = false): Intl.DateTimeFormatOptions {
+  return showTime ? { ...DATE_FORMAT, ...getTimeFormat() } : DATE_FORMAT;
+}
+
+export function getTimeFormat(): Intl.DateTimeFormatOptions {
+  return {
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    timeZone: 'UTC',
+  };
+}
+
 export function parseDateValue(value?: string): Date | undefined {
-  if (!value) {
-    return undefined;
-  }
+  const match =
+    value &&
+    /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}):(\d{2})Z)?$/.exec(value);
+  if (!match) return undefined;
 
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
-  if (!match) {
-    return undefined;
-  }
-
-  const date = new Date(
-    Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])),
-  );
-  if (
-    date.getUTCFullYear() !== Number(match[1]) ||
-    date.getUTCMonth() !== Number(match[2]) - 1 ||
-    date.getUTCDate() !== Number(match[3])
-  ) {
-    return undefined;
-  }
-
-  return date;
+  const [year, month, day, hour, minute, second] = match
+    .slice(1)
+    .map((part) => Number(part ?? 0));
+  return utcDate(year, month, day, hour, minute, second);
 }
 
 export function formatDateValue(
   value: string | undefined,
   locale?: string,
+  showTime = false,
 ): string {
   const date = parseDateValue(value);
-  if (!date) {
-    return '';
-  }
-
-  return new Intl.DateTimeFormat(locale, DATE_FORMAT).format(date);
+  return date
+    ? new Intl.DateTimeFormat(locale, getDateFormat(showTime)).format(date)
+    : '';
 }
 
-export function getDatePlaceholder(locale?: string): string {
-  const parts = new Intl.DateTimeFormat(locale, DATE_FORMAT).formatToParts(
-    new Date(Date.UTC(2001, 10, 22)),
+export function formatTimeValue(
+  value: string | undefined,
+  locale?: string,
+): string {
+  const date = parseDateValue(value);
+  return date
+    ? new Intl.DateTimeFormat(locale, getTimeFormat()).format(date)
+    : '';
+}
+
+export function parseTimeValue(
+  value: string,
+  locale?: string,
+): [number, number, number] | undefined {
+  const values = parseLocalizedParts(
+    value,
+    locale,
+    getTimeFormat(),
+    TIME_FIELDS,
   );
+  if (!values) return undefined;
 
-  return parts
-    .map((part) => {
-      if (part.type === 'day') {
-        return 'dd';
-      }
-      if (part.type === 'month') {
-        return 'mm';
-      }
-      if (part.type === 'year') {
-        return 'yyyy';
-      }
-
-      return part.value;
-    })
-    .join('');
+  const { hour, minute, second } = values;
+  if (hour > 23 || minute > 59 || second > 59) return undefined;
+  return [hour, minute, second];
 }
 
 export function parseDisplayDate(
   value: string,
   locale?: string,
+  showTime = false,
 ): string | undefined {
-  const numbers = value.match(/\d+/g);
-  const sample = new Date(Date.UTC(2001, 10, 22));
-  const fields = new Intl.DateTimeFormat(locale, DATE_FORMAT)
-    .formatToParts(sample)
-    .filter((part) => ['day', 'month', 'year'].includes(part.type))
-    .map((part) => part.type);
+  const values = parseLocalizedParts(value, locale, getDateFormat(showTime), [
+    'day',
+    'month',
+    'year',
+    ...TIME_FIELDS,
+  ]);
+  if (!values) return undefined;
 
-  if (!numbers || numbers.length !== fields.length) {
-    return undefined;
-  }
-
-  const dateParts: Record<string, number> = {};
-  fields.forEach((field, index) => {
-    dateParts[field] = Number(numbers[index]);
-  });
-
-  const year = dateParts.year < 100 ? dateParts.year + 2000 : dateParts.year;
-  const date = new Date(Date.UTC(year, dateParts.month - 1, dateParts.day));
-  if (
-    date.getUTCFullYear() !== year ||
-    date.getUTCMonth() !== dateParts.month - 1 ||
-    date.getUTCDate() !== dateParts.day
-  ) {
-    return undefined;
-  }
-
-  return normalizeToUtc(date);
+  const year = values.year < 100 ? values.year + 2000 : values.year;
+  const date = utcDate(
+    year,
+    values.month,
+    values.day,
+    values.hour ?? 0,
+    values.minute ?? 0,
+    values.second ?? 0,
+  );
+  return date ? normalizeToUtc(date, showTime) : undefined;
 }
 
 export function toCalendarDate(value: string): Date | undefined {
   const date = parseDateValue(value);
-  if (!date) {
-    return undefined;
-  }
-
-  return new Date(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate());
+  return date
+    ? new Date(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate())
+    : undefined;
 }
 
-export function normalizeToUtc(date: Date): string {
-  const year = date.getUTCFullYear().toString().padStart(4, '0');
-  const month = (date.getUTCMonth() + 1).toString().padStart(2, '0');
-  const day = date.getUTCDate().toString().padStart(2, '0');
+export function normalizeToUtc(date: Date, showTime = false): string {
+  const pad = (value: number, size = 2) => value.toString().padStart(size, '0');
+  const dateValue = `${pad(date.getUTCFullYear(), 4)}-${pad(date.getUTCMonth() + 1)}-${pad(date.getUTCDate())}`;
 
-  return `${year}-${month}-${day}`;
+  return showTime
+    ? `${dateValue}T${pad(date.getUTCHours())}:${pad(date.getUTCMinutes())}:${pad(date.getUTCSeconds())}Z`
+    : dateValue;
+}
+
+function utcDate(
+  year: number,
+  month: number,
+  day: number,
+  hour = 0,
+  minute = 0,
+  second = 0,
+): Date | undefined {
+  const date = new Date(Date.UTC(year, month - 1, day, hour, minute, second));
+  const valid =
+    date.getUTCFullYear() === year &&
+    date.getUTCMonth() === month - 1 &&
+    date.getUTCDate() === day &&
+    hour <= 23 &&
+    minute <= 59 &&
+    second <= 59;
+  return valid ? date : undefined;
+}
+
+function parseLocalizedParts(
+  value: string,
+  locale: string | undefined,
+  options: Intl.DateTimeFormatOptions,
+  types: readonly string[],
+): Record<string, number> | undefined {
+  const parts = new Intl.DateTimeFormat(locale, options).formatToParts(
+    SAMPLE_DATE,
+  );
+  const fields = parts
+    .filter((part) => types.includes(part.type))
+    .map((part) => part.type);
+
+  const formatter = new Intl.NumberFormat(locale, { useGrouping: false });
+  let normalized = value;
+  for (let digit = 0; digit < 10; digit += 1) {
+    normalized = normalized.replaceAll(formatter.format(digit), String(digit));
+  }
+  const numbers = normalized.match(/\d+/g);
+  if (!numbers || numbers.length !== fields.length) return undefined;
+  if (
+    numbers.some(
+      (number, index) =>
+        TIME_FIELDS.includes(fields[index]) && number.length !== 2,
+    )
+  )
+    return undefined;
+
+  const values: Record<string, number> = {};
+  fields.forEach((field, index) => {
+    values[field] = Number(numbers[index]);
+  });
+
+  if (parts.some((part) => part.type === 'dayPeriod')) {
+    const input = value.toLocaleLowerCase();
+    const period = (hour: number) =>
+      new Intl.DateTimeFormat(locale, getTimeFormat())
+        .formatToParts(new Date(Date.UTC(2001, 10, 22, hour)))
+        .find((part) => part.type === 'dayPeriod')
+        ?.value?.toLocaleLowerCase();
+    const am = period(8);
+    const pm = period(20);
+    if (pm && input.includes(pm)) {
+      values.hour = values.hour === 12 ? 12 : values.hour + 12;
+    } else if (am && input.includes(am)) {
+      values.hour = values.hour === 12 ? 0 : values.hour;
+    } else {
+      return undefined;
+    }
+  }
+  return values;
 }
