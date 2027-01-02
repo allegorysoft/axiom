@@ -8,6 +8,7 @@
     <ItemGroup>
         <ProjectReference Include="..\..\..\..\..\modules\feature\src\Allegory.Axiom.Feature.EntityFrameworkCore\Allegory.Axiom.Feature.EntityFrameworkCore.csproj"/>
         <ProjectReference Include="..\..\..\..\..\modules\localization\src\Allegory.Axiom.Localization.EntityFrameworkCore\Allegory.Axiom.Localization.EntityFrameworkCore.csproj"/>
+        <ProjectReference Include="..\..\..\..\..\modules\permission\src\Allegory.Axiom.Permission.EntityFrameworkCore\Allegory.Axiom.Permission.EntityFrameworkCore.csproj"/>
         <ProjectReference Include="..\..\..\..\..\modules\setting\src\Allegory.Axiom.Setting.EntityFrameworkCore\Allegory.Axiom.Setting.EntityFrameworkCore.csproj"/>
     </ItemGroup>
 
