@@ -213,6 +213,7 @@
     <Project Path="modules/feature/src/Allegory.Axiom.Feature.Application/Allegory.Axiom.Feature.Application.csproj" />
     <Project Path="modules/feature/src/Allegory.Axiom.Feature.Domain/Allegory.Axiom.Feature.Domain.csproj" />
     <Project Path="modules/feature/src/Allegory.Axiom.Feature.EntityFrameworkCore/Allegory.Axiom.Feature.EntityFrameworkCore.csproj" />
+    <Project Path="modules/feature/src/Allegory.Axiom.Feature.EntityFrameworkCore.MongoDB/Allegory.Axiom.Feature.EntityFrameworkCore.MongoDB.csproj" />
     <Project Path="modules/feature/src/Allegory.Axiom.Feature.HttpApi/Allegory.Axiom.Feature.HttpApi.csproj" />
     <Project Path="modules/feature/src/Allegory.Axiom.Feature.Shared/Allegory.Axiom.Feature.Shared.csproj" />
   </Folder>
@@ -246,6 +247,7 @@
     <Project Path="modules/permission/src/Allegory.Axiom.Permission.Application/Allegory.Axiom.Permission.Application.csproj" />
     <Project Path="modules/permission/src/Allegory.Axiom.Permission.Domain/Allegory.Axiom.Permission.Domain.csproj" />
     <Project Path="modules/permission/src/Allegory.Axiom.Permission.EntityFrameworkCore/Allegory.Axiom.Permission.EntityFrameworkCore.csproj" />
+    <Project Path="modules/permission/src/Allegory.Axiom.Permission.EntityFrameworkCore.MongoDB/Allegory.Axiom.Permission.EntityFrameworkCore.MongoDB.csproj" />
     <Project Path="modules/permission/src/Allegory.Axiom.Permission.HttpApi/Allegory.Axiom.Permission.HttpApi.csproj" />
   </Folder>
   <Folder Name="/modules/permission/test/">

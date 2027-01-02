@@ -83,8 +83,6 @@ public abstract class PermissionModelBuilderContributorBase : IModelBuilderContr
                 if (builder.ShouldCreateIndexes)
                 {
                     e.HasIndex(p => p.Name).IsUnique();
-                    e.HasIndex(p => p.GroupName);
-                    e.HasIndex(p => p.ParentName);
                 }
             });
         }
