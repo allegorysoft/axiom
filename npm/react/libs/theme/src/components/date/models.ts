@@ -12,7 +12,7 @@ export type DateParts = { day: number; month: number; year: number };
 
 export type DateInputProps = Omit<
   ComponentProps<'input'>,
-  'type' | 'value' | 'defaultValue' | 'onChange'
+  'value' | 'onChange'
 > & {
   value?: string;
   onChange?: (value: string) => void;
