@@ -44,14 +44,14 @@ export function AppLayout() {
         <AppSidebar
           className={
             boxed
-              ? 'data-[side=left]:left-[max(0px,calc((100%-var(--container-7xl))/2))]'
+              ? 'data-[side=left]:left-[max(0px,calc((100%-var(--container-7xl))/2))] data-[side=right]:right-[max(0px,calc((100%-var(--container-7xl))/2))]'
               : undefined
           }
         />
 
         <SidebarInset
           className={cn(
-            'md:peer-data-[variant=sidebar]:mx-[calc(var(--spacing)*2-1px)] md:peer-data-[variant=floating]:mr-[calc(var(--spacing)*2-1px)] md:peer-data-[variant=floating]:peer-data-[state=collapsed]:mr-[calc(var(--spacing)*2-3px)] md:peer-data-[variant=inset]:ml-1 md:peer-data-[variant=inset]:px-1 md:peer-data-[variant=inset]:[&>footer]:px-1.5 md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-[calc(var(--spacing)+2px)]',
+            'md:peer-data-[variant=sidebar]:mx-[calc(var(--spacing)*2-1px)] md:peer-data-[variant=floating]:me-[calc(var(--spacing)*2-1px)] md:peer-data-[variant=floating]:peer-data-[state=collapsed]:me-[calc(var(--spacing)*2-3px)] md:peer-data-[variant=inset]:ms-1 md:peer-data-[variant=inset]:px-1 md:peer-data-[variant=inset]:[&>footer]:px-1.5 md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ms-[calc(var(--spacing)+2px)]',
             !fixed && 'md:peer-data-[variant=inset]:[&>footer]:-mx-1',
           )}
         >
